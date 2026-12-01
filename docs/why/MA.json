@@ -1,31 +1,31 @@
 {
  "ticker": "MA",
- "generated": "2026-11-28T00:01:39.388399+00:00",
+ "generated": "2026-12-01T00:03:02.009291+00:00",
  "label": "WATCH",
- "score": 0.1132,
+ "score": 0.1006,
  "threshold_band": {
   "floor": 0.0,
   "ceiling": 0.2
  },
  "components": {
-  "c1": 0.468,
+  "c1": 0.438,
   "c2": 0.0,
-  "c3": -0.16445121,
+  "c3": -0.39445496,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": -0.101442836,
-  "c7": -0.047162928,
+  "c6": -0.075488,
+  "c7": -0.04294287,
   "c8": 0.0,
   "c9": -0.2
  },
  "evidence_coverage": {
-  "ecs": 74,
-  "events_90d": 9,
-  "recency_days": 24.1,
+  "ecs": 73,
+  "events_90d": 8,
+  "recency_days": 27.1,
   "substrate_active": 1,
   "type_diversity": 2,
-  "as_of": "2026-11-28T00:01:29.436740+00:00",
-  "source_sha256": "b12d8acbe4d18f2955440e843ab49a430680b6b4223fa1abc84a4a1b8e05e4e8",
+  "as_of": "2026-12-01T00:02:51.942976+00:00",
+  "source_sha256": "f56cf40023453d61ada2d0ffdde396d47bd7966db91a873c898b0a7b7a177f41",
   "metric_id": "ecs"
  },
  "evidence_objects": [
@@ -754,21 +754,21 @@
   "formula": "sum(weight * confidence * score) / sum(weight * confidence), excluding not_implemented components",
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
-  "denominator": 0.6705,
-  "reconstructed_score": 0.1132477594910624,
-  "stored_score": 0.1132,
+  "denominator": 0.5985,
+  "reconstructed_score": 0.10059632493990053,
+  "stored_score": 0.1006,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": 0.4679999999999999,
+    "score": 0.43799999999999994,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
-    "effective_weight": 0.1610738255033557,
-    "contribution": 0.07538255033557045,
+    "effective_weight": 0.18045112781954886,
+    "contribution": 0.07903759398496239,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -785,14 +785,14 @@
    },
    {
     "id": "c3",
-    "score": -0.16445120902027807,
+    "score": -0.3944549630972952,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
-    "effective_weight": 0.14317673378076062,
-    "contribution": -0.023545586973820573,
+    "effective_weight": 0.16040100250626566,
+    "contribution": -0.06327097152437818,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -803,8 +803,8 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1275,
-    "effective_weight": 0.19015659955257272,
-    "contribution": 0.11409395973154363,
+    "effective_weight": 0.21303258145363407,
+    "contribution": 0.12781954887218044,
     "input_status": "FROZEN_2026-05-18"
    },
    {
@@ -815,32 +815,32 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.015,
-    "effective_weight": 0.02237136465324385,
+    "effective_weight": 0.02506265664160401,
     "contribution": 0.0,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c6",
-    "score": -0.10144283681171472,
-    "confidence": 0.8,
+    "score": -0.07548800059926672,
+    "confidence": 0.4,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
-    "weight_times_confidence": 0.144,
-    "effective_weight": 0.21476510067114093,
-    "contribution": -0.021786381060234034,
+    "weight_times_confidence": 0.072,
+    "effective_weight": 0.12030075187969923,
+    "contribution": -0.009081263229986971,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": -0.04716292694409036,
+    "score": -0.04294287022981985,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
-    "effective_weight": 0.14914243102162567,
-    "contribution": -0.007033993578536967,
+    "effective_weight": 0.1670843776106934,
+    "contribution": -0.007175082745166224,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -863,24 +863,24 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.08,
-    "effective_weight": 0.11931394481730052,
-    "contribution": -0.0238627889634601,
+    "effective_weight": 0.1336675020885547,
+    "contribution": -0.026733500417710936,
     "input_status": "NOT_ASSESSED"
    }
   ],
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-08-29T17:01:39.857220-07:00",
-  "window_end_inclusive": "2026-11-27T17:01:39.857220-07:00",
-  "event_objects": 9,
-  "distinct_accessions": 7,
+  "window_start_exclusive": "2026-09-01T17:03:02.535679-07:00",
+  "window_end_inclusive": "2026-11-30T17:03:02.535679-07:00",
+  "event_objects": 8,
+  "distinct_accessions": 6,
   "objects_without_accession": 0,
   "by_event_type": {
-   "INSIDER_SELL": 7,
+   "INSIDER_SELL": 6,
    "OTHER_MATERIAL": 2
   },
-  "largest_type_share": 0.7777777777777778,
+  "largest_type_share": 0.75,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -894,15 +894,15 @@
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-02-25T14:06:16-07:00",
   "newest_returned_available_as_of": "2026-11-03T14:18:49.761153-07:00",
-  "build_id": "why-2026-11-28T000139",
+  "build_id": "why-2026-12-01T000302",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-11-27T17:01:39.857220-07:00",
+  "corpus_end": "2026-11-30T17:03:02.535679-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/MA.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-11-28T000139",
+ "build_id": "why-2026-12-01T000302",
  "corrections": [
   {
    "original": {
@@ -956,6 +956,10 @@
   }
  ],
  "label_history": [
+  {
+   "date": "2026-11-30",
+   "label": "WATCH"
+  },
   {
    "date": "2026-11-27",
    "label": "WATCH"
@@ -1070,10 +1074,6 @@
   },
   {
    "date": "2026-10-20",
-   "label": "WATCH"
-  },
-  {
-   "date": "2026-10-19",
    "label": "WATCH"
   }
  ],

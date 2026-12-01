@@ -1,34 +1,44 @@
 {
  "ticker": "LUNR",
- "generated": "2026-11-28T00:01:39.388399+00:00",
- "label": "WEAKENING",
- "score": -0.0003,
+ "generated": "2026-12-01T00:03:02.009291+00:00",
+ "label": "WATCH",
+ "score": 0.0959,
  "threshold_band": {
-  "floor": -0.2,
-  "ceiling": 0.0
+  "floor": 0.0,
+  "ceiling": 0.2
  },
  "components": {
-  "c1": -0.6745,
+  "c1": -0.272,
   "c2": 0.0,
   "c3": 0.0,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": 0.2434684,
+  "c6": 0.1825346,
   "c7": 0.0,
   "c8": 0.0,
   "c9": -0.26666668
  },
  "evidence_coverage": {
-  "ecs": 68,
-  "events_90d": 5,
-  "recency_days": 15.1,
+  "ecs": 87,
+  "events_90d": 6,
+  "recency_days": 0.1,
   "substrate_active": 1,
-  "type_diversity": 2,
-  "as_of": "2026-11-28T00:01:29.436740+00:00",
-  "source_sha256": "b12d8acbe4d18f2955440e843ab49a430680b6b4223fa1abc84a4a1b8e05e4e8",
+  "type_diversity": 3,
+  "as_of": "2026-12-01T00:02:51.942976+00:00",
+  "source_sha256": "f56cf40023453d61ada2d0ffdde396d47bd7966db91a873c898b0a7b7a177f41",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "LUNR",
+   "evidence_type": "EXEC_CHANGE",
+   "filing_date": "2026-11-30",
+   "accession_number": "0001193125-26-482127",
+   "excerpt": "On November&#160;23, 2026, Christopher Johnson notified Intuitive Machines, Inc.",
+   "source_hash": "5edf4dad671c97be78ec58cfa262ad6f2da5016048ab5c7281623e46844e52ca",
+   "available_as_of": "2026-11-30T14:31:32-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "LUNR",
    "evidence_type": "OTHER_MATERIAL",
@@ -594,21 +604,21 @@
   "formula": "sum(weight * confidence * score) / sum(weight * confidence), excluding not_implemented components",
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
-  "denominator": 0.4385,
-  "reconstructed_score": -0.00034118086046638907,
-  "stored_score": -0.0003,
+  "denominator": 0.4745,
+  "reconstructed_score": 0.09589969258654264,
+  "stored_score": 0.0959,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": -0.6744999999999999,
+    "score": -0.272,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
-    "effective_weight": 0.24629418472063855,
-    "contribution": -0.16612542759407067,
+    "effective_weight": 0.22760800842992623,
+    "contribution": -0.06190937829293994,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -631,7 +641,7 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.036,
-    "effective_weight": 0.08209806157354617,
+    "effective_weight": 0.07586933614330875,
     "contribution": 0.0,
     "input_status": "NOT_ASSESSED"
    },
@@ -643,8 +653,8 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1275,
-    "effective_weight": 0.29076396807297605,
-    "contribution": 0.17445838084378562,
+    "effective_weight": 0.26870389884088514,
+    "contribution": 0.1612223393045311,
     "input_status": "FROZEN_2026-05-18"
    },
    {
@@ -655,20 +665,20 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.015,
-    "effective_weight": 0.03420752565564424,
+    "effective_weight": 0.03161222339304531,
     "contribution": 0.0,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c6",
-    "score": 0.2434684100835948,
-    "confidence": 0.4,
+    "score": 0.18253460616340578,
+    "confidence": 0.6,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
-    "weight_times_confidence": 0.072,
-    "effective_weight": 0.16419612314709234,
-    "contribution": 0.03997656904451271,
+    "weight_times_confidence": 0.108,
+    "effective_weight": 0.22760800842992623,
+    "contribution": 0.041546338178393726,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -703,24 +713,25 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.08,
-    "effective_weight": 0.18244013683010263,
-    "contribution": -0.048650703154694046,
+    "effective_weight": 0.16859852476290835,
+    "contribution": -0.04495960660344223,
     "input_status": "NOT_ASSESSED"
    }
   ],
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-08-29T17:01:39.841578-07:00",
-  "window_end_inclusive": "2026-11-27T17:01:39.841578-07:00",
-  "event_objects": 5,
-  "distinct_accessions": 4,
+  "window_start_exclusive": "2026-09-01T17:03:02.520765-07:00",
+  "window_end_inclusive": "2026-11-30T17:03:02.520765-07:00",
+  "event_objects": 6,
+  "distinct_accessions": 5,
   "objects_without_accession": 0,
   "by_event_type": {
+   "EXEC_CHANGE": 1,
    "INSIDER_SELL": 3,
    "OTHER_MATERIAL": 2
   },
-  "largest_type_share": 0.6,
+  "largest_type_share": 0.5,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -728,21 +739,21 @@
  "evidence_objects_collection": {
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for LUNR in the declared corpus",
-  "returned": 56,
-  "total_available": 56,
+  "returned": 57,
+  "total_available": 57,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-02-25T06:49:24-07:00",
-  "newest_returned_available_as_of": "2026-11-12T15:33:46-07:00",
-  "build_id": "why-2026-11-28T000139",
+  "newest_returned_available_as_of": "2026-11-30T14:31:32-07:00",
+  "build_id": "why-2026-12-01T000302",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-11-27T17:01:39.841578-07:00",
+  "corpus_end": "2026-11-30T17:03:02.520765-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/LUNR.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-11-28T000139",
+ "build_id": "why-2026-12-01T000302",
  "corrections": [
   {
    "original": {
@@ -898,6 +909,10 @@
  ],
  "label_history": [
   {
+   "date": "2026-11-30",
+   "label": "WATCH"
+  },
+  {
    "date": "2026-11-27",
    "label": "WEAKENING"
   },
@@ -1011,10 +1026,6 @@
   },
   {
    "date": "2026-10-20",
-   "label": "WEAKENING"
-  },
-  {
-   "date": "2026-10-19",
    "label": "WEAKENING"
   }
  ],
