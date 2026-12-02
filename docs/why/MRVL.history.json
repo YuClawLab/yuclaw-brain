@@ -1,21 +1,21 @@
 {
  "schema": "WhyHistory.v1",
  "ticker": "MRVL",
- "build_id": "why-2026-12-01T000302",
- "generated": "2026-12-01T00:03:02.009291+00:00",
+ "build_id": "why-2026-12-02T000333",
+ "generated": "2026-12-02T00:03:33.473269+00:00",
  "collection": {
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for MRVL in the declared corpus",
-  "returned": 43,
-  "total_available": 43,
+  "returned": 44,
+  "total_available": 44,
   "cap": null,
   "ordering": "available_as_of ASC, accession_number ASC, source_hash ASC",
   "oldest_returned_available_as_of": "2026-02-18T04:05:14-07:00",
-  "newest_returned_available_as_of": "2026-11-17T17:08:30.777160-07:00",
-  "build_id": "why-2026-12-01T000302",
+  "newest_returned_available_as_of": "2026-12-01T14:15:04-07:00",
+  "build_id": "why-2026-12-02T000333",
   "completeness": "COMPLETE",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-11-30T17:03:02.590046-07:00",
+  "corpus_end": "2026-12-01T17:03:34.006574-07:00",
   "note": "COMPLETE for the declared scope and build; not a claim to hold every SEC filing ever made"
  },
  "evidence_objects": [
@@ -448,6 +448,16 @@
    "source_hash": "3b4ded266187842c65f02c799df279ba0950128a01a32199c8a3163702df029b",
    "available_as_of": "2026-11-17T17:08:30.777160-07:00",
    "protocol_id": null
+  },
+  {
+   "ticker": "MRVL",
+   "evidence_type": "OTHER_MATERIAL",
+   "filing_date": "2026-12-01",
+   "accession_number": "0001835632-26-000034",
+   "excerpt": "0001835632 us-gaap:PreferredStockMember 2026-01-31 0001835632 us-gaap:CommonStockMember 2026-01-31",
+   "source_hash": "85b95b3a2bc2bec9229507c3c70828477d95543bfe33ac264d4e81caba2371cb",
+   "available_as_of": "2026-12-01T14:15:04-07:00",
+   "protocol_id": null
   }
  ],
  "corrections": [
@@ -525,6 +535,31 @@
     "verified_against": "primary document (EDGAR)"
    },
    "corrected_at": "2026-09-15T04:05:28.838883+00:00"
+  },
+  {
+   "original": {
+    "ticker": "MRVL",
+    "accession_number": "0001835632-26-000025",
+    "source_hash": "85b95b3a2bc2bec9229507c3c70828477d95543bfe33ac264d4e81caba2371cb",
+    "excerpt_sha256": "0af072c27d3b8d9f14f59245bdcf69be4c7901f5feb5d7f7acd52d3741356438"
+   },
+   "rule_ids": [
+    "xbrl_context"
+   ],
+   "recorded_at": "2026-09-15T04:05:28.838883+00:00",
+   "correction_id": "exc-85b95b3a2bc2bec9",
+   "kind": "quality_flag",
+   "status": "CONFIRMED",
+   "reason": "verified against the primary document: the excerpt is XBRL context/taxonomy data at its source location, not event-bearing prose; no corrected text exists for this object",
+   "corrected_excerpt": null,
+   "corrected_sha256": null,
+   "source_location": {
+    "accession_number": "0001835632-26-000025",
+    "document_url": "https://www.sec.gov/Archives/edgar/data/1835632/000183563226000025/mrvl-20260801.htm",
+    "char_offset": 540,
+    "verified_against": "primary document (EDGAR)"
+   },
+   "corrected_at": null
   },
   {
    "original": {

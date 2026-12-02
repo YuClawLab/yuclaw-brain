@@ -1,20 +1,20 @@
 {
  "ticker": "WMT",
- "generated": "2026-12-01T00:03:02.009291+00:00",
- "label": "WATCH",
- "score": 0.0302,
+ "generated": "2026-12-02T00:03:33.473269+00:00",
+ "label": "WEAKENING",
+ "score": -0.0593,
  "threshold_band": {
-  "floor": 0.0,
-  "ceiling": 0.2
+  "floor": -0.2,
+  "ceiling": 0.0
  },
  "components": {
-  "c1": 0.474,
+  "c1": 0.2515,
   "c2": 0.0,
-  "c3": -0.79720455,
+  "c3": -0.5725069,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": -0.19223316,
-  "c7": 0.4746069,
+  "c6": -0.46211717,
+  "c7": 0.35253304,
   "c8": 0.0,
   "c9": -0.53333336
  },
@@ -24,11 +24,21 @@
   "recency_days": 0.1,
   "substrate_active": 1,
   "type_diversity": 2,
-  "as_of": "2026-12-01T00:02:51.942976+00:00",
-  "source_sha256": "f56cf40023453d61ada2d0ffdde396d47bd7966db91a873c898b0a7b7a177f41",
+  "as_of": "2026-12-02T00:03:23.542783+00:00",
+  "source_sha256": "b9107f2e68e33b9f73ff24fe9aba76249fb0ddd09a2f0a6ca68c9c98713d1207",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "WMT",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-01",
+   "accession_number": "0001781198-26-000010",
+   "excerpt": "Kumar Suresh S 33268 shares @ $131.86 on 2026-11-27 ($4,386,718)",
+   "source_hash": "b59233695a4d81c458cc0e04a449692f26d2b298fa7f7568084240cda4c70a0b",
+   "available_as_of": "2026-12-01T14:36:37.418881-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "WMT",
    "evidence_type": "OTHER_MATERIAL",
@@ -885,20 +895,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.7065,
-  "reconstructed_score": 0.03022281648559033,
-  "stored_score": 0.0302,
+  "reconstructed_score": -0.059296696382996325,
+  "stored_score": -0.0593,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": 0.47400000000000003,
+    "score": 0.2515,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.15286624203821655,
-    "contribution": 0.07245859872611465,
+    "contribution": 0.03844585987261146,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -915,14 +925,14 @@
    },
    {
     "id": "c3",
-    "score": -0.7972045341464196,
+    "score": -0.5725069239526205,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
     "effective_weight": 0.13588110403397027,
-    "contribution": -0.10832503224070245,
+    "contribution": -0.07779287289377433,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -951,26 +961,26 @@
    },
    {
     "id": "c6",
-    "score": -0.1922331609162186,
+    "score": -0.46211715726000974,
     "confidence": 1.0,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.18,
     "effective_weight": 0.25477707006369427,
-    "contribution": -0.048976601507316836,
+    "contribution": -0.11773685535286872,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": 0.47460690756711854,
+    "score": 0.3525330367833308,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
     "effective_weight": 0.14154281670205238,
-    "contribution": 0.06717719852330058,
+    "contribution": 0.049898519006840884,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1001,8 +1011,8 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-01T17:03:02.920536-07:00",
-  "window_end_inclusive": "2026-11-30T17:03:02.920536-07:00",
+  "window_start_exclusive": "2026-09-02T17:03:34.324679-07:00",
+  "window_end_inclusive": "2026-12-01T17:03:34.324679-07:00",
   "event_objects": 19,
   "distinct_accessions": 14,
   "objects_without_accession": 0,
@@ -1018,21 +1028,21 @@
  "evidence_objects_collection": {
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for WMT in the declared corpus",
-  "returned": 85,
-  "total_available": 85,
+  "returned": 86,
+  "total_available": 86,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-02-19T16:40:27-07:00",
-  "newest_returned_available_as_of": "2026-11-30T14:08:59-07:00",
-  "build_id": "why-2026-12-01T000302",
+  "newest_returned_available_as_of": "2026-12-01T14:36:37.418881-07:00",
+  "build_id": "why-2026-12-02T000333",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-11-30T17:03:02.920536-07:00",
+  "corpus_end": "2026-12-01T17:03:34.324679-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/WMT.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-01T000302",
+ "build_id": "why-2026-12-02T000333",
  "corrections": [
   {
    "original": {
@@ -1086,6 +1096,10 @@
   }
  ],
  "label_history": [
+  {
+   "date": "2026-12-01",
+   "label": "WEAKENING"
+  },
   {
    "date": "2026-11-30",
    "label": "WATCH"
@@ -1200,10 +1214,6 @@
   },
   {
    "date": "2026-10-21",
-   "label": "WATCH"
-  },
-  {
-   "date": "2026-10-20",
    "label": "WATCH"
   }
  ],

@@ -1,34 +1,54 @@
 {
  "ticker": "KO",
- "generated": "2026-12-01T00:03:02.009291+00:00",
+ "generated": "2026-12-02T00:03:33.473269+00:00",
  "label": "WEAKENING",
- "score": -0.0296,
+ "score": -0.0428,
  "threshold_band": {
   "floor": -0.2,
   "ceiling": 0.0
  },
  "components": {
-  "c1": 0.2295,
+  "c1": 0.0625,
   "c2": 0.0,
-  "c3": -0.79720455,
+  "c3": -0.5725069,
   "c4": 0.6,
   "c5": 0.0,
   "c6": -0.46211717,
-  "c7": 0.53526825,
+  "c7": 0.40643498,
   "c8": 0.0,
   "c9": -0.2
  },
  "evidence_coverage": {
-  "ecs": 82,
-  "events_90d": 9,
-  "recency_days": 7.1,
+  "ecs": 87,
+  "events_90d": 11,
+  "recency_days": 0.3,
   "substrate_active": 1,
   "type_diversity": 2,
-  "as_of": "2026-12-01T00:02:51.942976+00:00",
-  "source_sha256": "f56cf40023453d61ada2d0ffdde396d47bd7966db91a873c898b0a7b7a177f41",
+  "as_of": "2026-12-02T00:03:23.542783+00:00",
+  "source_sha256": "b9107f2e68e33b9f73ff24fe9aba76249fb0ddd09a2f0a6ca68c9c98713d1207",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "KO",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-01",
+   "accession_number": "0000021344-26-000179",
+   "excerpt": "Braun Henrique S 38387 shares @ $97.13 on 2026-11-27 ($3,728,441)",
+   "source_hash": "cef8dd1367a744b20773b40dea82e22bf72fff77800e32675dc7756df025901a",
+   "available_as_of": "2026-12-01T10:39:59.390345-07:00",
+   "protocol_id": null
+  },
+  {
+   "ticker": "KO",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-01",
+   "accession_number": "0000021344-26-000179",
+   "excerpt": "Braun Henrique S 55500 shares @ $97.39 on 2026-11-27 ($5,405,300)",
+   "source_hash": "3c191c22bb2720f80529587147147d83a1e46c50b98e1c16194ad3d201755289",
+   "available_as_of": "2026-12-01T10:39:59.390345-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "KO",
    "evidence_type": "OTHER_MATERIAL",
@@ -515,20 +535,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.7065,
-  "reconstructed_score": -0.029582307318518044,
-  "stored_score": -0.0296,
+  "reconstructed_score": -0.04281423039165233,
+  "stored_score": -0.0428,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": 0.22949999999999998,
+    "score": 0.0625,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.15286624203821655,
-    "contribution": 0.03508280254777069,
+    "contribution": 0.009554140127388535,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -545,14 +565,14 @@
    },
    {
     "id": "c3",
-    "score": -0.7972045341464196,
+    "score": -0.5725069239526205,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
     "effective_weight": 0.13588110403397027,
-    "contribution": -0.10832503224070245,
+    "contribution": -0.07779287289377433,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -593,14 +613,14 @@
    },
    {
     "id": "c7",
-    "score": 0.5352682346432504,
+    "score": 0.40643499234550945,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
     "effective_weight": 0.14154281670205238,
-    "contribution": 0.07576337362254075,
+    "contribution": 0.057527953622860506,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -631,16 +651,16 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-01T17:03:02.470602-07:00",
-  "window_end_inclusive": "2026-11-30T17:03:02.470602-07:00",
-  "event_objects": 9,
-  "distinct_accessions": 6,
+  "window_start_exclusive": "2026-09-02T17:03:33.890305-07:00",
+  "window_end_inclusive": "2026-12-01T17:03:33.890305-07:00",
+  "event_objects": 11,
+  "distinct_accessions": 7,
   "objects_without_accession": 0,
   "by_event_type": {
-   "INSIDER_SELL": 8,
+   "INSIDER_SELL": 10,
    "OTHER_MATERIAL": 1
   },
-  "largest_type_share": 0.8888888888888888,
+  "largest_type_share": 0.9090909090909091,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -648,21 +668,21 @@
  "evidence_objects_collection": {
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for KO in the declared corpus",
-  "returned": 48,
-  "total_available": 48,
+  "returned": 50,
+  "total_available": 50,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-02-27T10:00:14-07:00",
-  "newest_returned_available_as_of": "2026-11-23T14:35:42-07:00",
-  "build_id": "why-2026-12-01T000302",
+  "newest_returned_available_as_of": "2026-12-01T10:39:59.390345-07:00",
+  "build_id": "why-2026-12-02T000333",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-11-30T17:03:02.470602-07:00",
+  "corpus_end": "2026-12-01T17:03:33.890305-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/KO.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-01T000302",
+ "build_id": "why-2026-12-02T000333",
  "corrections": [
   {
    "original": {
@@ -716,6 +736,10 @@
   }
  ],
  "label_history": [
+  {
+   "date": "2026-12-01",
+   "label": "WEAKENING"
+  },
   {
    "date": "2026-11-30",
    "label": "WEAKENING"
@@ -831,10 +855,6 @@
   {
    "date": "2026-10-21",
    "label": "WATCH"
-  },
-  {
-   "date": "2026-10-20",
-   "label": "NEUTRAL"
   }
  ],
  "as_of_recipe": "Load /why/{TICKER}.json for history_url and history_manifest_url. Use ONLY the COMPLETE history file whose build_id, SHA-256, byte count and object count match the manifest. Filter available_as_of <= D after normalizing timestamps to UTC; a date-only D means 23:59:59.999999 UTC. Do not substitute filing_date or generated. A capped PREVIEW returns INCOMPLETE unless returned equals total_available; it cannot establish zero historical evidence. D outside corpus_start/corpus_end returns OUT_OF_RANGE. Classification at D uses the label_history entry with the maximum eligible date, not list order. Before that ribbon, use yuclaw replay TICKER --date D on a research backend.",

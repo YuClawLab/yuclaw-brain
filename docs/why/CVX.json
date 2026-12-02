@@ -1,31 +1,31 @@
 {
  "ticker": "CVX",
- "generated": "2026-12-01T00:03:02.009291+00:00",
+ "generated": "2026-12-02T00:03:33.473269+00:00",
  "label": "WATCH",
- "score": 0.0313,
+ "score": 0.0258,
  "threshold_band": {
   "floor": 0.0,
   "ceiling": 0.2
  },
  "components": {
-  "c1": -0.3755,
+  "c1": -0.3855,
   "c2": 0.0,
-  "c3": 0.42749518,
+  "c3": 0.3747129,
   "c4": 0.6,
-  "c5": -0.07318829,
+  "c5": 0.01946421,
   "c6": -0.46211717,
-  "c7": 0.5441271,
+  "c7": 0.5182908,
   "c8": 0.0,
   "c9": -0.26666668
  },
  "evidence_coverage": {
-  "ecs": 90,
+  "ecs": 89,
   "events_90d": 9,
-  "recency_days": 5.0,
+  "recency_days": 6.0,
   "substrate_active": 1,
   "type_diversity": 3,
-  "as_of": "2026-12-01T00:02:51.942976+00:00",
-  "source_sha256": "f56cf40023453d61ada2d0ffdde396d47bd7966db91a873c898b0a7b7a177f41",
+  "as_of": "2026-12-02T00:03:23.542783+00:00",
+  "source_sha256": "b9107f2e68e33b9f73ff24fe9aba76249fb0ddd09a2f0a6ca68c9c98713d1207",
   "metric_id": "ecs"
  },
  "evidence_objects": [
@@ -665,20 +665,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.7415,
-  "reconstructed_score": 0.0313208502181863,
-  "stored_score": 0.0313,
+  "reconstructed_score": 0.025794081489433598,
+  "stored_score": 0.0258,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": -0.3755,
+    "score": -0.3855,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.1456507080242751,
-    "contribution": -0.0546918408631153,
+    "contribution": -0.05614834794335805,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -695,14 +695,14 @@
    },
    {
     "id": "c3",
-    "score": 0.42749517218341365,
+    "score": 0.3747129037823685,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
     "effective_weight": 0.1294672960215779,
-    "contribution": 0.05534664400486543,
+    "contribution": 0.048513066437096936,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -719,14 +719,14 @@
    },
    {
     "id": "c5",
-    "score": -0.07318828676088476,
+    "score": 0.01946420922219816,
     "confidence": 1.0,
     "nominal_weight": 0.05,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.05,
     "effective_weight": 0.06743088334457181,
-    "contribution": -0.00493515082676229,
+    "contribution": 0.0013124888214563828,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -743,14 +743,14 @@
    },
    {
     "id": "c7",
-    "score": 0.5441270988535674,
+    "score": 0.518290838403328,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
     "effective_weight": 0.13486176668914363,
-    "contribution": 0.0733819418548304,
+    "contribution": 0.06989761812587027,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -781,8 +781,8 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-01T17:03:02.258842-07:00",
-  "window_end_inclusive": "2026-11-30T17:03:02.258842-07:00",
+  "window_start_exclusive": "2026-09-02T17:03:33.686564-07:00",
+  "window_end_inclusive": "2026-12-01T17:03:33.686564-07:00",
   "event_objects": 9,
   "distinct_accessions": 7,
   "objects_without_accession": 0,
@@ -805,17 +805,21 @@
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-02-20T14:44:53-07:00",
   "newest_returned_available_as_of": "2026-11-25T16:02:11.065884-07:00",
-  "build_id": "why-2026-12-01T000302",
+  "build_id": "why-2026-12-02T000333",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-11-30T17:03:02.258842-07:00",
+  "corpus_end": "2026-12-01T17:03:33.686564-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/CVX.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-01T000302",
+ "build_id": "why-2026-12-02T000333",
  "corrections": [],
  "label_history": [
+  {
+   "date": "2026-12-01",
+   "label": "WATCH"
+  },
   {
    "date": "2026-11-30",
    "label": "WATCH"
@@ -930,10 +934,6 @@
   },
   {
    "date": "2026-10-21",
-   "label": "WATCH"
-  },
-  {
-   "date": "2026-10-20",
    "label": "WATCH"
   }
  ],

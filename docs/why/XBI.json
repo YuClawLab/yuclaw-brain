@@ -1,16 +1,16 @@
 {
  "ticker": "XBI",
- "generated": "2026-12-01T00:03:02.009291+00:00",
- "label": "NEUTRAL",
- "score": 0.2338,
+ "generated": "2026-12-02T00:03:33.473269+00:00",
+ "label": "WATCH",
+ "score": 0.0565,
  "threshold_band": {
-  "floor": 0.2,
-  "ceiling": 0.4
+  "floor": 0.0,
+  "ceiling": 0.2
  },
  "components": {
-  "c1": 0.0875,
+  "c1": 0.0815,
   "c2": 0.0,
-  "c3": 0.5323133,
+  "c3": -0.24872619,
   "c4": 0.6,
   "c5": 0.0,
   "c6": 0.0,
@@ -24,8 +24,8 @@
   "recency_days": null,
   "substrate_active": 0,
   "type_diversity": 0,
-  "as_of": "2026-12-01T00:02:51.942976+00:00",
-  "source_sha256": "f56cf40023453d61ada2d0ffdde396d47bd7966db91a873c898b0a7b7a177f41",
+  "as_of": "2026-12-02T00:03:23.542783+00:00",
+  "source_sha256": "b9107f2e68e33b9f73ff24fe9aba76249fb0ddd09a2f0a6ca68c9c98713d1207",
   "metric_id": "ecs"
  },
  "evidence_objects": [],
@@ -34,20 +34,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.4265,
-  "reconstructed_score": 0.2338071307968823,
-  "stored_score": 0.2338,
+  "reconstructed_score": 0.05648523357490656,
+  "stored_score": 0.0565,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": 0.08750000000000001,
+    "score": 0.08149999999999999,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.2532239155920281,
-    "contribution": 0.022157092614302463,
+    "contribution": 0.02063774912075029,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -64,14 +64,14 @@
    },
    {
     "id": "c3",
-    "score": 0.5323132772729545,
+    "score": -0.24872619319759384,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
     "effective_weight": 0.2250879249706917,
-    "contribution": 0.1198172910157178,
+    "contribution": -0.05598526271270577,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -150,8 +150,8 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-01T17:03:02.936425-07:00",
-  "window_end_inclusive": "2026-11-30T17:03:02.936425-07:00",
+  "window_start_exclusive": "2026-09-02T17:03:34.339878-07:00",
+  "window_end_inclusive": "2026-12-01T17:03:34.339878-07:00",
   "event_objects": 0,
   "distinct_accessions": 0,
   "objects_without_accession": 0,
@@ -170,17 +170,21 @@
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": null,
   "newest_returned_available_as_of": null,
-  "build_id": "why-2026-12-01T000302",
+  "build_id": "why-2026-12-02T000333",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-11-30T17:03:02.936425-07:00",
+  "corpus_end": "2026-12-01T17:03:34.339878-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/XBI.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-01T000302",
+ "build_id": "why-2026-12-02T000333",
  "corrections": [],
  "label_history": [
+  {
+   "date": "2026-12-01",
+   "label": "WATCH"
+  },
   {
    "date": "2026-11-30",
    "label": "NEUTRAL"
@@ -296,10 +300,6 @@
   {
    "date": "2026-10-21",
    "label": "WEAKENING"
-  },
-  {
-   "date": "2026-10-20",
-   "label": "NEUTRAL"
   }
  ],
  "as_of_recipe": "Load /why/{TICKER}.json for history_url and history_manifest_url. Use ONLY the COMPLETE history file whose build_id, SHA-256, byte count and object count match the manifest. Filter available_as_of <= D after normalizing timestamps to UTC; a date-only D means 23:59:59.999999 UTC. Do not substitute filing_date or generated. A capped PREVIEW returns INCOMPLETE unless returned equals total_available; it cannot establish zero historical evidence. D outside corpus_start/corpus_end returns OUT_OF_RANGE. Classification at D uses the label_history entry with the maximum eligible date, not list order. Before that ribbon, use yuclaw replay TICKER --date D on a research backend.",

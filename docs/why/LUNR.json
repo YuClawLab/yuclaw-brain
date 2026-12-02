@@ -1,19 +1,19 @@
 {
  "ticker": "LUNR",
- "generated": "2026-12-01T00:03:02.009291+00:00",
+ "generated": "2026-12-02T00:03:33.473269+00:00",
  "label": "WATCH",
- "score": 0.0959,
+ "score": 0.1286,
  "threshold_band": {
   "floor": 0.0,
   "ceiling": 0.2
  },
  "components": {
-  "c1": -0.272,
+  "c1": -0.1115,
   "c2": 0.0,
   "c3": 0.0,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": 0.1825346,
+  "c6": 0.1656588,
   "c7": 0.0,
   "c8": 0.0,
   "c9": -0.26666668
@@ -21,11 +21,11 @@
  "evidence_coverage": {
   "ecs": 87,
   "events_90d": 6,
-  "recency_days": 0.1,
+  "recency_days": 1.1,
   "substrate_active": 1,
   "type_diversity": 3,
-  "as_of": "2026-12-01T00:02:51.942976+00:00",
-  "source_sha256": "f56cf40023453d61ada2d0ffdde396d47bd7966db91a873c898b0a7b7a177f41",
+  "as_of": "2026-12-02T00:03:23.542783+00:00",
+  "source_sha256": "b9107f2e68e33b9f73ff24fe9aba76249fb0ddd09a2f0a6ca68c9c98713d1207",
   "metric_id": "ecs"
  },
  "evidence_objects": [
@@ -605,20 +605,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.4745,
-  "reconstructed_score": 0.09589969258654264,
-  "stored_score": 0.0959,
+  "reconstructed_score": 0.12858970850304877,
+  "stored_score": 0.1286,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": -0.272,
+    "score": -0.1115,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.22760800842992623,
-    "contribution": -0.06190937829293994,
+    "contribution": -0.025378292939936774,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -671,14 +671,14 @@
    },
    {
     "id": "c6",
-    "score": 0.18253460616340578,
+    "score": 0.16565879646324055,
     "confidence": 0.6,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.22760800842992623,
-    "contribution": 0.041546338178393726,
+    "contribution": 0.03770526874189669,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -721,8 +721,8 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-01T17:03:02.520765-07:00",
-  "window_end_inclusive": "2026-11-30T17:03:02.520765-07:00",
+  "window_start_exclusive": "2026-09-02T17:03:33.941267-07:00",
+  "window_end_inclusive": "2026-12-01T17:03:33.941267-07:00",
   "event_objects": 6,
   "distinct_accessions": 5,
   "objects_without_accession": 0,
@@ -745,15 +745,15 @@
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-02-25T06:49:24-07:00",
   "newest_returned_available_as_of": "2026-11-30T14:31:32-07:00",
-  "build_id": "why-2026-12-01T000302",
+  "build_id": "why-2026-12-02T000333",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-11-30T17:03:02.520765-07:00",
+  "corpus_end": "2026-12-01T17:03:33.941267-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/LUNR.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-01T000302",
+ "build_id": "why-2026-12-02T000333",
  "corrections": [
   {
    "original": {
@@ -909,6 +909,10 @@
  ],
  "label_history": [
   {
+   "date": "2026-12-01",
+   "label": "WATCH"
+  },
+  {
    "date": "2026-11-30",
    "label": "WATCH"
   },
@@ -1022,10 +1026,6 @@
   },
   {
    "date": "2026-10-21",
-   "label": "WEAKENING"
-  },
-  {
-   "date": "2026-10-20",
    "label": "WEAKENING"
   }
  ],

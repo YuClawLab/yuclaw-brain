@@ -1,34 +1,44 @@
 {
  "ticker": "GS",
- "generated": "2026-12-01T00:03:02.009291+00:00",
+ "generated": "2026-12-02T00:03:33.473269+00:00",
  "label": "WATCH",
- "score": 0.0296,
+ "score": 0.0592,
  "threshold_band": {
   "floor": 0.0,
   "ceiling": 0.2
  },
  "components": {
-  "c1": -0.5115,
+  "c1": -0.424,
   "c2": 0.0,
-  "c3": -0.39445496,
+  "c3": -0.3003291,
   "c4": 0.6,
   "c5": 0.55431795,
-  "c6": 0.04452584,
-  "c7": 0.036654357,
+  "c6": -0.004435602,
+  "c7": 0.08933597,
   "c8": 0.0,
   "c9": 0.0
  },
  "evidence_coverage": {
-  "ecs": 77,
-  "events_90d": 10,
-  "recency_days": 17.1,
+  "ecs": 87,
+  "events_90d": 11,
+  "recency_days": 0.1,
   "substrate_active": 1,
   "type_diversity": 2,
-  "as_of": "2026-12-01T00:02:51.942976+00:00",
-  "source_sha256": "f56cf40023453d61ada2d0ffdde396d47bd7966db91a873c898b0a7b7a177f41",
+  "as_of": "2026-12-02T00:03:23.542783+00:00",
+  "source_sha256": "b9107f2e68e33b9f73ff24fe9aba76249fb0ddd09a2f0a6ca68c9c98713d1207",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "GS",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-01",
+   "accession_number": "0001910388-26-000018",
+   "excerpt": "LESLIE ERICKA T S 279 shares @ $812.28 on 2026-11-27 ($226,626)",
+   "source_hash": "31a7ecfed7c81b7db1512a25437ed3f23d8b07994eea78ca4467e4787cf253e2",
+   "available_as_of": "2026-12-01T14:07:25.028492-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "GS",
    "evidence_type": "OTHER_MATERIAL",
@@ -564,21 +574,21 @@
   "formula": "sum(weight * confidence * score) / sum(weight * confidence), excluding not_implemented components",
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
-  "denominator": 0.6068333333333333,
-  "reconstructed_score": 0.02962513160022129,
-  "stored_score": 0.0296,
+  "denominator": 0.6428333333333334,
+  "reconstructed_score": 0.05918619038074752,
+  "stored_score": 0.0592,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": -0.5115,
+    "score": -0.424,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
-    "effective_weight": 0.1779730843174952,
-    "contribution": -0.09103323262839878,
+    "effective_weight": 0.16800622245268343,
+    "contribution": -0.07123463831993777,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -595,14 +605,14 @@
    },
    {
     "id": "c3",
-    "score": -0.3944549630972952,
+    "score": -0.30032910075818103,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
-    "effective_weight": 0.15819829717110684,
-    "contribution": -0.06240210347268389,
+    "effective_weight": 0.14933886440238528,
+    "contribution": -0.0448508068542163,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -613,8 +623,8 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1275,
-    "effective_weight": 0.21010711343037627,
-    "contribution": 0.12606426805822576,
+    "effective_weight": 0.19834067928441793,
+    "contribution": 0.11900440757065076,
     "input_status": "FROZEN_2026-05-18"
    },
    {
@@ -625,32 +635,32 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.05,
-    "effective_weight": 0.08239494644328482,
-    "contribution": 0.04567299823004365,
+    "effective_weight": 0.077780658542909,
+    "contribution": 0.043115215596471065,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c6",
-    "score": 0.04452583983570734,
-    "confidence": 0.4,
+    "score": -0.0044356019709443015,
+    "confidence": 0.6,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
-    "weight_times_confidence": 0.072,
-    "effective_weight": 0.11864872287833012,
-    "contribution": 0.005282934031591752,
+    "weight_times_confidence": 0.108,
+    "effective_weight": 0.16800622245268343,
+    "contribution": -0.0007452087314420294,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": 0.03665435589305537,
+    "score": 0.08933596976139752,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
-    "effective_weight": 0.16478989288656964,
-    "contribution": 0.006040267381442798,
+    "effective_weight": 0.155561317085818,
+    "contribution": 0.013897221119221807,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -673,7 +683,7 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.05333333333333333,
-    "effective_weight": 0.08788794287283713,
+    "effective_weight": 0.08296603577910291,
     "contribution": 0.0,
     "input_status": "NOT_ASSESSED"
    }
@@ -681,16 +691,16 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-01T17:03:02.373880-07:00",
-  "window_end_inclusive": "2026-11-30T17:03:02.373880-07:00",
-  "event_objects": 10,
-  "distinct_accessions": 6,
+  "window_start_exclusive": "2026-09-02T17:03:33.795881-07:00",
+  "window_end_inclusive": "2026-12-01T17:03:33.795881-07:00",
+  "event_objects": 11,
+  "distinct_accessions": 7,
   "objects_without_accession": 0,
   "by_event_type": {
-   "INSIDER_SELL": 7,
+   "INSIDER_SELL": 8,
    "OTHER_MATERIAL": 3
   },
-  "largest_type_share": 0.7,
+  "largest_type_share": 0.7272727272727273,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -698,21 +708,21 @@
  "evidence_objects_collection": {
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for GS in the declared corpus",
-  "returned": 53,
-  "total_available": 53,
+  "returned": 54,
+  "total_available": 54,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-04-09T19:58:33-06:00",
-  "newest_returned_available_as_of": "2026-11-13T14:24:39-07:00",
-  "build_id": "why-2026-12-01T000302",
+  "newest_returned_available_as_of": "2026-12-01T14:07:25.028492-07:00",
+  "build_id": "why-2026-12-02T000333",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-11-30T17:03:02.373880-07:00",
+  "corpus_end": "2026-12-01T17:03:33.795881-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/GS.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-01T000302",
+ "build_id": "why-2026-12-02T000333",
  "corrections": [
   {
    "original": {
@@ -766,6 +776,10 @@
   }
  ],
  "label_history": [
+  {
+   "date": "2026-12-01",
+   "label": "WATCH"
+  },
   {
    "date": "2026-11-30",
    "label": "WATCH"
@@ -880,10 +894,6 @@
   },
   {
    "date": "2026-10-21",
-   "label": "WATCH"
-  },
-  {
-   "date": "2026-10-20",
    "label": "WATCH"
   }
  ],
