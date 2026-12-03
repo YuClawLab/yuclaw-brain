@@ -1,8 +1,8 @@
 {
  "ticker": "CRCL",
- "generated": "2026-12-02T00:03:33.473269+00:00",
+ "generated": "2026-12-03T00:01:01.282861+00:00",
  "label": "WATCH",
- "score": 0.0042,
+ "score": 0.0084,
  "threshold_band": {
   "floor": 0.0,
   "ceiling": 0.2
@@ -13,19 +13,19 @@
   "c3": 0.0,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": -0.13828747,
+  "c6": -0.12539442,
   "c7": 0.0,
   "c8": 0.0,
   "c9": 0.73333335
  },
  "evidence_coverage": {
   "ecs": 76,
-  "events_90d": 39,
-  "recency_days": 18.1,
+  "events_90d": 34,
+  "recency_days": 19.1,
   "substrate_active": 1,
   "type_diversity": 2,
-  "as_of": "2026-12-02T00:03:23.542783+00:00",
-  "source_sha256": "b9107f2e68e33b9f73ff24fe9aba76249fb0ddd09a2f0a6ca68c9c98713d1207",
+  "as_of": "2026-12-03T00:00:51.118996+00:00",
+  "source_sha256": "e34f4663683e7390d8144b65b914433baa3bbf76e8b1a3093f5d2f1a7043c344",
   "metric_id": "ecs"
  },
  "evidence_objects": [
@@ -1035,8 +1035,8 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.5465,
-  "reconstructed_score": 0.004162710735087151,
-  "stored_score": 0.0042,
+  "reconstructed_score": 0.00840927748530871,
+  "stored_score": 0.0084,
   "missing_components": [],
   "components": [
    {
@@ -1101,14 +1101,14 @@
    },
    {
     "id": "c6",
-    "score": -0.13828747361078633,
+    "score": -0.12539442511636364,
     "confidence": 1.0,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.18,
     "effective_weight": 0.32936870997255263,
-    "contribution": -0.045547566788548106,
+    "contribution": -0.04130100003832655,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1151,16 +1151,16 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-02T17:03:33.669728-07:00",
-  "window_end_inclusive": "2026-12-01T17:03:33.669728-07:00",
-  "event_objects": 39,
-  "distinct_accessions": 19,
+  "window_start_exclusive": "2026-09-03T17:01:01.493076-07:00",
+  "window_end_inclusive": "2026-12-02T17:01:01.493076-07:00",
+  "event_objects": 34,
+  "distinct_accessions": 15,
   "objects_without_accession": 0,
   "by_event_type": {
    "EXEC_CHANGE": 1,
-   "INSIDER_SELL": 38
+   "INSIDER_SELL": 33
   },
-  "largest_type_share": 0.9743589743589743,
+  "largest_type_share": 0.9705882352941176,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -1174,15 +1174,15 @@
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-07-16T01:22:20.663711-06:00",
   "newest_returned_available_as_of": "2026-11-13T15:08:54.422640-07:00",
-  "build_id": "why-2026-12-02T000333",
+  "build_id": "why-2026-12-03T000101",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-01T17:03:33.669728-07:00",
+  "corpus_end": "2026-12-02T17:01:01.493076-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/CRCL.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-02T000333",
+ "build_id": "why-2026-12-03T000101",
  "corrections": [
   {
    "original": {
@@ -1211,6 +1211,10 @@
   }
  ],
  "label_history": [
+  {
+   "date": "2026-12-02",
+   "label": "WATCH"
+  },
   {
    "date": "2026-12-01",
    "label": "WATCH"
@@ -1325,10 +1329,6 @@
   },
   {
    "date": "2026-10-22",
-   "label": "WEAKENING"
-  },
-  {
-   "date": "2026-10-21",
    "label": "WEAKENING"
   }
  ],

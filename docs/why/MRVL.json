@@ -1,31 +1,31 @@
 {
  "ticker": "MRVL",
- "generated": "2026-12-02T00:03:33.473269+00:00",
- "label": "WATCH",
- "score": 0.0887,
+ "generated": "2026-12-03T00:01:01.282861+00:00",
+ "label": "WEAKENING",
+ "score": -0.123,
  "threshold_band": {
-  "floor": 0.0,
-  "ceiling": 0.2
+  "floor": -0.2,
+  "ceiling": 0.0
  },
  "components": {
   "c1": -1.0,
   "c2": 0.0,
-  "c3": 0.67588305,
+  "c3": -0.6019737,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": -0.00019604668,
-  "c7": 0.45343181,
+  "c6": -0.07065128,
+  "c7": 0.32991868,
   "c8": 0.0,
   "c9": -0.2
  },
  "evidence_coverage": {
-  "ecs": 100,
+  "ecs": 99,
   "events_90d": 12,
-  "recency_days": 0.1,
+  "recency_days": 1.1,
   "substrate_active": 1,
   "type_diversity": 5,
-  "as_of": "2026-12-02T00:03:23.542783+00:00",
-  "source_sha256": "b9107f2e68e33b9f73ff24fe9aba76249fb0ddd09a2f0a6ca68c9c98713d1207",
+  "as_of": "2026-12-03T00:00:51.118996+00:00",
+  "source_sha256": "e34f4663683e7390d8144b65b914433baa3bbf76e8b1a3093f5d2f1a7043c344",
   "metric_id": "ecs"
  },
  "evidence_objects": [
@@ -474,9 +474,9 @@
   "formula": "sum(weight * confidence * score) / sum(weight * confidence), excluding not_implemented components",
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
-  "denominator": 0.7065,
-  "reconstructed_score": 0.08873696418070241,
-  "stored_score": 0.0887,
+  "denominator": 0.6705,
+  "reconstructed_score": -0.12299983799471291,
+  "stored_score": -0.123,
   "missing_components": [],
   "components": [
    {
@@ -487,8 +487,8 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
-    "effective_weight": 0.15286624203821655,
-    "contribution": -0.15286624203821655,
+    "effective_weight": 0.1610738255033557,
+    "contribution": -0.1610738255033557,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -505,14 +505,14 @@
    },
    {
     "id": "c3",
-    "score": 0.6758830360159799,
+    "score": -0.6019737109007864,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
-    "effective_weight": 0.13588110403397027,
-    "contribution": 0.09183973313168303,
+    "effective_weight": 0.14317673378076062,
+    "contribution": -0.08618862974865846,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -523,8 +523,8 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1275,
-    "effective_weight": 0.18046709129511676,
-    "contribution": 0.10828025477707005,
+    "effective_weight": 0.19015659955257272,
+    "contribution": 0.11409395973154363,
     "input_status": "FROZEN_2026-05-18"
    },
    {
@@ -535,32 +535,32 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.015,
-    "effective_weight": 0.021231422505307854,
+    "effective_weight": 0.02237136465324385,
     "contribution": 0.0,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c6",
-    "score": -0.00019604667372167192,
-    "confidence": 1.0,
+    "score": -0.07065128119217257,
+    "confidence": 0.8,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
-    "weight_times_confidence": 0.18,
-    "effective_weight": 0.25477707006369427,
-    "contribution": -4.994819712654061e-05,
+    "weight_times_confidence": 0.144,
+    "effective_weight": 0.21476510067114093,
+    "contribution": -0.015173429517782028,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": 0.45343182137402094,
+    "score": 0.32991869362693327,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
-    "effective_weight": 0.14154281670205238,
-    "contribution": 0.0641800171796208,
+    "effective_weight": 0.14914243102162567,
+    "contribution": 0.04920487600699974,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -583,16 +583,16 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.08,
-    "effective_weight": 0.11323425336164189,
-    "contribution": -0.022646850672328373,
+    "effective_weight": 0.11931394481730052,
+    "contribution": -0.0238627889634601,
     "input_status": "NOT_ASSESSED"
    }
   ],
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-02T17:03:34.006574-07:00",
-  "window_end_inclusive": "2026-12-01T17:03:34.006574-07:00",
+  "window_start_exclusive": "2026-09-03T17:01:01.830239-07:00",
+  "window_end_inclusive": "2026-12-02T17:01:01.830239-07:00",
   "event_objects": 12,
   "distinct_accessions": 12,
   "objects_without_accession": 0,
@@ -617,15 +617,15 @@
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-02-18T04:05:14-07:00",
   "newest_returned_available_as_of": "2026-12-01T14:15:04-07:00",
-  "build_id": "why-2026-12-02T000333",
+  "build_id": "why-2026-12-03T000101",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-01T17:03:34.006574-07:00",
+  "corpus_end": "2026-12-02T17:01:01.830239-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/MRVL.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-02T000333",
+ "build_id": "why-2026-12-03T000101",
  "corrections": [
   {
    "original": {
@@ -755,6 +755,10 @@
  ],
  "label_history": [
   {
+   "date": "2026-12-02",
+   "label": "WEAKENING"
+  },
+  {
    "date": "2026-12-01",
    "label": "WATCH"
   },
@@ -869,10 +873,6 @@
   {
    "date": "2026-10-22",
    "label": "WEAKENING"
-  },
-  {
-   "date": "2026-10-21",
-   "label": "WATCH"
   }
  ],
  "as_of_recipe": "Load /why/{TICKER}.json for history_url and history_manifest_url. Use ONLY the COMPLETE history file whose build_id, SHA-256, byte count and object count match the manifest. Filter available_as_of <= D after normalizing timestamps to UTC; a date-only D means 23:59:59.999999 UTC. Do not substitute filing_date or generated. A capped PREVIEW returns INCOMPLETE unless returned equals total_available; it cannot establish zero historical evidence. D outside corpus_start/corpus_end returns OUT_OF_RANGE. Classification at D uses the label_history entry with the maximum eligible date, not list order. Before that ribbon, use yuclaw replay TICKER --date D on a research backend.",

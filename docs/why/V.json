@@ -1,34 +1,44 @@
 {
  "ticker": "V",
- "generated": "2026-12-02T00:03:33.473269+00:00",
+ "generated": "2026-12-03T00:01:01.282861+00:00",
  "label": "WEAKENING",
- "score": -0.0566,
+ "score": -0.0107,
  "threshold_band": {
   "floor": -0.2,
   "ceiling": 0.0
  },
  "components": {
-  "c1": 0.1755,
+  "c1": 0.236,
   "c2": 0.0,
-  "c3": -0.3003291,
+  "c3": 0.06349867,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": -0.4153519,
-  "c7": -0.04888329,
+  "c6": -0.46211717,
+  "c7": -0.030727332,
   "c8": 0.0,
-  "c9": -0.35714287
+  "c9": -0.37931034
  },
  "evidence_coverage": {
-  "ecs": 83,
-  "events_90d": 16,
-  "recency_days": 6.1,
+  "ecs": 87,
+  "events_90d": 17,
+  "recency_days": 0.1,
   "substrate_active": 1,
   "type_diversity": 2,
-  "as_of": "2026-12-02T00:03:23.542783+00:00",
-  "source_sha256": "b9107f2e68e33b9f73ff24fe9aba76249fb0ddd09a2f0a6ca68c9c98713d1207",
+  "as_of": "2026-12-03T00:00:51.118996+00:00",
+  "source_sha256": "e34f4663683e7390d8144b65b914433baa3bbf76e8b1a3093f5d2f1a7043c344",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "V",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-02",
+   "accession_number": "0001403161-26-000163",
+   "excerpt": "MCINERNEY RYAN S 5875 shares @ $428.50 on 2026-12-01 ($2,517,438)",
+   "source_hash": "143d070d0b9d0d7c4fddf3d008f9af446c36fb3be068e0688cb24f12a18c9d62",
+   "available_as_of": "2026-12-02T14:53:35.610913-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "V",
    "evidence_type": "INSIDER_SELL",
@@ -374,21 +384,21 @@
   "formula": "sum(weight * confidence * score) / sum(weight * confidence), excluding not_implemented components",
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
-  "denominator": 0.7011666666666667,
-  "reconstructed_score": -0.056614113336537625,
-  "stored_score": -0.0566,
+  "denominator": 0.7038333333333333,
+  "reconstructed_score": -0.010660595970769819,
+  "stored_score": -0.0107,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": 0.1755,
+    "score": 0.236,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
-    "effective_weight": 0.15402899928690278,
-    "contribution": 0.027032089374851437,
+    "effective_weight": 0.15344541794932512,
+    "contribution": 0.03621311863604073,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -405,14 +415,14 @@
    },
    {
     "id": "c3",
-    "score": -0.30032910075818103,
+    "score": 0.06349866811940874,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
-    "effective_weight": 0.13691466603280247,
-    "contribution": -0.04111945853023824,
+    "effective_weight": 0.1363959270660668,
+    "contribution": 0.008660959705607256,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -423,8 +433,8 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1275,
-    "effective_weight": 0.18183979082481577,
-    "contribution": 0.10910387449488947,
+    "effective_weight": 0.18115084063461995,
+    "contribution": 0.10869050438077196,
     "input_status": "FROZEN_2026-05-18"
    },
    {
@@ -435,32 +445,32 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.015,
-    "effective_weight": 0.021392916567625386,
+    "effective_weight": 0.021311863604072934,
     "contribution": 0.0,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c6",
-    "score": -0.41535188811261303,
+    "score": -0.46211715726000974,
     "confidence": 1.0,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.18,
-    "effective_weight": 0.2567149988115046,
-    "contribution": -0.10662705946318565,
+    "effective_weight": 0.2557423632488752,
+    "contribution": -0.118182933895527,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": -0.048883289347465775,
+    "score": -0.03072733296754976,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
-    "effective_weight": 0.14261944378416924,
-    "contribution": -0.006971707537076174,
+    "effective_weight": 0.14207909069381958,
+    "contribution": -0.004365711527475695,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -477,30 +487,30 @@
    },
    {
     "id": "c9",
-    "score": -0.3571428571428571,
-    "confidence": 0.9333333333333333,
+    "score": -0.3793103448275862,
+    "confidence": 0.9666666666666667,
     "nominal_weight": 0.08,
     "weight_source": "RECORDED",
     "active": true,
-    "weight_times_confidence": 0.07466666666666667,
-    "effective_weight": 0.1064891846921797,
-    "contribution": -0.03803185167577846,
+    "weight_times_confidence": 0.07733333333333334,
+    "effective_weight": 0.10987449680322046,
+    "contribution": -0.04167653327018707,
     "input_status": "NOT_ASSESSED"
    }
   ],
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-02T17:03:34.275910-07:00",
-  "window_end_inclusive": "2026-12-01T17:03:34.275910-07:00",
-  "event_objects": 16,
-  "distinct_accessions": 14,
+  "window_start_exclusive": "2026-09-03T17:01:02.099435-07:00",
+  "window_end_inclusive": "2026-12-02T17:01:02.099435-07:00",
+  "event_objects": 17,
+  "distinct_accessions": 15,
   "objects_without_accession": 0,
   "by_event_type": {
-   "INSIDER_SELL": 12,
+   "INSIDER_SELL": 13,
    "OTHER_MATERIAL": 4
   },
-  "largest_type_share": 0.75,
+  "largest_type_share": 0.7647058823529411,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -508,21 +518,21 @@
  "evidence_objects_collection": {
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for V in the declared corpus",
-  "returned": 34,
-  "total_available": 34,
+  "returned": 35,
+  "total_available": 35,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-03-12T14:44:55-06:00",
-  "newest_returned_available_as_of": "2026-11-25T14:12:41.628727-07:00",
-  "build_id": "why-2026-12-02T000333",
+  "newest_returned_available_as_of": "2026-12-02T14:53:35.610913-07:00",
+  "build_id": "why-2026-12-03T000101",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-01T17:03:34.275910-07:00",
+  "corpus_end": "2026-12-02T17:01:02.099435-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/V.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-02T000333",
+ "build_id": "why-2026-12-03T000101",
  "corrections": [
   {
    "original": {
@@ -702,6 +712,10 @@
  ],
  "label_history": [
   {
+   "date": "2026-12-02",
+   "label": "WEAKENING"
+  },
+  {
    "date": "2026-12-01",
    "label": "WEAKENING"
   },
@@ -815,10 +829,6 @@
   },
   {
    "date": "2026-10-22",
-   "label": "NEUTRAL"
-  },
-  {
-   "date": "2026-10-21",
    "label": "NEUTRAL"
   }
  ],
