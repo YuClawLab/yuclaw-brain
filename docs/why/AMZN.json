@@ -1,34 +1,44 @@
 {
  "ticker": "AMZN",
- "generated": "2026-12-03T00:01:01.282861+00:00",
- "label": "WEAKENING",
- "score": -0.032,
+ "generated": "2026-12-04T00:02:28.350550+00:00",
+ "label": "WATCH",
+ "score": 0.1124,
  "threshold_band": {
-  "floor": -0.2,
-  "ceiling": 0.0
+  "floor": 0.0,
+  "ceiling": 0.2
  },
  "components": {
-  "c1": 0.46,
+  "c1": 0.2675,
   "c2": 0.0,
-  "c3": -0.6019737,
+  "c3": 0.72322553,
   "c4": 0.6,
   "c5": -0.56489956,
   "c6": -0.46211717,
-  "c7": -0.15326008,
+  "c7": -0.11570007,
   "c8": 0.0,
-  "c9": 0.33333334
+  "c9": 0.26666668
  },
  "evidence_coverage": {
-  "ecs": 82,
-  "events_90d": 46,
-  "recency_days": 8.0,
+  "ecs": 87,
+  "events_90d": 47,
+  "recency_days": 0.1,
   "substrate_active": 1,
   "type_diversity": 2,
-  "as_of": "2026-12-03T00:00:51.118996+00:00",
-  "source_sha256": "e34f4663683e7390d8144b65b914433baa3bbf76e8b1a3093f5d2f1a7043c344",
+  "as_of": "2026-12-04T00:02:18.115423+00:00",
+  "source_sha256": "94ecaccf922158474462d4a95565deb27b7c19f31df6ba5f649c0199e0868575",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "AMZN",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-03",
+   "accession_number": "0001018724-26-000060",
+   "excerpt": "Herrington Douglas J S 1000 shares @ $254.52 on 2026-12-01 ($254,520)",
+   "source_hash": "7062415a98fafd21ddef41cc4328b7b14d48c0c39870753cdad3c753334ed5e6",
+   "available_as_of": "2026-12-03T14:27:19.135375-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "AMZN",
    "evidence_type": "INSIDER_SELL",
@@ -1018,16 +1028,6 @@
    "source_hash": "d3739facf852a360826e24c065ed36d9e0f10853164a27ce841ca6345e4afcfe",
    "available_as_of": "2026-07-16T01:21:30.781110-06:00",
    "protocol_id": null
-  },
-  {
-   "ticker": "AMZN",
-   "evidence_type": "INSIDER_SELL",
-   "filing_date": "2026-05-26",
-   "accession_number": "0001374545-26-000008",
-   "excerpt": "Jassy Andrew R S 5227 shares @ $263.10 on 2026-05-21 ($1,375,238)",
-   "source_hash": "cbe87ea1f0db9dd16417d7f39a7337fecdabcc830e4d3a788718649a1dca477b",
-   "available_as_of": "2026-07-16T01:21:30.781110-06:00",
-   "protocol_id": null
   }
  ],
  "component_anatomy": {
@@ -1035,20 +1035,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.7265,
-  "reconstructed_score": -0.03196337246922744,
-  "stored_score": -0.032,
+  "reconstructed_score": 0.1123611870671211,
+  "stored_score": 0.1124,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": 0.45999999999999996,
+    "score": 0.26749999999999996,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.1486579490708878,
-    "contribution": 0.06838265657260839,
+    "contribution": 0.03976600137646248,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1065,14 +1065,14 @@
    },
    {
     "id": "c3",
-    "score": -0.6019737109007864,
+    "score": 0.7232255097620771,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
     "effective_weight": 0.1321403991741225,
-    "contribution": -0.07954504645075774,
+    "contribution": 0.0955673075528691,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1113,14 +1113,14 @@
    },
    {
     "id": "c7",
-    "score": -0.15326007862665267,
+    "score": -0.1157000720980962,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
     "effective_weight": 0.13764624913971094,
-    "contribution": -0.02109567496581592,
+    "contribution": -0.01592568094949707,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1137,30 +1137,30 @@
    },
    {
     "id": "c9",
-    "score": 0.33333333333333326,
+    "score": 0.2666666666666666,
     "confidence": 1.0,
     "nominal_weight": 0.08,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.08,
     "effective_weight": 0.11011699931176876,
-    "contribution": 0.03670566643725624,
+    "contribution": 0.029364533149804996,
     "input_status": "NOT_ASSESSED"
    }
   ],
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-03T17:01:01.377750-07:00",
-  "window_end_inclusive": "2026-12-02T17:01:01.377750-07:00",
-  "event_objects": 46,
-  "distinct_accessions": 13,
+  "window_start_exclusive": "2026-09-04T17:02:28.450509-07:00",
+  "window_end_inclusive": "2026-12-03T17:02:28.450509-07:00",
+  "event_objects": 47,
+  "distinct_accessions": 14,
   "objects_without_accession": 0,
   "by_event_type": {
-   "INSIDER_SELL": 43,
+   "INSIDER_SELL": 44,
    "OTHER_MATERIAL": 3
   },
-  "largest_type_share": 0.9347826086956522,
+  "largest_type_share": 0.9361702127659575,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -1169,20 +1169,20 @@
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for AMZN in the declared corpus",
   "returned": 100,
-  "total_available": 145,
+  "total_available": 146,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-07-16T01:21:30.781110-06:00",
-  "newest_returned_available_as_of": "2026-11-24T16:51:18.262729-07:00",
-  "build_id": "why-2026-12-03T000101",
+  "newest_returned_available_as_of": "2026-12-03T14:27:19.135375-07:00",
+  "build_id": "why-2026-12-04T000228",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-02T17:01:01.377750-07:00",
+  "corpus_end": "2026-12-03T17:02:28.450509-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/AMZN.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-03T000101",
+ "build_id": "why-2026-12-04T000228",
  "corrections": [
   {
    "original": {
@@ -1211,6 +1211,10 @@
   }
  ],
  "label_history": [
+  {
+   "date": "2026-12-03",
+   "label": "WATCH"
+  },
   {
    "date": "2026-12-02",
    "label": "WEAKENING"
@@ -1326,10 +1330,6 @@
   {
    "date": "2026-10-23",
    "label": "NEUTRAL"
-  },
-  {
-   "date": "2026-10-22",
-   "label": "WATCH"
   }
  ],
  "as_of_recipe": "Load /why/{TICKER}.json for history_url and history_manifest_url. Use ONLY the COMPLETE history file whose build_id, SHA-256, byte count and object count match the manifest. Filter available_as_of <= D after normalizing timestamps to UTC; a date-only D means 23:59:59.999999 UTC. Do not substitute filing_date or generated. A capped PREVIEW returns INCOMPLETE unless returned equals total_available; it cannot establish zero historical evidence. D outside corpus_start/corpus_end returns OUT_OF_RANGE. Classification at D uses the label_history entry with the maximum eligible date, not list order. Before that ribbon, use yuclaw replay TICKER --date D on a research backend.",

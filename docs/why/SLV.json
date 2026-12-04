@@ -1,14 +1,14 @@
 {
  "ticker": "SLV",
- "generated": "2026-12-03T00:01:01.282861+00:00",
+ "generated": "2026-12-04T00:02:28.350550+00:00",
  "label": "WATCH",
- "score": 0.0796,
+ "score": 0.078,
  "threshold_band": {
   "floor": 0.0,
   "ceiling": 0.2
  },
  "components": {
-  "c1": -0.4875,
+  "c1": -0.4435,
   "c2": 0.0,
   "c3": 0.0,
   "c4": 0.6,
@@ -16,7 +16,7 @@
   "c6": 0.0,
   "c7": 0.0,
   "c8": 0.0,
-  "c9": 0.06666667
+  "c9": 0.0
  },
  "evidence_coverage": {
   "ecs": 25,
@@ -24,8 +24,8 @@
   "recency_days": null,
   "substrate_active": 1,
   "type_diversity": 0,
-  "as_of": "2026-12-03T00:00:51.118996+00:00",
-  "source_sha256": "e34f4663683e7390d8144b65b914433baa3bbf76e8b1a3093f5d2f1a7043c344",
+  "as_of": "2026-12-04T00:02:18.115423+00:00",
+  "source_sha256": "94ecaccf922158474462d4a95565deb27b7c19f31df6ba5f649c0199e0868575",
   "metric_id": "ecs"
  },
  "evidence_objects": [
@@ -45,20 +45,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.3665,
-  "reconstructed_score": 0.07962710322874035,
-  "stored_score": 0.0796,
+  "reconstructed_score": 0.0780409276944066,
+  "stored_score": 0.078,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": -0.4875,
+    "score": -0.4434999999999999,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.2946793997271487,
-    "contribution": -0.14365620736698498,
+    "contribution": -0.1306903137789904,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -147,22 +147,22 @@
    },
    {
     "id": "c9",
-    "score": 0.06666666666666665,
+    "score": 0.0,
     "confidence": 1.0,
     "nominal_weight": 0.08,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.08,
     "effective_weight": 0.21828103683492497,
-    "contribution": 0.014552069122328329,
+    "contribution": 0.0,
     "input_status": "NOT_ASSESSED"
    }
   ],
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-03T17:01:02.015070-07:00",
-  "window_end_inclusive": "2026-12-02T17:01:02.015070-07:00",
+  "window_start_exclusive": "2026-09-04T17:02:29.081694-07:00",
+  "window_end_inclusive": "2026-12-03T17:02:29.081694-07:00",
   "event_objects": 0,
   "distinct_accessions": 0,
   "objects_without_accession": 0,
@@ -181,17 +181,21 @@
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-08-05T13:38:33-06:00",
   "newest_returned_available_as_of": "2026-08-05T13:38:33-06:00",
-  "build_id": "why-2026-12-03T000101",
+  "build_id": "why-2026-12-04T000228",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-02T17:01:02.015070-07:00",
+  "corpus_end": "2026-12-03T17:02:29.081694-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/SLV.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-03T000101",
+ "build_id": "why-2026-12-04T000228",
  "corrections": [],
  "label_history": [
+  {
+   "date": "2026-12-03",
+   "label": "WATCH"
+  },
   {
    "date": "2026-12-02",
    "label": "WATCH"
@@ -306,10 +310,6 @@
   },
   {
    "date": "2026-10-23",
-   "label": "WEAKENING"
-  },
-  {
-   "date": "2026-10-22",
    "label": "WEAKENING"
   }
  ],

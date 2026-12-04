@@ -1,34 +1,44 @@
 {
  "ticker": "MRVL",
- "generated": "2026-12-03T00:01:01.282861+00:00",
- "label": "WEAKENING",
- "score": -0.123,
+ "generated": "2026-12-04T00:02:28.350550+00:00",
+ "label": "WATCH",
+ "score": 0.0971,
  "threshold_band": {
-  "floor": -0.2,
-  "ceiling": 0.0
+  "floor": 0.0,
+  "ceiling": 0.2
  },
  "components": {
-  "c1": -1.0,
+  "c1": -0.2905,
   "c2": 0.0,
-  "c3": -0.6019737,
+  "c3": 0.72322553,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": -0.07065128,
-  "c7": 0.32991868,
+  "c6": -0.30874047,
+  "c7": 0.1097671,
   "c8": 0.0,
   "c9": -0.2
  },
  "evidence_coverage": {
   "ecs": 99,
-  "events_90d": 12,
-  "recency_days": 1.1,
+  "events_90d": 13,
+  "recency_days": 0.9,
   "substrate_active": 1,
   "type_diversity": 5,
-  "as_of": "2026-12-03T00:00:51.118996+00:00",
-  "source_sha256": "e34f4663683e7390d8144b65b914433baa3bbf76e8b1a3093f5d2f1a7043c344",
+  "as_of": "2026-12-04T00:02:18.115423+00:00",
+  "source_sha256": "94ecaccf922158474462d4a95565deb27b7c19f31df6ba5f649c0199e0868575",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "MRVL",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-02",
+   "accession_number": "0001628280-26-076881",
+   "excerpt": "Koopmans Chris S 10000 shares @ $150.44 on 2026-12-01 ($1,504,400)",
+   "source_hash": "764ff600ba9a981776f7bd11312879754a8a5abe14e6029298c5095eaf5389f5",
+   "available_as_of": "2026-12-02T18:21:35.109520-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "MRVL",
    "evidence_type": "OTHER_MATERIAL",
@@ -475,20 +485,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.6705,
-  "reconstructed_score": -0.12299983799471291,
-  "stored_score": -0.123,
+  "reconstructed_score": 0.09705254558943208,
+  "stored_score": 0.0971,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": -1.0,
+    "score": -0.2905,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.1610738255033557,
-    "contribution": -0.1610738255033557,
+    "contribution": -0.046791946308724824,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -505,14 +515,14 @@
    },
    {
     "id": "c3",
-    "score": -0.6019737109007864,
+    "score": 0.7232255097620771,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
     "effective_weight": 0.14317673378076062,
-    "contribution": -0.08618862974865846,
+    "contribution": 0.1035490662746598,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -541,26 +551,26 @@
    },
    {
     "id": "c6",
-    "score": -0.07065128119217257,
+    "score": -0.3087404649043248,
     "confidence": 0.8,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.144,
     "effective_weight": 0.21476510067114093,
-    "contribution": -0.015173429517782028,
+    "contribution": -0.06630667702643217,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": 0.32991869362693327,
+    "score": 0.10976709826777573,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
     "effective_weight": 0.14914243102162567,
-    "contribution": 0.04920487600699974,
+    "contribution": 0.016370931881845747,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -591,19 +601,19 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-03T17:01:01.830239-07:00",
-  "window_end_inclusive": "2026-12-02T17:01:01.830239-07:00",
-  "event_objects": 12,
-  "distinct_accessions": 12,
+  "window_start_exclusive": "2026-09-04T17:02:28.904341-07:00",
+  "window_end_inclusive": "2026-12-03T17:02:28.904341-07:00",
+  "event_objects": 13,
+  "distinct_accessions": 13,
   "objects_without_accession": 0,
   "by_event_type": {
    "DIVIDEND_CHANGE": 1,
    "EXEC_CHANGE": 1,
-   "INSIDER_SELL": 7,
+   "INSIDER_SELL": 8,
    "M_AND_A_ANNOUNCE": 2,
    "OTHER_MATERIAL": 1
   },
-  "largest_type_share": 0.5833333333333334,
+  "largest_type_share": 0.6153846153846154,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -611,21 +621,21 @@
  "evidence_objects_collection": {
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for MRVL in the declared corpus",
-  "returned": 44,
-  "total_available": 44,
+  "returned": 45,
+  "total_available": 45,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-02-18T04:05:14-07:00",
-  "newest_returned_available_as_of": "2026-12-01T14:15:04-07:00",
-  "build_id": "why-2026-12-03T000101",
+  "newest_returned_available_as_of": "2026-12-02T18:21:35.109520-07:00",
+  "build_id": "why-2026-12-04T000228",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-02T17:01:01.830239-07:00",
+  "corpus_end": "2026-12-03T17:02:28.904341-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/MRVL.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-03T000101",
+ "build_id": "why-2026-12-04T000228",
  "corrections": [
   {
    "original": {
@@ -755,6 +765,10 @@
  ],
  "label_history": [
   {
+   "date": "2026-12-03",
+   "label": "WATCH"
+  },
+  {
    "date": "2026-12-02",
    "label": "WEAKENING"
   },
@@ -869,10 +883,6 @@
   {
    "date": "2026-10-23",
    "label": "WATCH"
-  },
-  {
-   "date": "2026-10-22",
-   "label": "WEAKENING"
   }
  ],
  "as_of_recipe": "Load /why/{TICKER}.json for history_url and history_manifest_url. Use ONLY the COMPLETE history file whose build_id, SHA-256, byte count and object count match the manifest. Filter available_as_of <= D after normalizing timestamps to UTC; a date-only D means 23:59:59.999999 UTC. Do not substitute filing_date or generated. A capped PREVIEW returns INCOMPLETE unless returned equals total_available; it cannot establish zero historical evidence. D outside corpus_start/corpus_end returns OUT_OF_RANGE. Classification at D uses the label_history entry with the maximum eligible date, not list order. Before that ribbon, use yuclaw replay TICKER --date D on a research backend.",
