@@ -1,34 +1,44 @@
 {
  "ticker": "MRK",
- "generated": "2026-12-04T00:02:28.350550+00:00",
+ "generated": "2026-12-05T00:02:21.927321+00:00",
  "label": "WATCH",
- "score": 0.0047,
+ "score": 0.1665,
  "threshold_band": {
   "floor": 0.0,
   "ceiling": 0.2
  },
  "components": {
-  "c1": -0.189,
+  "c1": -0.004,
   "c2": 0.0,
-  "c3": -0.3655193,
+  "c3": 0.6284474,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": -0.14257671,
-  "c7": 0.13186827,
+  "c6": -0.1649955,
+  "c7": 0.022115612,
   "c8": 0.0,
-  "c9": -0.42857143
+  "c9": -0.5
  },
  "evidence_coverage": {
-  "ecs": 74,
-  "events_90d": 5,
-  "recency_days": 15.1,
+  "ecs": 87,
+  "events_90d": 6,
+  "recency_days": 0.1,
   "substrate_active": 1,
   "type_diversity": 3,
-  "as_of": "2026-12-04T00:02:18.115423+00:00",
-  "source_sha256": "94ecaccf922158474462d4a95565deb27b7c19f31df6ba5f649c0199e0868575",
+  "as_of": "2026-12-05T00:02:12.180274+00:00",
+  "source_sha256": "2f7fd22cca0189f6e45e69eaf6941e76bf8fc83e8dc455dc6cb45941f8fc6762",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "MRK",
+   "evidence_type": "OTHER_MATERIAL",
+   "filing_date": "2026-12-04",
+   "accession_number": "0000310158-26-000257",
+   "excerpt": "Securities registered pursuant to Section 12(b) of the Act: Title of each class Trading Symbol(s) Name of each exchange on which registered Common Stock ($0.50 par value) MRK New York Stock Exchange",
+   "source_hash": "6115039fd1351a696abaf81be0f85caf32665f867b945dbf7a97b8b621dd952a",
+   "available_as_of": "2026-12-04T14:11:44-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "MRK",
    "evidence_type": "OTHER_MATERIAL",
@@ -274,21 +284,21 @@
   "formula": "sum(weight * confidence * score) / sum(weight * confidence), excluding not_implemented components",
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
-  "denominator": 0.5918333333333333,
-  "reconstructed_score": 0.004708577511752087,
-  "stored_score": 0.0047,
+  "denominator": 0.5971666666666666,
+  "reconstructed_score": 0.16654925806401966,
+  "stored_score": 0.1665,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": -0.189,
+    "score": -0.004,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
-    "effective_weight": 0.18248380737820333,
-    "contribution": -0.03448943959448043,
+    "effective_weight": 0.18085403293329613,
+    "contribution": -0.0007234161317331845,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -305,14 +315,14 @@
    },
    {
     "id": "c3",
-    "score": -0.36551927386696387,
+    "score": 0.6284474158705616,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
-    "effective_weight": 0.16220782878062517,
-    "contribution": -0.05929008779143092,
+    "effective_weight": 0.16075914038515213,
+    "contribution": 0.1010286663526217,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -323,8 +333,8 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1275,
-    "effective_weight": 0.2154322725992678,
-    "contribution": 0.1292593635595607,
+    "effective_weight": 0.21350823332403016,
+    "contribution": 0.12810493999441808,
     "input_status": "FROZEN_2026-05-18"
    },
    {
@@ -335,32 +345,32 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.015,
-    "effective_weight": 0.02534497324697268,
+    "effective_weight": 0.025118615685180017,
     "contribution": 0.0,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c6",
-    "score": -0.1425767047634838,
+    "score": -0.1649955047026188,
     "confidence": 0.6,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
-    "effective_weight": 0.18248380737820333,
-    "contribution": -0.026017939928678544,
+    "effective_weight": 0.18085403293329613,
+    "contribution": -0.02984010244133324,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": 0.13186827529723394,
+    "score": 0.022115611915393137,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
-    "effective_weight": 0.16896648831315123,
-    "contribution": 0.022281319396885487,
+    "effective_weight": 0.16745743790120013,
+    "contribution": 0.0037034237089689876,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -377,31 +387,31 @@
    },
    {
     "id": "c9",
-    "score": -0.4285714285714286,
-    "confidence": 0.4666666666666667,
+    "score": -0.5,
+    "confidence": 0.5333333333333333,
     "nominal_weight": 0.08,
     "weight_source": "RECORDED",
     "active": true,
-    "weight_times_confidence": 0.037333333333333336,
-    "effective_weight": 0.06308082230357646,
-    "contribution": -0.0270346381301042,
+    "weight_times_confidence": 0.042666666666666665,
+    "effective_weight": 0.07144850683784539,
+    "contribution": -0.03572425341892269,
     "input_status": "NOT_ASSESSED"
    }
   ],
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-04T17:02:28.890454-07:00",
-  "window_end_inclusive": "2026-12-03T17:02:28.890454-07:00",
-  "event_objects": 5,
-  "distinct_accessions": 5,
+  "window_start_exclusive": "2026-09-05T17:02:22.439619-07:00",
+  "window_end_inclusive": "2026-12-04T17:02:22.439619-07:00",
+  "event_objects": 6,
+  "distinct_accessions": 6,
   "objects_without_accession": 0,
   "by_event_type": {
    "INSIDER_SELL": 1,
-   "OTHER_MATERIAL": 3,
+   "OTHER_MATERIAL": 4,
    "PARTNERSHIP": 1
   },
-  "largest_type_share": 0.6,
+  "largest_type_share": 0.6666666666666666,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -409,23 +419,27 @@
  "evidence_objects_collection": {
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for MRK in the declared corpus",
-  "returned": 24,
-  "total_available": 24,
+  "returned": 25,
+  "total_available": 25,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-05-28T14:15:25-06:00",
-  "newest_returned_available_as_of": "2026-11-18T14:27:51-07:00",
-  "build_id": "why-2026-12-04T000228",
+  "newest_returned_available_as_of": "2026-12-04T14:11:44-07:00",
+  "build_id": "why-2026-12-05T000221",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-03T17:02:28.890454-07:00",
+  "corpus_end": "2026-12-04T17:02:22.439619-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/MRK.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-04T000228",
+ "build_id": "why-2026-12-05T000221",
  "corrections": [],
  "label_history": [
+  {
+   "date": "2026-12-04",
+   "label": "WATCH"
+  },
   {
    "date": "2026-12-03",
    "label": "WATCH"
@@ -540,10 +554,6 @@
   },
   {
    "date": "2026-10-26",
-   "label": "WATCH"
-  },
-  {
-   "date": "2026-10-23",
    "label": "WATCH"
   }
  ],

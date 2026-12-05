@@ -1,31 +1,31 @@
 {
  "ticker": "AAPL",
- "generated": "2026-12-04T00:02:28.350550+00:00",
- "label": "WATCH",
- "score": 0.0041,
+ "generated": "2026-12-05T00:02:21.927321+00:00",
+ "label": "WEAKENING",
+ "score": -0.1776,
  "threshold_band": {
-  "floor": 0.0,
-  "ceiling": 0.2
+  "floor": -0.2,
+  "ceiling": 0.0
  },
  "components": {
-  "c1": 0.126,
+  "c1": 0.2105,
   "c2": 0.0,
-  "c3": 0.72322553,
+  "c3": -0.8108886,
   "c4": 0.6,
   "c5": -0.56489956,
   "c6": -0.46211717,
-  "c7": -0.10962825,
+  "c7": -0.15454523,
   "c8": 0.0,
-  "c9": -0.53333336
+  "c9": -0.4
  },
  "evidence_coverage": {
   "ecs": 87,
   "events_90d": 34,
-  "recency_days": 0.0,
+  "recency_days": 1.0,
   "substrate_active": 1,
   "type_diversity": 2,
-  "as_of": "2026-12-04T00:02:18.115423+00:00",
-  "source_sha256": "94ecaccf922158474462d4a95565deb27b7c19f31df6ba5f649c0199e0868575",
+  "as_of": "2026-12-05T00:02:12.180274+00:00",
+  "source_sha256": "2f7fd22cca0189f6e45e69eaf6941e76bf8fc83e8dc455dc6cb45941f8fc6762",
   "metric_id": "ecs"
  },
  "evidence_objects": [
@@ -575,20 +575,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.7265,
-  "reconstructed_score": 0.00406825054255555,
-  "stored_score": 0.0041,
+  "reconstructed_score": -0.17758898985461977,
+  "stored_score": -0.1776,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": 0.126,
+    "score": 0.2105,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.1486579490708878,
-    "contribution": 0.018730901582931864,
+    "contribution": 0.03129249827942188,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -605,14 +605,14 @@
    },
    {
     "id": "c3",
-    "score": 0.7232255097620771,
+    "score": -0.8108885917148302,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
     "effective_weight": 0.1321403991741225,
-    "contribution": 0.0955673075528691,
+    "contribution": -0.10715114219493972,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -653,14 +653,14 @@
    },
    {
     "id": "c7",
-    "score": -0.10962825594906508,
+    "score": -0.15454523668337927,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
     "effective_weight": 0.13764624913971094,
-    "contribution": -0.01508991823111701,
+    "contribution": -0.02127257215187602,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -677,22 +677,22 @@
    },
    {
     "id": "c9",
-    "score": -0.5333333333333333,
+    "score": -0.4,
     "confidence": 1.0,
     "nominal_weight": 0.08,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.08,
     "effective_weight": 0.11011699931176876,
-    "contribution": -0.05872906629961,
+    "contribution": -0.04404679972470751,
     "input_status": "NOT_ASSESSED"
    }
   ],
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-04T17:02:28.353709-07:00",
-  "window_end_inclusive": "2026-12-03T17:02:28.353709-07:00",
+  "window_start_exclusive": "2026-09-05T17:02:21.930236-07:00",
+  "window_end_inclusive": "2026-12-04T17:02:21.930236-07:00",
   "event_objects": 34,
   "distinct_accessions": 22,
   "objects_without_accession": 0,
@@ -714,15 +714,15 @@
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-04-03T16:30:41-06:00",
   "newest_returned_available_as_of": "2026-12-03T16:39:49.799528-07:00",
-  "build_id": "why-2026-12-04T000228",
+  "build_id": "why-2026-12-05T000221",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-03T17:02:28.353709-07:00",
+  "corpus_end": "2026-12-04T17:02:21.930236-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/AAPL.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-04T000228",
+ "build_id": "why-2026-12-05T000221",
  "corrections": [
   {
    "original": {
@@ -751,6 +751,10 @@
   }
  ],
  "label_history": [
+  {
+   "date": "2026-12-04",
+   "label": "WEAKENING"
+  },
   {
    "date": "2026-12-03",
    "label": "WATCH"
@@ -865,10 +869,6 @@
   },
   {
    "date": "2026-10-26",
-   "label": "WATCH"
-  },
-  {
-   "date": "2026-10-23",
    "label": "WATCH"
   }
  ],

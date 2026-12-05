@@ -1,31 +1,31 @@
 {
  "ticker": "DELL",
- "generated": "2026-12-04T00:02:28.350550+00:00",
- "label": "NEUTRAL",
- "score": 0.2228,
+ "generated": "2026-12-05T00:02:21.927321+00:00",
+ "label": "WEAKENING",
+ "score": -0.0861,
  "threshold_band": {
-  "floor": 0.2,
-  "ceiling": 0.4
+  "floor": -0.2,
+  "ceiling": 0.0
  },
  "components": {
-  "c1": -0.2115,
+  "c1": -0.6515,
   "c2": 0.0,
-  "c3": 0.72322553,
+  "c3": -0.8108886,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": 0.1607449,
-  "c7": 0.12466457,
+  "c6": 0.14581725,
+  "c7": 0.39339852,
   "c8": 0.0,
-  "c9": -0.2
+  "c9": -0.26666668
  },
  "evidence_coverage": {
   "ecs": 93,
   "events_90d": 693,
-  "recency_days": 9.1,
+  "recency_days": 10.1,
   "substrate_active": 1,
   "type_diversity": 4,
-  "as_of": "2026-12-04T00:02:18.115423+00:00",
-  "source_sha256": "94ecaccf922158474462d4a95565deb27b7c19f31df6ba5f649c0199e0868575",
+  "as_of": "2026-12-05T00:02:12.180274+00:00",
+  "source_sha256": "2f7fd22cca0189f6e45e69eaf6941e76bf8fc83e8dc455dc6cb45941f8fc6762",
   "metric_id": "ecs"
  },
  "evidence_objects": [
@@ -1035,20 +1035,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.5625,
-  "reconstructed_score": 0.22282830646835586,
-  "stored_score": 0.2228,
+  "reconstructed_score": -0.0861357616441443,
+  "stored_score": -0.0861,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": -0.21150000000000002,
+    "score": -0.6515,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.192,
-    "contribution": -0.040608000000000005,
+    "contribution": -0.125088,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1065,14 +1065,14 @@
    },
    {
     "id": "c3",
-    "score": 0.7232255097620771,
+    "score": -0.8108885917148302,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
     "effective_weight": 0.17066666666666666,
-    "contribution": 0.12343048699939449,
+    "contribution": -0.13839165298599768,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1101,26 +1101,26 @@
    },
    {
     "id": "c6",
-    "score": 0.16074490012305992,
+    "score": 0.14581724872646334,
     "confidence": 0.2,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.036,
     "effective_weight": 0.064,
-    "contribution": 0.010287673607875835,
+    "contribution": 0.009332303918493655,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": 0.124664570468606,
+    "score": 0.39339851258973174,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
     "effective_weight": 0.17777777777777778,
-    "contribution": 0.02216259030552996,
+    "contribution": 0.06993751334928565,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1137,22 +1137,22 @@
    },
    {
     "id": "c9",
-    "score": -0.19999999999999996,
+    "score": -0.2666666666666667,
     "confidence": 1.0,
     "nominal_weight": 0.08,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.08,
     "effective_weight": 0.14222222222222222,
-    "contribution": -0.02844444444444444,
+    "contribution": -0.03792592592592593,
     "input_status": "NOT_ASSESSED"
    }
   ],
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-04T17:02:28.601520-07:00",
-  "window_end_inclusive": "2026-12-03T17:02:28.601520-07:00",
+  "window_start_exclusive": "2026-09-05T17:02:22.145922-07:00",
+  "window_end_inclusive": "2026-12-04T17:02:22.145922-07:00",
   "event_objects": 693,
   "distinct_accessions": 67,
   "objects_without_accession": 0,
@@ -1176,17 +1176,21 @@
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-09-25T14:34:12.413389-06:00",
   "newest_returned_available_as_of": "2026-11-24T14:09:13-07:00",
-  "build_id": "why-2026-12-04T000228",
+  "build_id": "why-2026-12-05T000221",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-03T17:02:28.601520-07:00",
+  "corpus_end": "2026-12-04T17:02:22.145922-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/DELL.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-04T000228",
+ "build_id": "why-2026-12-05T000221",
  "corrections": [],
  "label_history": [
+  {
+   "date": "2026-12-04",
+   "label": "WEAKENING"
+  },
   {
    "date": "2026-12-03",
    "label": "NEUTRAL"
@@ -1301,10 +1305,6 @@
   },
   {
    "date": "2026-10-26",
-   "label": "WATCH"
-  },
-  {
-   "date": "2026-10-23",
    "label": "WATCH"
   }
  ],
