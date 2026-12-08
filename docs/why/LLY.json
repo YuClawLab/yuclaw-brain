@@ -1,34 +1,44 @@
 {
  "ticker": "LLY",
- "generated": "2026-12-05T00:02:21.927321+00:00",
- "label": "NEUTRAL",
- "score": 0.2315,
+ "generated": "2026-12-08T00:01:36.000592+00:00",
+ "label": "WATCH",
+ "score": 0.1911,
  "threshold_band": {
-  "floor": 0.2,
-  "ceiling": 0.4
+  "floor": 0.0,
+  "ceiling": 0.2
  },
  "components": {
-  "c1": 0.052,
+  "c1": 0.037,
   "c2": 0.0,
-  "c3": 0.6284474,
+  "c3": 0.52031606,
   "c4": 0.6,
   "c5": 0.0,
   "c6": 0.0,
-  "c7": -0.04144549,
+  "c7": -0.057140883,
   "c8": 0.0,
   "c9": -0.36363637
  },
  "evidence_coverage": {
-  "ecs": 62,
-  "events_90d": 3,
-  "recency_days": 31.1,
+  "ecs": 81,
+  "events_90d": 4,
+  "recency_days": 0.3,
   "substrate_active": 1,
   "type_diversity": 3,
-  "as_of": "2026-12-05T00:02:12.180274+00:00",
-  "source_sha256": "2f7fd22cca0189f6e45e69eaf6941e76bf8fc83e8dc455dc6cb45941f8fc6762",
+  "as_of": "2026-12-08T00:01:25.867978+00:00",
+  "source_sha256": "e49f452b4ebdf4e544bdf94660e270e62ac3f281faec0a51cd87d578fc1ff23f",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "LLY",
+   "evidence_type": "OTHER_MATERIAL",
+   "filing_date": "2026-12-07",
+   "accession_number": "0000059478-26-000127",
+   "excerpt": "Securities registered pursuant to Section 12(b) of the Act: Title of each class Trading Symbol(s) Name of each exchange on which registered Common Stock (no par value) LLY New York Stock Exchange",
+   "source_hash": "be5863b2fcb9dfd4d36f2568b8ee2b4bdf5f9a49082d69131eec3907d280d459",
+   "available_as_of": "2026-12-07T10:38:49-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "LLY",
    "evidence_type": "INSIDER_SELL",
@@ -144,21 +154,21 @@
   "formula": "sum(weight * confidence * score) / sum(weight * confidence), excluding not_implemented components",
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
-  "denominator": 0.5051666666666667,
-  "reconstructed_score": 0.23154550261871454,
-  "stored_score": 0.2315,
+  "denominator": 0.5411666666666667,
+  "reconstructed_score": 0.19106668804632587,
+  "stored_score": 0.1911,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": 0.052,
+    "score": 0.037,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
-    "effective_weight": 0.21379082810953481,
-    "contribution": 0.01111712306169581,
+    "effective_weight": 0.19956883276870957,
+    "contribution": 0.007384046812442254,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -175,14 +185,14 @@
    },
    {
     "id": "c3",
-    "score": 0.6284474158705616,
+    "score": 0.5203160869774732,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
-    "effective_weight": 0.19003629165291983,
-    "contribution": 0.11942781641090185,
+    "effective_weight": 0.17739451801663073,
+    "contribution": 0.09230122146566817,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -193,8 +203,8 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1275,
-    "effective_weight": 0.2523919498515342,
-    "contribution": 0.15143516991092051,
+    "effective_weight": 0.2356020942408377,
+    "contribution": 0.1413612565445026,
     "input_status": "FROZEN_2026-05-18"
    },
    {
@@ -205,32 +215,32 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.015,
-    "effective_weight": 0.029693170570768722,
+    "effective_weight": 0.027717893440098552,
     "contribution": 0.0,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c6",
     "score": 0.0,
-    "confidence": 0.0,
+    "confidence": 0.2,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
-    "weight_times_confidence": 0.0,
-    "effective_weight": 0.0,
+    "weight_times_confidence": 0.036,
+    "effective_weight": 0.06652294425623652,
     "contribution": 0.0,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": -0.04144548850686638,
+    "score": -0.05714088335434068,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
-    "effective_weight": 0.19795447047179152,
-    "contribution": -0.008204319730821455,
+    "effective_weight": 0.1847859562673237,
+    "contribution": -0.010558832772591441,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -253,25 +263,25 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.058666666666666666,
-    "effective_weight": 0.116133289343451,
-    "contribution": -0.04223028703398218,
+    "effective_weight": 0.10840776101016322,
+    "contribution": -0.03942100400369572,
     "input_status": "NOT_ASSESSED"
    }
   ],
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-05T17:02:22.363683-07:00",
-  "window_end_inclusive": "2026-12-04T17:02:22.363683-07:00",
-  "event_objects": 3,
-  "distinct_accessions": 3,
+  "window_start_exclusive": "2026-09-08T17:01:36.442881-07:00",
+  "window_end_inclusive": "2026-12-07T17:01:36.442881-07:00",
+  "event_objects": 4,
+  "distinct_accessions": 4,
   "objects_without_accession": 0,
   "by_event_type": {
    "INSIDER_SELL": 1,
-   "OTHER_MATERIAL": 1,
+   "OTHER_MATERIAL": 2,
    "PRODUCT_LAUNCH": 1
   },
-  "largest_type_share": 0.3333333333333333,
+  "largest_type_share": 0.5,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -279,21 +289,21 @@
  "evidence_objects_collection": {
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for LLY in the declared corpus",
-  "returned": 11,
-  "total_available": 11,
+  "returned": 12,
+  "total_available": 12,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-05-07T14:00:10-06:00",
-  "newest_returned_available_as_of": "2026-11-03T14:18:45.430003-07:00",
-  "build_id": "why-2026-12-05T000221",
+  "newest_returned_available_as_of": "2026-12-07T10:38:49-07:00",
+  "build_id": "why-2026-12-08T000136",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-04T17:02:22.363683-07:00",
+  "corpus_end": "2026-12-07T17:01:36.442881-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/LLY.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-05T000221",
+ "build_id": "why-2026-12-08T000136",
  "corrections": [
   {
    "original": {
@@ -322,6 +332,10 @@
   }
  ],
  "label_history": [
+  {
+   "date": "2026-12-07",
+   "label": "WATCH"
+  },
   {
    "date": "2026-12-04",
    "label": "NEUTRAL"
@@ -436,10 +450,6 @@
   },
   {
    "date": "2026-10-27",
-   "label": "WATCH"
-  },
-  {
-   "date": "2026-10-26",
    "label": "WATCH"
   }
  ],

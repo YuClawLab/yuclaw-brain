@@ -1,14 +1,14 @@
 {
  "ticker": "VXX",
- "generated": "2026-12-05T00:02:21.927321+00:00",
- "label": "NEUTRAL",
- "score": 0.3382,
+ "generated": "2026-12-08T00:01:36.000592+00:00",
+ "label": "BULLISH",
+ "score": 0.5034,
  "threshold_band": {
-  "floor": 0.2,
-  "ceiling": 0.4
+  "floor": 0.4,
+  "ceiling": 0.55
  },
  "components": {
-  "c1": 0.4395,
+  "c1": 1.0,
   "c2": 0.0,
   "c3": 0.0,
   "c4": 0.6,
@@ -19,13 +19,13 @@
   "c9": 0.0
  },
  "evidence_coverage": {
-  "ecs": 37,
+  "ecs": 36,
   "events_90d": 1,
-  "recency_days": 71.4,
+  "recency_days": 74.4,
   "substrate_active": 1,
   "type_diversity": 1,
-  "as_of": "2026-12-05T00:02:12.180274+00:00",
-  "source_sha256": "2f7fd22cca0189f6e45e69eaf6941e76bf8fc83e8dc455dc6cb45941f8fc6762",
+  "as_of": "2026-12-08T00:01:25.867978+00:00",
+  "source_sha256": "e49f452b4ebdf4e544bdf94660e270e62ac3f281faec0a51cd87d578fc1ff23f",
   "metric_id": "ecs"
  },
  "evidence_objects": [
@@ -55,20 +55,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.3665,
-  "reconstructed_score": 0.33824283765347885,
-  "stored_score": 0.3382,
+  "reconstructed_score": 0.5034106412005457,
+  "stored_score": 0.5034,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": 0.43949999999999995,
+    "score": 1.0,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.2946793997271487,
-    "contribution": 0.12951159618008182,
+    "contribution": 0.2946793997271487,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -171,8 +171,8 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-05T17:02:22.752923-07:00",
-  "window_end_inclusive": "2026-12-04T17:02:22.752923-07:00",
+  "window_start_exclusive": "2026-09-08T17:01:36.826088-07:00",
+  "window_end_inclusive": "2026-12-07T17:01:36.826088-07:00",
   "event_objects": 1,
   "distinct_accessions": 1,
   "objects_without_accession": 0,
@@ -193,17 +193,21 @@
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-06-05T11:59:27-06:00",
   "newest_returned_available_as_of": "2026-09-24T09:23:42-06:00",
-  "build_id": "why-2026-12-05T000221",
+  "build_id": "why-2026-12-08T000136",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-04T17:02:22.752923-07:00",
+  "corpus_end": "2026-12-07T17:01:36.826088-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/VXX.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-05T000221",
+ "build_id": "why-2026-12-08T000136",
  "corrections": [],
  "label_history": [
+  {
+   "date": "2026-12-07",
+   "label": "BULLISH"
+  },
   {
    "date": "2026-12-04",
    "label": "NEUTRAL"
@@ -318,10 +322,6 @@
   },
   {
    "date": "2026-10-27",
-   "label": "NEUTRAL"
-  },
-  {
-   "date": "2026-10-26",
    "label": "NEUTRAL"
   }
  ],

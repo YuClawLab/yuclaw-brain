@@ -1,34 +1,44 @@
 {
  "ticker": "JPM",
- "generated": "2026-12-05T00:02:21.927321+00:00",
- "label": "WATCH",
- "score": 0.1929,
+ "generated": "2026-12-08T00:01:36.000592+00:00",
+ "label": "NEUTRAL",
+ "score": 0.2196,
  "threshold_band": {
-  "floor": 0.0,
-  "ceiling": 0.2
+  "floor": 0.2,
+  "ceiling": 0.4
  },
  "components": {
-  "c1": -0.298,
+  "c1": -0.53,
   "c2": 0.0,
-  "c3": 0.09578983,
+  "c3": 0.38251787,
   "c4": 0.6,
   "c5": 0.55431795,
   "c6": 0.0,
-  "c7": 0.19346796,
+  "c7": 0.39834663,
   "c8": 0.0,
   "c9": 0.1764706
  },
  "evidence_coverage": {
-  "ecs": 67,
-  "events_90d": 5,
-  "recency_days": 17.5,
+  "ecs": 81,
+  "events_90d": 6,
+  "recency_days": 0.1,
   "substrate_active": 1,
   "type_diversity": 2,
-  "as_of": "2026-12-05T00:02:12.180274+00:00",
-  "source_sha256": "2f7fd22cca0189f6e45e69eaf6941e76bf8fc83e8dc455dc6cb45941f8fc6762",
+  "as_of": "2026-12-08T00:01:25.867978+00:00",
+  "source_sha256": "e49f452b4ebdf4e544bdf94660e270e62ac3f281faec0a51cd87d578fc1ff23f",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "JPM",
+   "evidence_type": "OTHER_MATERIAL",
+   "filing_date": "2026-12-07",
+   "accession_number": "0000019617-26-000424",
+   "excerpt": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM 8-K CURRENT REPORT Pursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934",
+   "source_hash": "3db9263aa7b551d89b4462343466d9840a87088d739d17cf451a254830ac967f",
+   "available_as_of": "2026-12-07T14:16:23-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "JPM",
    "evidence_type": "OTHER_MATERIAL",
@@ -414,21 +424,21 @@
   "formula": "sum(weight * confidence * score) / sum(weight * confidence), excluding not_implemented components",
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
-  "denominator": 0.5628333333333333,
-  "reconstructed_score": 0.1929070476131055,
-  "stored_score": 0.1929,
+  "denominator": 0.5988333333333333,
+  "reconstructed_score": 0.21964755245589582,
+  "stored_score": 0.2196,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": -0.298,
+    "score": -0.5299999999999999,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
-    "effective_weight": 0.19188628960615933,
-    "contribution": -0.05718211430263548,
+    "effective_weight": 0.18035068188143613,
+    "contribution": -0.09558586139716113,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -445,14 +455,14 @@
    },
    {
     "id": "c3",
-    "score": 0.09578982655910358,
+    "score": 0.38251787387629294,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
-    "effective_weight": 0.1705655907610305,
-    "contribution": 0.016338448355950153,
+    "effective_weight": 0.16031171722794324,
+    "contribution": 0.06132209723149033,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -463,8 +473,8 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1275,
-    "effective_weight": 0.22653242522949366,
-    "contribution": 0.13591945513769618,
+    "effective_weight": 0.2129139994433621,
+    "contribution": 0.12774839966601725,
     "input_status": "FROZEN_2026-05-18"
    },
    {
@@ -475,32 +485,32 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.05,
-    "effective_weight": 0.08883624518803673,
-    "contribution": 0.04924352577897215,
+    "effective_weight": 0.08349568605622043,
+    "contribution": 0.04628315796147757,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c6",
     "score": 0.0,
-    "confidence": 0.2,
+    "confidence": 0.4,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
-    "weight_times_confidence": 0.036,
-    "effective_weight": 0.06396209653538644,
+    "weight_times_confidence": 0.072,
+    "effective_weight": 0.1202337879209574,
     "contribution": 0.0,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": 0.1934679552263744,
+    "score": 0.3983466234428332,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
-    "effective_weight": 0.17767249037607347,
-    "contribution": 0.034373933413036614,
+    "effective_weight": 0.16699137211244086,
+    "contribution": 0.06652044922507652,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -523,24 +533,24 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.04533333333333333,
-    "effective_weight": 0.08054486230381996,
-    "contribution": 0.014213799230085878,
+    "effective_weight": 0.07570275535763984,
+    "contribution": 0.01335930976899527,
     "input_status": "NOT_ASSESSED"
    }
   ],
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-05T17:02:22.326045-07:00",
-  "window_end_inclusive": "2026-12-04T17:02:22.326045-07:00",
-  "event_objects": 5,
-  "distinct_accessions": 5,
+  "window_start_exclusive": "2026-09-08T17:01:36.409660-07:00",
+  "window_end_inclusive": "2026-12-07T17:01:36.409660-07:00",
+  "event_objects": 6,
+  "distinct_accessions": 6,
   "objects_without_accession": 0,
   "by_event_type": {
    "INSIDER_SELL": 1,
-   "OTHER_MATERIAL": 4
+   "OTHER_MATERIAL": 5
   },
-  "largest_type_share": 0.8,
+  "largest_type_share": 0.8333333333333334,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -548,23 +558,27 @@
  "evidence_objects_collection": {
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for JPM in the declared corpus",
-  "returned": 38,
-  "total_available": 38,
+  "returned": 39,
+  "total_available": 39,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-02-19T15:19:53-07:00",
-  "newest_returned_available_as_of": "2026-11-17T06:00:28-07:00",
-  "build_id": "why-2026-12-05T000221",
+  "newest_returned_available_as_of": "2026-12-07T14:16:23-07:00",
+  "build_id": "why-2026-12-08T000136",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-04T17:02:22.326045-07:00",
+  "corpus_end": "2026-12-07T17:01:36.409660-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/JPM.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-05T000221",
+ "build_id": "why-2026-12-08T000136",
  "corrections": [],
  "label_history": [
+  {
+   "date": "2026-12-07",
+   "label": "NEUTRAL"
+  },
   {
    "date": "2026-12-04",
    "label": "WATCH"
@@ -679,10 +693,6 @@
   },
   {
    "date": "2026-10-27",
-   "label": "WATCH"
-  },
-  {
-   "date": "2026-10-26",
    "label": "WATCH"
   }
  ],
