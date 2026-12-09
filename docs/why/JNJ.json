@@ -1,34 +1,44 @@
 {
  "ticker": "JNJ",
- "generated": "2026-12-08T00:01:36.000592+00:00",
+ "generated": "2026-12-09T00:01:37.032874+00:00",
  "label": "WATCH",
- "score": 0.1657,
+ "score": 0.0748,
  "threshold_band": {
   "floor": 0.0,
   "ceiling": 0.2
  },
  "components": {
-  "c1": -0.152,
+  "c1": -0.0825,
   "c2": 0.0,
-  "c3": 0.52031606,
+  "c3": 0.053817008,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": -0.06836699,
-  "c7": 0.15386839,
+  "c6": -0.061938945,
+  "c7": 0.027056767,
   "c8": 0.0,
   "c9": -0.26666668
  },
  "evidence_coverage": {
-  "ecs": 67,
-  "events_90d": 3,
-  "recency_days": 6.1,
+  "ecs": 75,
+  "events_90d": 4,
+  "recency_days": 0.5,
   "substrate_active": 1,
   "type_diversity": 2,
-  "as_of": "2026-12-08T00:01:25.867978+00:00",
-  "source_sha256": "e49f452b4ebdf4e544bdf94660e270e62ac3f281faec0a51cd87d578fc1ff23f",
+  "as_of": "2026-12-09T00:01:26.987393+00:00",
+  "source_sha256": "1ec5d4070b7985a0e22b91216ba76c054db8855b2bb898b532ad35a9f9950521",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "JNJ",
+   "evidence_type": "OTHER_MATERIAL",
+   "filing_date": "2026-12-08",
+   "accession_number": "0000200406-26-000207",
+   "excerpt": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, DC 20549 FORM  8-K CURRENT REPORT Pursuant to Section 13 or 15(d) of The Securities Exchange Act of 1934",
+   "source_hash": "767296cd045acd90e3e93a85163e52c40162d63cc0066931f158c0b892e25feb",
+   "available_as_of": "2026-12-08T05:04:46-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "JNJ",
    "evidence_type": "OTHER_MATERIAL",
@@ -374,21 +384,21 @@
   "formula": "sum(weight * confidence * score) / sum(weight * confidence), excluding not_implemented components",
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
-  "denominator": 0.5985,
-  "reconstructed_score": 0.16568993559127668,
-  "stored_score": 0.1657,
+  "denominator": 0.6345000000000001,
+  "reconstructed_score": 0.07476654009189057,
+  "stored_score": 0.0748,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": -0.152,
+    "score": -0.0825,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
-    "effective_weight": 0.18045112781954886,
-    "contribution": -0.027428571428571427,
+    "effective_weight": 0.17021276595744678,
+    "contribution": -0.01404255319148936,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -405,14 +415,14 @@
    },
    {
     "id": "c3",
-    "score": 0.5203160869774732,
+    "score": 0.05381700618589379,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
-    "effective_weight": 0.16040100250626566,
-    "contribution": 0.08345922197132402,
+    "effective_weight": 0.15130023640661938,
+    "contribution": 0.008142525758622227,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -423,8 +433,8 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1275,
-    "effective_weight": 0.21303258145363407,
-    "contribution": 0.12781954887218044,
+    "effective_weight": 0.20094562647754136,
+    "contribution": 0.1205673758865248,
     "input_status": "FROZEN_2026-05-18"
    },
    {
@@ -435,32 +445,32 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.015,
-    "effective_weight": 0.02506265664160401,
+    "effective_weight": 0.023640661938534275,
     "contribution": 0.0,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c6",
-    "score": -0.06836698670309856,
-    "confidence": 0.4,
+    "score": -0.061938946781441274,
+    "confidence": 0.6,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
-    "weight_times_confidence": 0.072,
-    "effective_weight": 0.12030075187969923,
-    "contribution": -0.008224599904132155,
+    "weight_times_confidence": 0.108,
+    "effective_weight": 0.17021276595744678,
+    "contribution": -0.010542799452160216,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": 0.153868384774981,
+    "score": 0.027056766801877692,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
-    "effective_weight": 0.1670843776106934,
-    "contribution": 0.02570900330409039,
+    "effective_weight": 0.15760441292356187,
+    "contribution": 0.004264265847419652,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -483,24 +493,24 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.08,
-    "effective_weight": 0.1336675020885547,
-    "contribution": -0.0356446672236146,
+    "effective_weight": 0.12608353033884948,
+    "contribution": -0.03362227475702653,
     "input_status": "NOT_ASSESSED"
    }
   ],
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-08T17:01:36.395414-07:00",
-  "window_end_inclusive": "2026-12-07T17:01:36.395414-07:00",
-  "event_objects": 3,
-  "distinct_accessions": 3,
+  "window_start_exclusive": "2026-09-09T17:01:37.454403-07:00",
+  "window_end_inclusive": "2026-12-08T17:01:37.454403-07:00",
+  "event_objects": 4,
+  "distinct_accessions": 4,
   "objects_without_accession": 0,
   "by_event_type": {
    "INSIDER_SELL": 1,
-   "OTHER_MATERIAL": 2
+   "OTHER_MATERIAL": 3
   },
-  "largest_type_share": 0.6666666666666666,
+  "largest_type_share": 0.75,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -508,21 +518,21 @@
  "evidence_objects_collection": {
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for JNJ in the declared corpus",
-  "returned": 34,
-  "total_available": 34,
+  "returned": 35,
+  "total_available": 35,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-02-18T19:11:31-07:00",
-  "newest_returned_available_as_of": "2026-12-01T14:28:21-07:00",
-  "build_id": "why-2026-12-08T000136",
+  "newest_returned_available_as_of": "2026-12-08T05:04:46-07:00",
+  "build_id": "why-2026-12-09T000137",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-07T17:01:36.395414-07:00",
+  "corpus_end": "2026-12-08T17:01:37.454403-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/JNJ.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-08T000136",
+ "build_id": "why-2026-12-09T000137",
  "corrections": [
   {
    "original": {
@@ -576,6 +586,10 @@
   }
  ],
  "label_history": [
+  {
+   "date": "2026-12-08",
+   "label": "WATCH"
+  },
   {
    "date": "2026-12-07",
    "label": "WATCH"
@@ -690,10 +704,6 @@
   },
   {
    "date": "2026-10-28",
-   "label": "WATCH"
-  },
-  {
-   "date": "2026-10-27",
    "label": "WATCH"
   }
  ],

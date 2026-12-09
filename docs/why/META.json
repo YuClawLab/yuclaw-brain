@@ -1,34 +1,44 @@
 {
  "ticker": "META",
- "generated": "2026-12-08T00:01:36.000592+00:00",
- "label": "WEAKENING",
- "score": -0.1027,
+ "generated": "2026-12-09T00:01:37.032874+00:00",
+ "label": "WATCH",
+ "score": 0.1084,
  "threshold_band": {
-  "floor": -0.2,
-  "ceiling": 0.0
+  "floor": 0.0,
+  "ceiling": 0.2
  },
  "components": {
-  "c1": 0.1635,
+  "c1": 0.459,
   "c2": 0.0,
-  "c3": -0.5187858,
+  "c3": 0.82086647,
   "c4": 0.6,
   "c5": -0.56489956,
   "c6": -0.46211717,
-  "c7": 0.0,
+  "c7": -0.07193295,
   "c8": 0.0,
   "c9": -0.2
  },
  "evidence_coverage": {
-  "ecs": 90,
-  "events_90d": 87,
-  "recency_days": 5.0,
+  "ecs": 94,
+  "events_90d": 88,
+  "recency_days": 0.1,
   "substrate_active": 1,
   "type_diversity": 3,
-  "as_of": "2026-12-08T00:01:25.867978+00:00",
-  "source_sha256": "e49f452b4ebdf4e544bdf94660e270e62ac3f281faec0a51cd87d578fc1ff23f",
+  "as_of": "2026-12-09T00:01:26.987393+00:00",
+  "source_sha256": "1ec5d4070b7985a0e22b91216ba76c054db8855b2bb898b532ad35a9f9950521",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "META",
+   "evidence_type": "OTHER_MATERIAL",
+   "filing_date": "2026-12-08",
+   "accession_number": "0001628280-26-077948",
+   "excerpt": "Securities registered pursuant to Section 12(b) of the Act: Title of each class Trading Symbol(s) Name of each exchange on which registered Class A Common Stock, $0.000006 par value META The Nasdaq Stock Market LLC",
+   "source_hash": "3a5a14499dee0feb7230537ac3f98efc1f81ceaf54a84bb01c6a3fab94f0fcc9",
+   "available_as_of": "2026-12-08T14:38:52-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "META",
    "evidence_type": "INSIDER_SELL",
@@ -1018,16 +1028,6 @@
    "source_hash": "6d137f6a674f23b95ccf1a52e72ce3a106f73fe8f0045758c91b83fcb563d2b3",
    "available_as_of": "2026-08-20T16:36:37.491228-06:00",
    "protocol_id": null
-  },
-  {
-   "ticker": "META",
-   "evidence_type": "INSIDER_SELL",
-   "filing_date": "2026-08-20",
-   "accession_number": "0000950103-26-012727",
-   "excerpt": "LI SUSAN J S 561 shares @ $552.47 on 2026-08-18 ($309,935)",
-   "source_hash": "55dded48f91d420dd38b6341a69f956dbc680da170e936a4c2ba4437502d2c84",
-   "available_as_of": "2026-08-20T16:36:37.491228-06:00",
-   "protocol_id": null
   }
  ],
  "component_anatomy": {
@@ -1035,20 +1035,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.7265,
-  "reconstructed_score": -0.10268135730522034,
-  "stored_score": -0.1027,
+  "reconstructed_score": 0.10836794598886648,
+  "stored_score": 0.1084,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": 0.16349999999999998,
+    "score": 0.45899999999999996,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.1486579490708878,
-    "contribution": 0.024305574673090153,
+    "contribution": 0.0682339986235375,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1065,14 +1065,14 @@
    },
    {
     "id": "c3",
-    "score": -0.5187857648523224,
+    "score": 0.8208664653318389,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
     "effective_weight": 0.1321403991741225,
-    "contribution": -0.06855255805343834,
+    "contribution": 0.10846962239760019,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1113,14 +1113,14 @@
    },
    {
     "id": "c7",
-    "score": 0.0,
+    "score": -0.07193295254525414,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
     "effective_weight": 0.13764624913971094,
-    "contribution": 0.0,
+    "contribution": -0.009901301107399056,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1151,17 +1151,17 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-08T17:01:36.509452-07:00",
-  "window_end_inclusive": "2026-12-07T17:01:36.509452-07:00",
-  "event_objects": 87,
-  "distinct_accessions": 28,
+  "window_start_exclusive": "2026-09-09T17:01:37.573026-07:00",
+  "window_end_inclusive": "2026-12-08T17:01:37.573026-07:00",
+  "event_objects": 88,
+  "distinct_accessions": 29,
   "objects_without_accession": 0,
   "by_event_type": {
    "INSIDER_SELL": 82,
    "M_AND_A_ANNOUNCE": 1,
-   "OTHER_MATERIAL": 4
+   "OTHER_MATERIAL": 5
   },
-  "largest_type_share": 0.9425287356321839,
+  "largest_type_share": 0.9318181818181818,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -1170,22 +1170,26 @@
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for META in the declared corpus",
   "returned": 100,
-  "total_available": 239,
+  "total_available": 240,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-08-20T16:36:37.491228-06:00",
-  "newest_returned_available_as_of": "2026-12-02T17:00:48.067770-07:00",
-  "build_id": "why-2026-12-08T000136",
+  "newest_returned_available_as_of": "2026-12-08T14:38:52-07:00",
+  "build_id": "why-2026-12-09T000137",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-07T17:01:36.509452-07:00",
+  "corpus_end": "2026-12-08T17:01:37.573026-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/META.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-08T000136",
+ "build_id": "why-2026-12-09T000137",
  "corrections": [],
  "label_history": [
+  {
+   "date": "2026-12-08",
+   "label": "WATCH"
+  },
   {
    "date": "2026-12-07",
    "label": "WEAKENING"
@@ -1300,10 +1304,6 @@
   },
   {
    "date": "2026-10-28",
-   "label": "WATCH"
-  },
-  {
-   "date": "2026-10-27",
    "label": "WATCH"
   }
  ],
