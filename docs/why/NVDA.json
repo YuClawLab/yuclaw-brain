@@ -1,8 +1,8 @@
 {
  "ticker": "NVDA",
- "generated": "2026-12-09T00:01:37.032874+00:00",
+ "generated": "2026-12-10T00:01:34.018109+00:00",
  "label": "WATCH",
- "score": 0.0692,
+ "score": 0.0074,
  "threshold_band": {
   "floor": 0.0,
   "ceiling": 0.2
@@ -10,25 +10,45 @@
  "components": {
   "c1": -1.0,
   "c2": 0.0,
-  "c3": 0.82086647,
+  "c3": 0.27382994,
   "c4": 0.6,
   "c5": -0.56489956,
-  "c6": 0.19047126,
-  "c7": -0.028375603,
+  "c6": 0.16192107,
+  "c7": 0.012280593,
   "c8": 0.0,
   "c9": 0.0
  },
  "evidence_coverage": {
-  "ecs": 84,
-  "events_90d": 11,
-  "recency_days": 15.4,
+  "ecs": 94,
+  "events_90d": 13,
+  "recency_days": 0.1,
   "substrate_active": 1,
   "type_diversity": 3,
-  "as_of": "2026-12-09T00:01:26.987393+00:00",
-  "source_sha256": "1ec5d4070b7985a0e22b91216ba76c054db8855b2bb898b532ad35a9f9950521",
+  "as_of": "2026-12-10T00:01:23.879596+00:00",
+  "source_sha256": "215c43882c1f44d40150935dd73c224e64172e973f884f385af63abeafb8d2a6",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "NVDA",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-09",
+   "accession_number": "0001818224-26-000008",
+   "excerpt": "Dabiri John S 439 shares @ $129.72 on 2026-12-07 ($56,947)",
+   "source_hash": "28f2d1903c55e0db12f671bdc6ca6976ec66bde06c1d8865b910e5cca198f586",
+   "available_as_of": "2026-12-09T14:50:22.520623-07:00",
+   "protocol_id": null
+  },
+  {
+   "ticker": "NVDA",
+   "evidence_type": "EXEC_CHANGE",
+   "filing_date": "2026-12-09",
+   "accession_number": "0001045810-26-000100",
+   "excerpt": "(e) On December 7, 2026, the Compensation Committee, or the Committee, of the Board of Directors of NVIDIA Corporation, or the Company, approved certain compensation changes for the Company’s exe",
+   "source_hash": "8a510caff7b3462aa5f4bf282b73ef0979a1cbde928038ae13c2425a409078b6",
+   "available_as_of": "2026-12-09T14:39:34-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "NVDA",
    "evidence_type": "EXEC_CHANGE",
@@ -844,9 +864,9 @@
   "formula": "sum(weight * confidence * score) / sum(weight * confidence), excluding not_implemented components",
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
-  "denominator": 0.6545,
-  "reconstructed_score": 0.06915971370659063,
-  "stored_score": 0.0692,
+  "denominator": 0.7265,
+  "reconstructed_score": 0.0074191909192944105,
+  "stored_score": 0.0074,
   "missing_components": [],
   "components": [
    {
@@ -857,8 +877,8 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
-    "effective_weight": 0.1650114591291062,
-    "contribution": -0.1650114591291062,
+    "effective_weight": 0.1486579490708878,
+    "contribution": -0.1486579490708878,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -875,14 +895,14 @@
    },
    {
     "id": "c3",
-    "score": 0.8208664653318389,
+    "score": 0.2738299408996864,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
-    "effective_weight": 0.1466768525592055,
-    "contribution": 0.12040210950627432,
+    "effective_weight": 0.1321403991741225,
+    "contribution": 0.036183997696310935,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -893,8 +913,8 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1275,
-    "effective_weight": 0.19480519480519481,
-    "contribution": 0.11688311688311688,
+    "effective_weight": 0.17549896765313144,
+    "contribution": 0.10529938059187886,
     "input_status": "FROZEN_2026-05-18"
    },
    {
@@ -905,32 +925,32 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.034999999999999996,
-    "effective_weight": 0.053475935828877004,
-    "contribution": -0.03020853223776604,
+    "effective_weight": 0.04817618719889882,
+    "contribution": -0.02721470660649397,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c6",
-    "score": 0.19047126472137735,
-    "confidence": 0.6,
+    "score": 0.1619210720063535,
+    "confidence": 1.0,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
-    "weight_times_confidence": 0.108,
-    "effective_weight": 0.1650114591291062,
-    "contribution": 0.03142994131384073,
+    "weight_times_confidence": 0.18,
+    "effective_weight": 0.24776324845147968,
+    "contribution": 0.040118090793040094,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": -0.02837560291183846,
+    "score": 0.012280592649717344,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
-    "effective_weight": 0.15278838808250575,
-    "contribution": -0.004335462629769055,
+    "effective_weight": 0.13764624913971094,
+    "contribution": 0.0016903775154462964,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -953,7 +973,7 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.08,
-    "effective_weight": 0.12223071046600459,
+    "effective_weight": 0.11011699931176876,
     "contribution": 0.0,
     "input_status": "NOT_ASSESSED"
    }
@@ -961,17 +981,17 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-09T17:01:37.663519-07:00",
-  "window_end_inclusive": "2026-12-08T17:01:37.663519-07:00",
-  "event_objects": 11,
-  "distinct_accessions": 6,
+  "window_start_exclusive": "2026-09-10T17:01:34.622508-07:00",
+  "window_end_inclusive": "2026-12-09T17:01:34.622508-07:00",
+  "event_objects": 13,
+  "distinct_accessions": 8,
   "objects_without_accession": 0,
   "by_event_type": {
-   "EXEC_CHANGE": 2,
-   "INSIDER_SELL": 8,
+   "EXEC_CHANGE": 3,
+   "INSIDER_SELL": 9,
    "OTHER_MATERIAL": 1
   },
-  "largest_type_share": 0.7272727272727273,
+  "largest_type_share": 0.6923076923076923,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -979,23 +999,27 @@
  "evidence_objects_collection": {
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for NVDA in the declared corpus",
-  "returned": 81,
-  "total_available": 81,
+  "returned": 83,
+  "total_available": 83,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-02-25T14:31:25-07:00",
-  "newest_returned_available_as_of": "2026-11-23T06:57:54-07:00",
-  "build_id": "why-2026-12-09T000137",
+  "newest_returned_available_as_of": "2026-12-09T14:50:22.520623-07:00",
+  "build_id": "why-2026-12-10T000134",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-08T17:01:37.663519-07:00",
+  "corpus_end": "2026-12-09T17:01:34.622508-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/NVDA.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-09T000137",
+ "build_id": "why-2026-12-10T000134",
  "corrections": [],
  "label_history": [
+  {
+   "date": "2026-12-09",
+   "label": "WATCH"
+  },
   {
    "date": "2026-12-08",
    "label": "WATCH"
@@ -1111,10 +1135,6 @@
   {
    "date": "2026-10-29",
    "label": "WEAKENING"
-  },
-  {
-   "date": "2026-10-28",
-   "label": "WATCH"
   }
  ],
  "as_of_recipe": "Load /why/{TICKER}.json for history_url and history_manifest_url. Use ONLY the COMPLETE history file whose build_id, SHA-256, byte count and object count match the manifest. Filter available_as_of <= D after normalizing timestamps to UTC; a date-only D means 23:59:59.999999 UTC. Do not substitute filing_date or generated. A capped PREVIEW returns INCOMPLETE unless returned equals total_available; it cannot establish zero historical evidence. D outside corpus_start/corpus_end returns OUT_OF_RANGE. Classification at D uses the label_history entry with the maximum eligible date, not list order. Before that ribbon, use yuclaw replay TICKER --date D on a research backend.",

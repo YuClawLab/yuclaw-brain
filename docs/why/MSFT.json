@@ -1,34 +1,44 @@
 {
  "ticker": "MSFT",
- "generated": "2026-12-09T00:01:37.032874+00:00",
+ "generated": "2026-12-10T00:01:34.018109+00:00",
  "label": "WATCH",
- "score": 0.1101,
+ "score": 0.0127,
  "threshold_band": {
   "floor": 0.0,
   "ceiling": 0.2
  },
  "components": {
-  "c1": -0.551,
+  "c1": -0.685,
   "c2": 0.0,
-  "c3": 0.82086647,
+  "c3": 0.27382994,
   "c4": 0.6,
   "c5": -0.56489956,
-  "c6": -0.089626834,
-  "c7": 0.0039072284,
+  "c6": -0.08121628,
+  "c7": 0.061122052,
   "c8": 0.0,
   "c9": 0.06666667
  },
  "evidence_coverage": {
-  "ecs": 85,
-  "events_90d": 17,
-  "recency_days": 26.0,
+  "ecs": 100,
+  "events_90d": 18,
+  "recency_days": 0.1,
   "substrate_active": 1,
   "type_diversity": 4,
-  "as_of": "2026-12-09T00:01:26.987393+00:00",
-  "source_sha256": "1ec5d4070b7985a0e22b91216ba76c054db8855b2bb898b532ad35a9f9950521",
+  "as_of": "2026-12-10T00:01:23.879596+00:00",
+  "source_sha256": "215c43882c1f44d40150935dd73c224e64172e973f884f385af63abeafb8d2a6",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "MSFT",
+   "evidence_type": "OTHER_MATERIAL",
+   "filing_date": "2026-12-09",
+   "accession_number": "0001193125-26-492053",
+   "excerpt": "Securities registered pursuant to Section 12(b) of the Act: Title of each class Trading Symbol Name of exchange on which registered Common stock, $0.00000625 par value per share MSFT NASDAQ",
+   "source_hash": "d158ce1e61a6690c7b0bfd386c5484d5f04ada708ccee257254a273a55be3272",
+   "available_as_of": "2026-12-09T14:11:18-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "MSFT",
    "evidence_type": "INSIDER_SELL",
@@ -414,21 +424,21 @@
   "formula": "sum(weight * confidence * score) / sum(weight * confidence), excluding not_implemented components",
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
-  "denominator": 0.6545,
-  "reconstructed_score": 0.11011161831582754,
-  "stored_score": 0.1101,
+  "denominator": 0.6905,
+  "reconstructed_score": 0.012724958485063144,
+  "stored_score": 0.0127,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": -0.5509999999999999,
+    "score": -0.6849999999999998,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
-    "effective_weight": 0.1650114591291062,
-    "contribution": -0.0909213139801375,
+    "effective_weight": 0.1564083997103548,
+    "contribution": -0.10713975380159302,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -445,14 +455,14 @@
    },
    {
     "id": "c3",
-    "score": 0.8208664653318389,
+    "score": 0.2738299408996864,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
-    "effective_weight": 0.1466768525592055,
-    "contribution": 0.12040210950627432,
+    "effective_weight": 0.1390296886314265,
+    "contribution": 0.03807049142124532,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -463,8 +473,8 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1275,
-    "effective_weight": 0.19480519480519481,
-    "contribution": 0.11688311688311688,
+    "effective_weight": 0.18464880521361332,
+    "contribution": 0.11078928312816799,
     "input_status": "FROZEN_2026-05-18"
    },
    {
@@ -475,32 +485,32 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.034999999999999996,
-    "effective_weight": 0.053475935828877004,
-    "contribution": -0.03020853223776604,
+    "effective_weight": 0.050687907313540906,
+    "contribution": -0.028633576176130153,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c6",
-    "score": -0.08962683622494966,
-    "confidence": 0.6,
+    "score": -0.08121628178053138,
+    "confidence": 0.8,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
-    "weight_times_confidence": 0.108,
-    "effective_weight": 0.1650114591291062,
-    "contribution": -0.014789455022604375,
+    "weight_times_confidence": 0.144,
+    "effective_weight": 0.20854453294713973,
+    "contribution": -0.01693721155162421,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": 0.003907228444316815,
+    "score": 0.06112205100247242,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
-    "effective_weight": 0.15278838808250575,
-    "contribution": 0.0005969791358772827,
+    "effective_weight": 0.14482259232440262,
+    "contribution": 0.008851853874362407,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -523,26 +533,26 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.08,
-    "effective_weight": 0.12223071046600459,
-    "contribution": 0.008148714031066972,
+    "effective_weight": 0.11585807385952208,
+    "contribution": 0.007723871590634804,
     "input_status": "NOT_ASSESSED"
    }
   ],
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-09T17:01:37.632130-07:00",
-  "window_end_inclusive": "2026-12-08T17:01:37.632130-07:00",
-  "event_objects": 17,
-  "distinct_accessions": 9,
+  "window_start_exclusive": "2026-09-10T17:01:34.592109-07:00",
+  "window_end_inclusive": "2026-12-09T17:01:34.592109-07:00",
+  "event_objects": 18,
+  "distinct_accessions": 10,
   "objects_without_accession": 0,
   "by_event_type": {
    "BUYBACK_ANNOUNCE": 1,
    "INSIDER_SELL": 12,
    "M_AND_A_ANNOUNCE": 1,
-   "OTHER_MATERIAL": 3
+   "OTHER_MATERIAL": 4
   },
-  "largest_type_share": 0.7058823529411765,
+  "largest_type_share": 0.6666666666666666,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -550,23 +560,27 @@
  "evidence_objects_collection": {
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for MSFT in the declared corpus",
-  "returned": 38,
-  "total_available": 38,
+  "returned": 39,
+  "total_available": 39,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-02-18T16:14:22-07:00",
-  "newest_returned_available_as_of": "2026-11-12T16:11:39.875585-07:00",
-  "build_id": "why-2026-12-09T000137",
+  "newest_returned_available_as_of": "2026-12-09T14:11:18-07:00",
+  "build_id": "why-2026-12-10T000134",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-08T17:01:37.632130-07:00",
+  "corpus_end": "2026-12-09T17:01:34.592109-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/MSFT.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-09T000137",
+ "build_id": "why-2026-12-10T000134",
  "corrections": [],
  "label_history": [
+  {
+   "date": "2026-12-09",
+   "label": "WATCH"
+  },
   {
    "date": "2026-12-08",
    "label": "WATCH"
@@ -682,10 +696,6 @@
   {
    "date": "2026-10-29",
    "label": "WATCH"
-  },
-  {
-   "date": "2026-10-28",
-   "label": "NEUTRAL"
   }
  ],
  "as_of_recipe": "Load /why/{TICKER}.json for history_url and history_manifest_url. Use ONLY the COMPLETE history file whose build_id, SHA-256, byte count and object count match the manifest. Filter available_as_of <= D after normalizing timestamps to UTC; a date-only D means 23:59:59.999999 UTC. Do not substitute filing_date or generated. A capped PREVIEW returns INCOMPLETE unless returned equals total_available; it cannot establish zero historical evidence. D outside corpus_start/corpus_end returns OUT_OF_RANGE. Classification at D uses the label_history entry with the maximum eligible date, not list order. Before that ribbon, use yuclaw replay TICKER --date D on a research backend.",

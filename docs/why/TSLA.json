@@ -1,34 +1,44 @@
 {
  "ticker": "TSLA",
- "generated": "2026-12-09T00:01:37.032874+00:00",
- "label": "NEUTRAL",
- "score": 0.2472,
+ "generated": "2026-12-10T00:01:34.018109+00:00",
+ "label": "WATCH",
+ "score": 0.0318,
  "threshold_band": {
-  "floor": 0.2,
-  "ceiling": 0.4
+  "floor": 0.0,
+  "ceiling": 0.2
  },
  "components": {
-  "c1": 0.3055,
+  "c1": -0.1285,
   "c2": 0.0,
-  "c3": 0.060819693,
+  "c3": -0.47449747,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": 0.41662666,
+  "c6": 0.20520307,
   "c7": 0.0,
   "c8": 0.0,
   "c9": -0.2
  },
  "evidence_coverage": {
-  "ecs": 81,
+  "ecs": 84,
   "events_90d": 5,
-  "recency_days": 4.9,
+  "recency_days": 0.9,
   "substrate_active": 1,
   "type_diversity": 3,
-  "as_of": "2026-12-09T00:01:26.987393+00:00",
-  "source_sha256": "1ec5d4070b7985a0e22b91216ba76c054db8855b2bb898b532ad35a9f9950521",
+  "as_of": "2026-12-10T00:01:23.879596+00:00",
+  "source_sha256": "215c43882c1f44d40150935dd73c224e64172e973f884f385af63abeafb8d2a6",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "TSLA",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-08",
+   "accession_number": "0001104659-26-135696",
+   "excerpt": "Taneja Vaibhav S 2898 shares @ $364.72 on 2026-12-07 ($1,056,782)",
+   "source_hash": "886e8e426400631b16a7bdea7671cfca26c045c4d4ff167bdb24c84b1fa707ad",
+   "available_as_of": "2026-12-08T19:45:41.286469-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "TSLA",
    "evidence_type": "EXEC_CHANGE",
@@ -514,21 +524,21 @@
   "formula": "sum(weight * confidence * score) / sum(weight * confidence), excluding not_implemented components",
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
-  "denominator": 0.4625,
-  "reconstructed_score": 0.24720270266174624,
-  "stored_score": 0.2472,
+  "denominator": 0.4985,
+  "reconstructed_score": 0.03178508085436918,
+  "stored_score": 0.0318,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": 0.3055,
+    "score": -0.12849999999999998,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
-    "effective_weight": 0.2335135135135135,
-    "contribution": 0.07133837837837836,
+    "effective_weight": 0.21664994984954863,
+    "contribution": -0.027839518555666996,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -545,14 +555,14 @@
    },
    {
     "id": "c3",
-    "score": 0.0608196938220144,
+    "score": -0.47449748160298405,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
-    "effective_weight": 0.20756756756756756,
-    "contribution": 0.012624195906839745,
+    "effective_weight": 0.1925777331995988,
+    "contribution": -0.091377649416021,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -563,8 +573,8 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1275,
-    "effective_weight": 0.2756756756756757,
-    "contribution": 0.1654054054054054,
+    "effective_weight": 0.25576730190571717,
+    "contribution": 0.1534603811434303,
     "input_status": "FROZEN_2026-05-18"
    },
    {
@@ -575,20 +585,20 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.015,
-    "effective_weight": 0.03243243243243243,
+    "effective_weight": 0.03009027081243731,
     "contribution": 0.0,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c6",
-    "score": 0.41662664928178494,
-    "confidence": 0.2,
+    "score": 0.20520306999707635,
+    "confidence": 0.4,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
-    "weight_times_confidence": 0.036,
-    "effective_weight": 0.07783783783783783,
-    "contribution": 0.03242931756571731,
+    "weight_times_confidence": 0.072,
+    "effective_weight": 0.14443329989969908,
+    "contribution": 0.02963815654922667,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -623,24 +633,25 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.08,
-    "effective_weight": 0.17297297297297295,
-    "contribution": -0.03459459459459458,
+    "effective_weight": 0.160481444332999,
+    "contribution": -0.03209628886659979,
     "input_status": "NOT_ASSESSED"
    }
   ],
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-09T17:01:37.846764-07:00",
-  "window_end_inclusive": "2026-12-08T17:01:37.846764-07:00",
-  "event_objects": 4,
-  "distinct_accessions": 4,
+  "window_start_exclusive": "2026-09-10T17:01:34.794991-07:00",
+  "window_end_inclusive": "2026-12-09T17:01:34.794991-07:00",
+  "event_objects": 5,
+  "distinct_accessions": 5,
   "objects_without_accession": 0,
   "by_event_type": {
    "EXEC_CHANGE": 1,
+   "INSIDER_SELL": 1,
    "OTHER_MATERIAL": 3
   },
-  "largest_type_share": 0.75,
+  "largest_type_share": 0.6,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -648,23 +659,27 @@
  "evidence_objects_collection": {
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for TSLA in the declared corpus",
-  "returned": 48,
-  "total_available": 48,
+  "returned": 49,
+  "total_available": 49,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-02-27T17:00:21-07:00",
-  "newest_returned_available_as_of": "2026-12-03T19:36:52-07:00",
-  "build_id": "why-2026-12-09T000137",
+  "newest_returned_available_as_of": "2026-12-08T19:45:41.286469-07:00",
+  "build_id": "why-2026-12-10T000134",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-08T17:01:37.846764-07:00",
+  "corpus_end": "2026-12-09T17:01:34.794991-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/TSLA.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-09T000137",
+ "build_id": "why-2026-12-10T000134",
  "corrections": [],
  "label_history": [
+  {
+   "date": "2026-12-09",
+   "label": "WATCH"
+  },
   {
    "date": "2026-12-08",
    "label": "NEUTRAL"
@@ -779,10 +794,6 @@
   },
   {
    "date": "2026-10-29",
-   "label": "NEUTRAL"
-  },
-  {
-   "date": "2026-10-28",
    "label": "NEUTRAL"
   }
  ],
