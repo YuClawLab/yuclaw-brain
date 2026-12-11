@@ -1,34 +1,44 @@
 {
  "ticker": "MRVL",
- "generated": "2026-12-10T00:01:34.018109+00:00",
+ "generated": "2026-12-11T00:02:20.767349+00:00",
  "label": "WATCH",
- "score": 0.1451,
+ "score": 0.1481,
  "threshold_band": {
   "floor": 0.0,
   "ceiling": 0.2
  },
  "components": {
-  "c1": 0.449,
+  "c1": -0.305,
   "c2": 0.0,
-  "c3": 0.27382994,
+  "c3": -0.74347055,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": -0.1743857,
-  "c7": -0.075711705,
+  "c6": 0.5019447,
+  "c7": 0.6342776,
   "c8": 0.0,
   "c9": -0.26666668
  },
  "evidence_coverage": {
-  "ecs": 95,
-  "events_90d": 13,
-  "recency_days": 6.9,
+  "ecs": 100,
+  "events_90d": 14,
+  "recency_days": 0.1,
   "substrate_active": 1,
   "type_diversity": 5,
-  "as_of": "2026-12-10T00:01:23.879596+00:00",
-  "source_sha256": "215c43882c1f44d40150935dd73c224e64172e973f884f385af63abeafb8d2a6",
+  "as_of": "2026-12-11T00:02:10.509226+00:00",
+  "source_sha256": "63c90bb009470a2ce2db6081065825118829239c208ad812d0f1fd82a9e22225",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "MRVL",
+   "evidence_type": "DIVIDEND_CHANGE",
+   "filing_date": "2026-12-10",
+   "accession_number": "0001628280-26-078397",
+   "excerpt": "On December 10, 2026, Marvell Technology, Inc. (the \"Company\") announced that its Board of Directors had declared the payment of its quarterly dividend of",
+   "source_hash": "2508dd7c39a377b7ca9dc6a4f2daf78bb175302191c9857d08385dbb90a97db5",
+   "available_as_of": "2026-12-10T14:06:54-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "MRVL",
    "evidence_type": "INSIDER_SELL",
@@ -484,21 +494,21 @@
   "formula": "sum(weight * confidence * score) / sum(weight * confidence), excluding not_implemented components",
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
-  "denominator": 0.6705,
-  "reconstructed_score": 0.14506134355530464,
-  "stored_score": 0.1451,
+  "denominator": 0.7065,
+  "reconstructed_score": 0.14809808641704658,
+  "stored_score": 0.1481,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": 0.449,
+    "score": -0.305,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
-    "effective_weight": 0.1610738255033557,
-    "contribution": 0.07232214765100671,
+    "effective_weight": 0.15286624203821655,
+    "contribution": -0.046624203821656045,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -515,14 +525,14 @@
    },
    {
     "id": "c3",
-    "score": 0.2738299408996864,
+    "score": -0.7434705677290164,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
-    "effective_weight": 0.14317673378076062,
-    "contribution": 0.03920607654939581,
+    "effective_weight": 0.13588110403397027,
+    "contribution": -0.10102360155978142,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -533,8 +543,8 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1275,
-    "effective_weight": 0.19015659955257272,
-    "contribution": 0.11409395973154363,
+    "effective_weight": 0.18046709129511676,
+    "contribution": 0.10828025477707005,
     "input_status": "FROZEN_2026-05-18"
    },
    {
@@ -545,32 +555,32 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.015,
-    "effective_weight": 0.02237136465324385,
+    "effective_weight": 0.021231422505307854,
     "contribution": 0.0,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c6",
-    "score": -0.17438569009416807,
-    "confidence": 0.8,
+    "score": 0.5019447134899172,
+    "confidence": 1.0,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
-    "weight_times_confidence": 0.144,
-    "effective_weight": 0.21476510067114093,
-    "contribution": -0.03745196028868039,
+    "weight_times_confidence": 0.18,
+    "effective_weight": 0.25477707006369427,
+    "contribution": 0.12788400343692158,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": -0.0757117076564458,
+    "score": 0.6342775746077722,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
-    "effective_weight": 0.14914243102162567,
-    "contribution": -0.011291828136680957,
+    "effective_weight": 0.14154281670205238,
+    "contribution": 0.08977743448093026,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -593,27 +603,27 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.08,
-    "effective_weight": 0.11931394481730052,
-    "contribution": -0.031817051951280144,
+    "effective_weight": 0.11323425336164189,
+    "contribution": -0.030195800896437842,
     "input_status": "NOT_ASSESSED"
    }
   ],
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-10T17:01:34.566399-07:00",
-  "window_end_inclusive": "2026-12-09T17:01:34.566399-07:00",
-  "event_objects": 13,
-  "distinct_accessions": 13,
+  "window_start_exclusive": "2026-09-11T17:02:21.303416-07:00",
+  "window_end_inclusive": "2026-12-10T17:02:21.303416-07:00",
+  "event_objects": 14,
+  "distinct_accessions": 14,
   "objects_without_accession": 0,
   "by_event_type": {
-   "DIVIDEND_CHANGE": 1,
+   "DIVIDEND_CHANGE": 2,
    "EXEC_CHANGE": 1,
    "INSIDER_SELL": 8,
    "M_AND_A_ANNOUNCE": 2,
    "OTHER_MATERIAL": 1
   },
-  "largest_type_share": 0.6153846153846154,
+  "largest_type_share": 0.5714285714285714,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -621,21 +631,21 @@
  "evidence_objects_collection": {
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for MRVL in the declared corpus",
-  "returned": 45,
-  "total_available": 45,
+  "returned": 46,
+  "total_available": 46,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-02-18T04:05:14-07:00",
-  "newest_returned_available_as_of": "2026-12-02T18:21:35.109520-07:00",
-  "build_id": "why-2026-12-10T000134",
+  "newest_returned_available_as_of": "2026-12-10T14:06:54-07:00",
+  "build_id": "why-2026-12-11T000220",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-09T17:01:34.566399-07:00",
+  "corpus_end": "2026-12-10T17:02:21.303416-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/MRVL.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-10T000134",
+ "build_id": "why-2026-12-11T000220",
  "corrections": [
   {
    "original": {
@@ -765,6 +775,10 @@
  ],
  "label_history": [
   {
+   "date": "2026-12-10",
+   "label": "WATCH"
+  },
+  {
    "date": "2026-12-09",
    "label": "WATCH"
   },
@@ -878,10 +892,6 @@
   },
   {
    "date": "2026-10-30",
-   "label": "WEAKENING"
-  },
-  {
-   "date": "2026-10-29",
    "label": "WEAKENING"
   }
  ],

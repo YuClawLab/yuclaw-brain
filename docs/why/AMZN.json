@@ -1,31 +1,31 @@
 {
  "ticker": "AMZN",
- "generated": "2026-12-10T00:01:34.018109+00:00",
- "label": "WATCH",
- "score": 0.0383,
+ "generated": "2026-12-11T00:02:20.767349+00:00",
+ "label": "WEAKENING",
+ "score": -0.0655,
  "threshold_band": {
-  "floor": 0.0,
-  "ceiling": 0.2
+  "floor": -0.2,
+  "ceiling": 0.0
  },
  "components": {
-  "c1": -0.0335,
+  "c1": -0.319,
   "c2": 0.0,
-  "c3": 0.27382994,
+  "c3": -0.74347055,
   "c4": 0.6,
   "c5": -0.56489956,
   "c6": -0.46211717,
-  "c7": 0.1024992,
+  "c7": 0.63353354,
   "c8": 0.0,
   "c9": 0.26666668
  },
  "evidence_coverage": {
-  "ecs": 84,
+  "ecs": 83,
   "events_90d": 47,
-  "recency_days": 5.1,
+  "recency_days": 6.1,
   "substrate_active": 1,
   "type_diversity": 2,
-  "as_of": "2026-12-10T00:01:23.879596+00:00",
-  "source_sha256": "215c43882c1f44d40150935dd73c224e64172e973f884f385af63abeafb8d2a6",
+  "as_of": "2026-12-11T00:02:10.509226+00:00",
+  "source_sha256": "63c90bb009470a2ce2db6081065825118829239c208ad812d0f1fd82a9e22225",
   "metric_id": "ecs"
  },
  "evidence_objects": [
@@ -1035,20 +1035,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.7265,
-  "reconstructed_score": 0.038266146189044295,
-  "stored_score": 0.0383,
+  "reconstructed_score": -0.06550730698427308,
+  "stored_score": -0.0655,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": -0.0335,
+    "score": -0.31899999999999995,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.1486579490708878,
-    "contribution": -0.0049800412938747415,
+    "contribution": -0.047421885753613204,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1065,14 +1065,14 @@
    },
    {
     "id": "c3",
-    "score": 0.2738299408996864,
+    "score": -0.7434705677290164,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
     "effective_weight": 0.1321403991741225,
-    "contribution": 0.036183997696310935,
+    "contribution": -0.09824249759392371,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1113,14 +1113,14 @@
    },
    {
     "id": "c7",
-    "score": 0.10249920203057075,
+    "score": 0.6335335530099747,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
     "effective_weight": 0.13764624913971094,
-    "contribution": 0.014108630699321507,
+    "contribution": 0.08720351727597725,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1151,8 +1151,8 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-10T17:01:34.130060-07:00",
-  "window_end_inclusive": "2026-12-09T17:01:34.130060-07:00",
+  "window_start_exclusive": "2026-09-11T17:02:20.843638-07:00",
+  "window_end_inclusive": "2026-12-10T17:02:20.843638-07:00",
   "event_objects": 47,
   "distinct_accessions": 14,
   "objects_without_accession": 0,
@@ -1174,15 +1174,15 @@
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-07-16T01:21:30.781110-06:00",
   "newest_returned_available_as_of": "2026-12-04T15:05:07-07:00",
-  "build_id": "why-2026-12-10T000134",
+  "build_id": "why-2026-12-11T000220",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-09T17:01:34.130060-07:00",
+  "corpus_end": "2026-12-10T17:02:20.843638-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/AMZN.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-10T000134",
+ "build_id": "why-2026-12-11T000220",
  "corrections": [
   {
    "original": {
@@ -1211,6 +1211,10 @@
   }
  ],
  "label_history": [
+  {
+   "date": "2026-12-10",
+   "label": "WEAKENING"
+  },
   {
    "date": "2026-12-09",
    "label": "WATCH"
@@ -1325,10 +1329,6 @@
   },
   {
    "date": "2026-10-30",
-   "label": "WATCH"
-  },
-  {
-   "date": "2026-10-29",
    "label": "WATCH"
   }
  ],

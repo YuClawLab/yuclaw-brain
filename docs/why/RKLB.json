@@ -1,14 +1,14 @@
 {
  "ticker": "RKLB",
- "generated": "2026-12-10T00:01:34.018109+00:00",
- "label": "WATCH",
- "score": 0.0514,
+ "generated": "2026-12-11T00:02:20.767349+00:00",
+ "label": "WEAKENING",
+ "score": -0.0783,
  "threshold_band": {
-  "floor": 0.0,
-  "ceiling": 0.2
+  "floor": -0.2,
+  "ceiling": 0.0
  },
  "components": {
-  "c1": 0.47,
+  "c1": -0.186,
   "c2": 0.0,
   "c3": 0.0,
   "c4": 0.6,
@@ -21,11 +21,11 @@
  "evidence_coverage": {
   "ecs": 82,
   "events_90d": 39,
-  "recency_days": 7.1,
+  "recency_days": 8.1,
   "substrate_active": 1,
   "type_diversity": 2,
-  "as_of": "2026-12-10T00:01:23.879596+00:00",
-  "source_sha256": "215c43882c1f44d40150935dd73c224e64172e973f884f385af63abeafb8d2a6",
+  "as_of": "2026-12-11T00:02:10.509226+00:00",
+  "source_sha256": "63c90bb009470a2ce2db6081065825118829239c208ad812d0f1fd82a9e22225",
   "metric_id": "ecs"
  },
  "evidence_objects": [
@@ -1035,20 +1035,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.5465,
-  "reconstructed_score": 0.05137952734345515,
-  "stored_score": 0.0514,
+  "reconstructed_score": -0.07825999690174157,
+  "stored_score": -0.0783,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": 0.47,
+    "score": -0.186,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.19762122598353157,
-    "contribution": 0.09288197621225984,
+    "contribution": -0.03675754803293687,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1151,8 +1151,8 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-10T17:01:34.710950-07:00",
-  "window_end_inclusive": "2026-12-09T17:01:34.710950-07:00",
+  "window_start_exclusive": "2026-09-11T17:02:21.457695-07:00",
+  "window_end_inclusive": "2026-12-10T17:02:21.457695-07:00",
   "event_objects": 39,
   "distinct_accessions": 14,
   "objects_without_accession": 0,
@@ -1174,15 +1174,15 @@
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-07-16T01:27:43.127465-06:00",
   "newest_returned_available_as_of": "2026-12-02T14:12:34.804785-07:00",
-  "build_id": "why-2026-12-10T000134",
+  "build_id": "why-2026-12-11T000220",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-09T17:01:34.710950-07:00",
+  "corpus_end": "2026-12-10T17:02:21.457695-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/RKLB.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-10T000134",
+ "build_id": "why-2026-12-11T000220",
  "corrections": [
   {
    "original": {
@@ -1211,6 +1211,10 @@
   }
  ],
  "label_history": [
+  {
+   "date": "2026-12-10",
+   "label": "WEAKENING"
+  },
   {
    "date": "2026-12-09",
    "label": "WATCH"
@@ -1325,10 +1329,6 @@
   },
   {
    "date": "2026-10-30",
-   "label": "WEAKENING"
-  },
-  {
-   "date": "2026-10-29",
    "label": "WEAKENING"
   }
  ],

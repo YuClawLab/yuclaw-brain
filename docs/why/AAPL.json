@@ -1,34 +1,44 @@
 {
  "ticker": "AAPL",
- "generated": "2026-12-10T00:01:34.018109+00:00",
+ "generated": "2026-12-11T00:02:20.767349+00:00",
  "label": "WEAKENING",
- "score": -0.0317,
+ "score": -0.1098,
  "threshold_band": {
   "floor": -0.2,
   "ceiling": 0.0
  },
  "components": {
-  "c1": 0.1445,
+  "c1": -0.132,
   "c2": 0.0,
-  "c3": 0.27382994,
+  "c3": -0.74347055,
   "c4": 0.6,
   "c5": -0.56489956,
   "c6": -0.46211717,
-  "c7": -0.06493706,
+  "c7": 0.64334,
   "c8": 0.0,
   "c9": -0.4
  },
  "evidence_coverage": {
-  "ecs": 83,
-  "events_90d": 33,
-  "recency_days": 6.0,
+  "ecs": 87,
+  "events_90d": 34,
+  "recency_days": 0.0,
   "substrate_active": 1,
   "type_diversity": 2,
-  "as_of": "2026-12-10T00:01:23.879596+00:00",
-  "source_sha256": "215c43882c1f44d40150935dd73c224e64172e973f884f385af63abeafb8d2a6",
+  "as_of": "2026-12-11T00:02:10.509226+00:00",
+  "source_sha256": "63c90bb009470a2ce2db6081065825118829239c208ad812d0f1fd82a9e22225",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "AAPL",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-10",
+   "accession_number": "0001140361-26-047716",
+   "excerpt": "Newstead Jennifer S 2398 shares @ $350.37 on 2026-12-08 ($840,187)",
+   "source_hash": "4c664a922278628b87ad6647886183b0aa1ef0af9874d0963336e93274162d08",
+   "available_as_of": "2026-12-10T16:32:15.294885-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "AAPL",
    "evidence_type": "INSIDER_SELL",
@@ -575,20 +585,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.7265,
-  "reconstructed_score": -0.03173104589721808,
-  "stored_score": -0.0317,
+  "reconstructed_score": -0.10976978065328238,
+  "stored_score": -0.1098,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": 0.1445,
+    "score": -0.13199999999999998,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.1486579490708878,
-    "contribution": 0.021481073640743288,
+    "contribution": -0.019622849277357187,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -605,14 +615,14 @@
    },
    {
     "id": "c3",
-    "score": 0.2738299408996864,
+    "score": -0.7434705677290164,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
     "effective_weight": 0.1321403991741225,
-    "contribution": 0.036183997696310935,
+    "contribution": -0.09824249759392371,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -653,14 +663,14 @@
    },
    {
     "id": "c7",
-    "score": -0.06493706514279202,
+    "score": 0.6433400151379555,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
     "effective_weight": 0.13764624913971094,
-    "contribution": -0.008938343447046389,
+    "contribution": 0.08855334000522443,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -691,16 +701,16 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-10T17:01:34.021160-07:00",
-  "window_end_inclusive": "2026-12-09T17:01:34.021160-07:00",
-  "event_objects": 33,
-  "distinct_accessions": 21,
+  "window_start_exclusive": "2026-09-11T17:02:20.770016-07:00",
+  "window_end_inclusive": "2026-12-10T17:02:20.770016-07:00",
+  "event_objects": 34,
+  "distinct_accessions": 22,
   "objects_without_accession": 0,
   "by_event_type": {
-   "INSIDER_SELL": 31,
+   "INSIDER_SELL": 32,
    "OTHER_MATERIAL": 2
   },
-  "largest_type_share": 0.9393939393939394,
+  "largest_type_share": 0.9411764705882353,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -708,21 +718,21 @@
  "evidence_objects_collection": {
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for AAPL in the declared corpus",
-  "returned": 54,
-  "total_available": 54,
+  "returned": 55,
+  "total_available": 55,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-04-03T16:30:41-06:00",
-  "newest_returned_available_as_of": "2026-12-03T16:39:49.799528-07:00",
-  "build_id": "why-2026-12-10T000134",
+  "newest_returned_available_as_of": "2026-12-10T16:32:15.294885-07:00",
+  "build_id": "why-2026-12-11T000220",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-09T17:01:34.021160-07:00",
+  "corpus_end": "2026-12-10T17:02:20.770016-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/AAPL.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-10T000134",
+ "build_id": "why-2026-12-11T000220",
  "corrections": [
   {
    "original": {
@@ -751,6 +761,10 @@
   }
  ],
  "label_history": [
+  {
+   "date": "2026-12-10",
+   "label": "WEAKENING"
+  },
   {
    "date": "2026-12-09",
    "label": "WEAKENING"
@@ -865,10 +879,6 @@
   },
   {
    "date": "2026-10-30",
-   "label": "WEAKENING"
-  },
-  {
-   "date": "2026-10-29",
    "label": "WEAKENING"
   }
  ],

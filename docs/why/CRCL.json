@@ -1,6 +1,6 @@
 {
  "ticker": "CRCL",
- "generated": "2026-12-10T00:01:34.018109+00:00",
+ "generated": "2026-12-11T00:02:20.767349+00:00",
  "label": "WEAKENING",
  "score": -0.083,
  "threshold_band": {
@@ -20,15 +20,25 @@
  },
  "evidence_coverage": {
   "ecs": 87,
-  "events_90d": 34,
+  "events_90d": 35,
   "recency_days": 0.1,
   "substrate_active": 1,
   "type_diversity": 2,
-  "as_of": "2026-12-10T00:01:23.879596+00:00",
-  "source_sha256": "215c43882c1f44d40150935dd73c224e64172e973f884f385af63abeafb8d2a6",
+  "as_of": "2026-12-11T00:02:10.509226+00:00",
+  "source_sha256": "63c90bb009470a2ce2db6081065825118829239c208ad812d0f1fd82a9e22225",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "CRCL",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-10",
+   "accession_number": "0001876042-26-000328",
+   "excerpt": "Chandhok Nikhil S 22000 shares @ $49.95 on 2026-12-09 ($1,098,900)",
+   "source_hash": "8656e36362cc6b7c8b609d88f36383f8054b8d75bcbe9192e1c445c1c6462cf8",
+   "available_as_of": "2026-12-10T15:05:41.534943-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "CRCL",
    "evidence_type": "INSIDER_SELL",
@@ -1018,16 +1028,6 @@
    "source_hash": "d6ff74f03107cb653d13ab65ceb9c6571760b95cc591ad7c664e013a12ac88c1",
    "available_as_of": "2026-07-16T01:22:25.546001-06:00",
    "protocol_id": null
-  },
-  {
-   "ticker": "CRCL",
-   "evidence_type": "INSIDER_SELL",
-   "filing_date": "2026-06-26",
-   "accession_number": "0001876042-26-000197",
-   "excerpt": "Chandhok Nikhil S 111963 shares @ $70.83 on 2026-06-24 ($7,930,339)",
-   "source_hash": "b4b6c0d7623dfb0c2121f1b8e1d6aae974bc7ac835452704681f157131ee1efd",
-   "available_as_of": "2026-07-16T01:22:25.546001-06:00",
-   "protocol_id": null
   }
  ],
  "component_anatomy": {
@@ -1151,16 +1151,16 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-10T17:01:34.236405-07:00",
-  "window_end_inclusive": "2026-12-09T17:01:34.236405-07:00",
-  "event_objects": 34,
-  "distinct_accessions": 16,
+  "window_start_exclusive": "2026-09-11T17:02:20.959994-07:00",
+  "window_end_inclusive": "2026-12-10T17:02:20.959994-07:00",
+  "event_objects": 35,
+  "distinct_accessions": 17,
   "objects_without_accession": 0,
   "by_event_type": {
    "EXEC_CHANGE": 1,
-   "INSIDER_SELL": 33
+   "INSIDER_SELL": 34
   },
-  "largest_type_share": 0.9705882352941176,
+  "largest_type_share": 0.9714285714285714,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -1169,20 +1169,20 @@
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for CRCL in the declared corpus",
   "returned": 100,
-  "total_available": 192,
+  "total_available": 193,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-07-16T01:22:25.546001-06:00",
-  "newest_returned_available_as_of": "2026-12-09T15:07:15.879401-07:00",
-  "build_id": "why-2026-12-10T000134",
+  "newest_returned_available_as_of": "2026-12-10T15:05:41.534943-07:00",
+  "build_id": "why-2026-12-11T000220",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-09T17:01:34.236405-07:00",
+  "corpus_end": "2026-12-10T17:02:20.959994-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/CRCL.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-10T000134",
+ "build_id": "why-2026-12-11T000220",
  "corrections": [
   {
    "original": {
@@ -1211,6 +1211,10 @@
   }
  ],
  "label_history": [
+  {
+   "date": "2026-12-10",
+   "label": "WEAKENING"
+  },
   {
    "date": "2026-12-09",
    "label": "WEAKENING"
@@ -1326,10 +1330,6 @@
   {
    "date": "2026-10-30",
    "label": "WEAKENING"
-  },
-  {
-   "date": "2026-10-29",
-   "label": "WATCH"
   }
  ],
  "as_of_recipe": "Load /why/{TICKER}.json for history_url and history_manifest_url. Use ONLY the COMPLETE history file whose build_id, SHA-256, byte count and object count match the manifest. Filter available_as_of <= D after normalizing timestamps to UTC; a date-only D means 23:59:59.999999 UTC. Do not substitute filing_date or generated. A capped PREVIEW returns INCOMPLETE unless returned equals total_available; it cannot establish zero historical evidence. D outside corpus_start/corpus_end returns OUT_OF_RANGE. Classification at D uses the label_history entry with the maximum eligible date, not list order. Before that ribbon, use yuclaw replay TICKER --date D on a research backend.",

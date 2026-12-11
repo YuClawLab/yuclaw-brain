@@ -1,34 +1,44 @@
 {
  "ticker": "ABT",
- "generated": "2026-12-10T00:01:34.018109+00:00",
- "label": "WEAKENING",
- "score": -0.0111,
+ "generated": "2026-12-11T00:02:20.767349+00:00",
+ "label": "WATCH",
+ "score": 0.1046,
  "threshold_band": {
-  "floor": -0.2,
-  "ceiling": 0.0
+  "floor": 0.0,
+  "ceiling": 0.2
  },
  "components": {
-  "c1": -0.2205,
+  "c1": -0.3315,
   "c2": 0.0,
-  "c3": -0.60496944,
+  "c3": 0.24959463,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": 0.0,
-  "c7": 0.04654476,
+  "c6": -0.46211717,
+  "c7": 0.34860232,
   "c8": 0.0,
   "c9": -0.083333336
  },
  "evidence_coverage": {
-  "ecs": 64,
-  "events_90d": 5,
-  "recency_days": 26.0,
+  "ecs": 81,
+  "events_90d": 6,
+  "recency_days": 0.1,
   "substrate_active": 1,
   "type_diversity": 2,
-  "as_of": "2026-12-10T00:01:23.879596+00:00",
-  "source_sha256": "215c43882c1f44d40150935dd73c224e64172e973f884f385af63abeafb8d2a6",
+  "as_of": "2026-12-11T00:02:10.509226+00:00",
+  "source_sha256": "63c90bb009470a2ce2db6081065825118829239c208ad812d0f1fd82a9e22225",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "ABT",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-10",
+   "accession_number": "0001620564-26-000012",
+   "excerpt": "Salvadori Daniel Gesua Sive S 37796 shares @ $108.43 on 2026-12-08 ($4,098,220)",
+   "source_hash": "c6f36d68dd6af4d3dbdf7abe18b25c684a3fdcd9763a01dadbc5f6b992a84348",
+   "available_as_of": "2026-12-10T15:23:11.168508-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "ABT",
    "evidence_type": "OTHER_MATERIAL",
@@ -234,21 +244,21 @@
   "formula": "sum(weight * confidence * score) / sum(weight * confidence), excluding not_implemented components",
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
-  "denominator": 0.5465,
-  "reconstructed_score": -0.011106903976009237,
-  "stored_score": -0.0111,
+  "denominator": 0.5825,
+  "reconstructed_score": 0.10457261439313625,
+  "stored_score": 0.1046,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": -0.2205,
+    "score": -0.33149999999999996,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
-    "effective_weight": 0.19762122598353157,
-    "contribution": -0.04357548032936871,
+    "effective_weight": 0.1854077253218884,
+    "contribution": -0.061462660944206,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -265,14 +275,14 @@
    },
    {
     "id": "c3",
-    "score": -0.6049694356225602,
+    "score": 0.24959462221680623,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
-    "effective_weight": 0.1756633119853614,
-    "contribution": -0.1062709347113738,
+    "effective_weight": 0.1648068669527897,
+    "contribution": 0.04113490769581699,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -283,8 +293,8 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1275,
-    "effective_weight": 0.2333028362305581,
-    "contribution": 0.13998170173833485,
+    "effective_weight": 0.21888412017167383,
+    "contribution": 0.1313304721030043,
     "input_status": "FROZEN_2026-05-18"
    },
    {
@@ -295,32 +305,32 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.015,
-    "effective_weight": 0.027447392497712716,
+    "effective_weight": 0.02575107296137339,
     "contribution": 0.0,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c6",
-    "score": 0.0,
-    "confidence": 0.2,
+    "score": -0.46211715726000974,
+    "confidence": 0.4,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
-    "weight_times_confidence": 0.036,
-    "effective_weight": 0.06587374199451052,
-    "contribution": 0.0,
+    "weight_times_confidence": 0.072,
+    "effective_weight": 0.12360515021459226,
+    "contribution": -0.05712006063986386,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": 0.04654476130210077,
+    "score": 0.34860232807242486,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
-    "effective_weight": 0.18298261665141813,
-    "contribution": 0.008516882214474067,
+    "effective_weight": 0.17167381974248927,
+    "contribution": 0.05984589323131757,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -343,24 +353,24 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.064,
-    "effective_weight": 0.1171088746569076,
-    "contribution": -0.009759072888075638,
+    "effective_weight": 0.10987124463519313,
+    "contribution": -0.009155937052932765,
     "input_status": "NOT_ASSESSED"
    }
   ],
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-10T17:01:34.069701-07:00",
-  "window_end_inclusive": "2026-12-09T17:01:34.069701-07:00",
-  "event_objects": 5,
-  "distinct_accessions": 5,
+  "window_start_exclusive": "2026-09-11T17:02:20.798841-07:00",
+  "window_end_inclusive": "2026-12-10T17:02:20.798841-07:00",
+  "event_objects": 6,
+  "distinct_accessions": 6,
   "objects_without_accession": 0,
   "by_event_type": {
-   "INSIDER_SELL": 1,
+   "INSIDER_SELL": 2,
    "OTHER_MATERIAL": 4
   },
-  "largest_type_share": 0.8,
+  "largest_type_share": 0.6666666666666666,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -375,21 +385,21 @@
  "evidence_objects_collection": {
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for ABT in the declared corpus",
-  "returned": 20,
-  "total_available": 20,
+  "returned": 21,
+  "total_available": 21,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-03-03T17:55:24-07:00",
-  "newest_returned_available_as_of": "2026-11-13T15:59:38-07:00",
-  "build_id": "why-2026-12-10T000134",
+  "newest_returned_available_as_of": "2026-12-10T15:23:11.168508-07:00",
+  "build_id": "why-2026-12-11T000220",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-09T17:01:34.069701-07:00",
+  "corpus_end": "2026-12-10T17:02:20.798841-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/ABT.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-10T000134",
+ "build_id": "why-2026-12-11T000220",
  "corrections": [
   {
    "original": {
@@ -418,6 +428,10 @@
   }
  ],
  "label_history": [
+  {
+   "date": "2026-12-10",
+   "label": "WATCH"
+  },
   {
    "date": "2026-12-09",
    "label": "WEAKENING"
@@ -532,10 +546,6 @@
   },
   {
    "date": "2026-10-30",
-   "label": "NEUTRAL"
-  },
-  {
-   "date": "2026-10-29",
    "label": "NEUTRAL"
   }
  ],
