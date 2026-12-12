@@ -1,34 +1,94 @@
 {
  "ticker": "HPE",
- "generated": "2026-12-11T00:02:20.767349+00:00",
+ "generated": "2026-12-12T00:01:18.331771+00:00",
  "label": "WATCH",
- "score": 0.014,
+ "score": 0.0154,
  "threshold_band": {
   "floor": 0.0,
   "ceiling": 0.2
  },
  "components": {
-  "c1": -0.3975,
+  "c1": -0.604,
   "c2": 0.0,
-  "c3": -0.74347055,
+  "c3": 0.4814201,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": 0.053926602,
-  "c7": 0.62185097,
+  "c6": -0.40284118,
+  "c7": 0.47261617,
   "c8": 0.0,
   "c9": -0.26666668
  },
  "evidence_coverage": {
-  "ecs": 81,
-  "events_90d": 12,
-  "recency_days": 22.1,
+  "ecs": 94,
+  "events_90d": 18,
+  "recency_days": 0.0,
   "substrate_active": 1,
   "type_diversity": 3,
-  "as_of": "2026-12-11T00:02:10.509226+00:00",
-  "source_sha256": "63c90bb009470a2ce2db6081065825118829239c208ad812d0f1fd82a9e22225",
+  "as_of": "2026-12-12T00:01:07.937796+00:00",
+  "source_sha256": "f1e5ca4af8db087e6ca25d03aa5e173817d90b58880f8b5423b53f397880bedf",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "HPE",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-11",
+   "accession_number": "0001700118-26-000013",
+   "excerpt": "RUSSO FIDELMA S 40308 shares @ $46.08 on 2026-12-09 ($1,857,393)",
+   "source_hash": "b7cbc611c868f61ded8f36aab467934078d34fc16d80ad2f2ad7da5fa86baa17",
+   "available_as_of": "2026-12-11T16:56:05.478718-07:00",
+   "protocol_id": null
+  },
+  {
+   "ticker": "HPE",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-11",
+   "accession_number": "0001584883-26-000014",
+   "excerpt": "Karros Kirt P S 8376 shares @ $46.08 on 2026-12-09 ($385,966)",
+   "source_hash": "44d8fda2f945c0c2197a0fcf8a49a00e75fd11704aef3f9d4827c9d15200d45e",
+   "available_as_of": "2026-12-11T16:50:17.730329-07:00",
+   "protocol_id": null
+  },
+  {
+   "ticker": "HPE",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-11",
+   "accession_number": "0001812556-26-000012",
+   "excerpt": "MacDonald Neil B S 27874 shares @ $46.08 on 2026-12-09 ($1,284,434)",
+   "source_hash": "d6349813cc6cc1f5a0aed19f92f0978be2e91025ff094a8c9ab626bb4995b955",
+   "available_as_of": "2026-12-11T16:50:17.171850-07:00",
+   "protocol_id": null
+  },
+  {
+   "ticker": "HPE",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-11",
+   "accession_number": "0001655286-26-000008",
+   "excerpt": "Cox Jeremy S 50402 shares @ $46.08 on 2026-12-09 ($2,322,524)",
+   "source_hash": "7416eff13cf0ba4ba3b22e06b2048e155ec81461f11f066d381e7a9d9cdc7c57",
+   "available_as_of": "2026-12-11T16:44:14.536507-07:00",
+   "protocol_id": null
+  },
+  {
+   "ticker": "HPE",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-11",
+   "accession_number": "0002060058-26-000008",
+   "excerpt": "Culloty Maeve C S 3695 shares @ $46.08 on 2026-12-09 ($170,266)",
+   "source_hash": "fe870ccc7c095c2bc49eaab4d392a95bfbabb1d51a37158d9f626b790aed8e8b",
+   "available_as_of": "2026-12-11T16:44:13.950427-07:00",
+   "protocol_id": null
+  },
+  {
+   "ticker": "HPE",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-10",
+   "accession_number": "0001656326-26-000008",
+   "excerpt": "MYERS MARIE S 69239 shares @ $45.17 on 2026-12-08 ($3,127,373)",
+   "source_hash": "f723a808263f971d704848e47100e30483962c5c4a1d971a2359ca8f79db7f7f",
+   "available_as_of": "2026-12-10T18:04:47.420035-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "HPE",
    "evidence_type": "INSIDER_SELL",
@@ -374,21 +434,21 @@
   "formula": "sum(weight * confidence * score) / sum(weight * confidence), excluding not_implemented components",
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
-  "denominator": 0.6345000000000001,
-  "reconstructed_score": 0.013983704713423906,
-  "stored_score": 0.014,
+  "denominator": 0.7065,
+  "reconstructed_score": 0.015429862929245357,
+  "stored_score": 0.0154,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": -0.39749999999999996,
+    "score": -0.604,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
-    "effective_weight": 0.17021276595744678,
-    "contribution": -0.06765957446808508,
+    "effective_weight": 0.15286624203821655,
+    "contribution": -0.0923312101910828,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -405,14 +465,14 @@
    },
    {
     "id": "c3",
-    "score": -0.7434705677290164,
+    "score": 0.4814201005005168,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
-    "effective_weight": 0.15130023640661938,
-    "contribution": -0.11248727265876371,
+    "effective_weight": 0.13588110403397027,
+    "contribution": 0.06541589476015515,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -423,8 +483,8 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1275,
-    "effective_weight": 0.20094562647754136,
-    "contribution": 0.1205673758865248,
+    "effective_weight": 0.18046709129511676,
+    "contribution": 0.10828025477707005,
     "input_status": "FROZEN_2026-05-18"
    },
    {
@@ -435,32 +495,32 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.015,
-    "effective_weight": 0.023640661938534275,
+    "effective_weight": 0.021231422505307854,
     "contribution": 0.0,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c6",
-    "score": 0.053926602775488455,
-    "confidence": 0.6,
+    "score": -0.4028411944855992,
+    "confidence": 1.0,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
-    "weight_times_confidence": 0.108,
-    "effective_weight": 0.17021276595744678,
-    "contribution": 0.009178996217104416,
+    "weight_times_confidence": 0.18,
+    "effective_weight": 0.25477707006369427,
+    "contribution": -0.10263469923199979,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": 0.6218509537623362,
+    "score": 0.4726161685220342,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
-    "effective_weight": 0.15760441292356187,
-    "contribution": 0.09800645449367001,
+    "effective_weight": 0.14154281670205238,
+    "contribution": 0.06689542371154059,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -483,25 +543,25 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.08,
-    "effective_weight": 0.12608353033884948,
-    "contribution": -0.03362227475702653,
+    "effective_weight": 0.11323425336164189,
+    "contribution": -0.030195800896437842,
     "input_status": "NOT_ASSESSED"
    }
   ],
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-11T17:02:21.100524-07:00",
-  "window_end_inclusive": "2026-12-10T17:02:21.100524-07:00",
-  "event_objects": 12,
-  "distinct_accessions": 8,
+  "window_start_exclusive": "2026-09-12T17:01:18.653261-07:00",
+  "window_end_inclusive": "2026-12-11T17:01:18.653261-07:00",
+  "event_objects": 18,
+  "distinct_accessions": 14,
   "objects_without_accession": 0,
   "by_event_type": {
-   "INSIDER_SELL": 10,
+   "INSIDER_SELL": 16,
    "M_AND_A_ANNOUNCE": 1,
    "OTHER_MATERIAL": 1
   },
-  "largest_type_share": 0.8333333333333334,
+  "largest_type_share": 0.8888888888888888,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -509,21 +569,21 @@
  "evidence_objects_collection": {
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for HPE in the declared corpus",
-  "returned": 34,
-  "total_available": 34,
+  "returned": 40,
+  "total_available": 40,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-03-18T14:40:49-06:00",
-  "newest_returned_available_as_of": "2026-11-18T14:52:11.577705-07:00",
-  "build_id": "why-2026-12-11T000220",
+  "newest_returned_available_as_of": "2026-12-11T16:56:05.478718-07:00",
+  "build_id": "why-2026-12-12T000118",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-10T17:02:21.100524-07:00",
+  "corpus_end": "2026-12-11T17:01:18.653261-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/HPE.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-11T000220",
+ "build_id": "why-2026-12-12T000118",
  "corrections": [
   {
    "original": {
@@ -577,6 +637,10 @@
   }
  ],
  "label_history": [
+  {
+   "date": "2026-12-11",
+   "label": "WATCH"
+  },
   {
    "date": "2026-12-10",
    "label": "WATCH"
@@ -691,10 +755,6 @@
   },
   {
    "date": "2026-11-02",
-   "label": "WEAKENING"
-  },
-  {
-   "date": "2026-10-30",
    "label": "WEAKENING"
   }
  ],

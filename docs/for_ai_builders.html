@@ -64,28 +64,46 @@ established — no buy, sell, or alpha conclusion is supported by this page.</di
 returns a passport: the claim as parsed, the matched EvidenceObjects with excerpts and hashes, and one of
 five mechanical statuses. Below is a real passport generated at this page's build:</p>
 <pre>{
- &quot;claim_as_given&quot;: &quot;{\&quot;ticker\&quot;: \&quot;NVDA\&quot;, \&quot;type\&quot;: \&quot;INSIDER_SELL\&quot;, \&quot;accession\&quot;: \&quot;0001818224-26-000008\&quot;}&quot;,
+ &quot;claim_as_given&quot;: &quot;{\&quot;ticker\&quot;: \&quot;NVDA\&quot;, \&quot;type\&quot;: \&quot;INSIDER_SELL\&quot;, \&quot;accession\&quot;: \&quot;0001588670-26-000018\&quot;}&quot;,
  &quot;claim_as_parsed&quot;: {
   &quot;ticker&quot;: &quot;NVDA&quot;,
   &quot;type&quot;: &quot;INSIDER_SELL&quot;,
-  &quot;accession&quot;: &quot;0001818224-26-000008&quot;,
+  &quot;accession&quot;: &quot;0001588670-26-000018&quot;,
   &quot;date_range&quot;: null
  },
- &quot;generated&quot;: &quot;2026-12-11T00:02:21.959097+00:00&quot;,
+ &quot;generated&quot;: &quot;2026-12-12T00:01:19.427899+00:00&quot;,
  &quot;status&quot;: &quot;SOURCE_MATCHED&quot;,
  &quot;matched_evidence&quot;: [
   {
    &quot;ticker&quot;: &quot;NVDA&quot;,
    &quot;evidence_type&quot;: &quot;INSIDER_SELL&quot;,
-   &quot;filing_date&quot;: &quot;2026-12-09&quot;,
-   &quot;accession_number&quot;: &quot;0001818224-26-000008&quot;,
-   &quot;excerpt&quot;: &quot;Dabiri John S 439 shares @ $129.72 on 2026-12-07 ($56,947)&quot;,
-   &quot;source_hash&quot;: &quot;28f2d1903c55e0db12f671bdc6ca6976ec66bde06c1d8865b910e5cca198f586&quot;,
-   &quot;available_as_of&quot;: &quot;2026-12-09T14:50:22.520623-07:00&quot;
+   &quot;filing_date&quot;: &quot;2026-12-11&quot;,
+   &quot;accession_number&quot;: &quot;0001588670-26-000018&quot;,
+   &quot;excerpt&quot;: &quot;Kress Colette S 899 shares @ $132.28 on 2026-12-10 ($118,919)&quot;,
+   &quot;source_hash&quot;: &quot;01392e2d951d5130a5a2cff8c27fbb9013292dc900408bde66bced8b78806b4c&quot;,
+   &quot;available_as_of&quot;: &quot;2026-12-11T15:11:19.869602-07:00&quot;
+  },
+  {
+   &quot;ticker&quot;: &quot;NVDA&quot;,
+   &quot;evidence_type&quot;: &quot;INSIDER_SELL&quot;,
+   &quot;filing_date&quot;: &quot;2026-12-11&quot;,
+   &quot;accession_number&quot;: &quot;0001588670-26-000018&quot;,
+   &quot;excerpt&quot;: &quot;Kress Colette S 861 shares @ $130.84 on 2026-12-10 ($112,656)&quot;,
+   &quot;source_hash&quot;: &quot;fae4849fd3434de8b6e3bdc55a633fde516da0718b23bd5da636e3bf5f776f12&quot;,
+   &quot;available_as_of&quot;: &quot;2026-12-11T15:11:19.869602-07:00&quot;
+  },
+  {
+   &quot;ticker&quot;: &quot;NVDA&quot;,
+   &quot;evidence_type&quot;: &quot;INSIDER_SELL&quot;,
+   &quot;filing_date&quot;: &quot;2026-12-11&quot;,
+   &quot;accession_number&quot;: &quot;0001588670-26-000018&quot;,
+   &quot;excerpt&quot;: &quot;Kress Colette S 5691 shares @ $131.67 on 2026-12-10 ($749,329)&quot;,
+   &quot;source_hash&quot;: &quot;77fd4299f692b2d8c78ac2d7f0cf9a1b1316a7aa4c35817e85e70a003741c6a3&quot;,
+   &quot;available_as_of&quot;: &quot;2026-12-11T15:11:19.869602-07:00&quot;
   }
  ],
  &quot;misses&quot;: [],
- &quot;replay&quot;: &quot;yuclaw check-claim --ticker NVDA --type INSIDER_SELL --accession 0001818224-26-000008&quot;,
+ &quot;replay&quot;: &quot;yuclaw check-claim --ticker NVDA --type INSIDER_SELL --accession 0001588670-26-000018&quot;,
  &quot;not_advice&quot;: &quot;Research and education only \u2014 not investment advice. A passport describes what YUCLAW&#x27;s corpus contains; UNSUPPORTED means &#x27;not found in YUCLAW&#x27;s corpus \u2014 never a truth verdict&#x27;.&quot;,
  &quot;support_limits&quot;: {
   &quot;source_match&quot;: &quot;EXACT&quot;,
@@ -96,7 +114,7 @@ five mechanical statuses. Below is a real passport generated at this page's buil
   &quot;research_interpretation&quot;: &quot;NONE&quot;,
   &quot;research_interpretation_note&quot;: &quot;the passport never states a truth verdict, direction, return, or prediction&quot;,
   &quot;unsupported_conclusion&quot;: &quot;not applicable&quot;,
-  &quot;matched_count&quot;: 1,
+  &quot;matched_count&quot;: 3,
   &quot;miss_count&quot;: 0
  }
 }</pre>
@@ -158,6 +176,6 @@ twice-run identity). Only a true cold start (no previous-day set at all) publish
 <div class="amber"><strong>Research and education only — not investment advice.</strong>
 Past results — in-sample or forward-tracked — do not predict future performance.</div>
 <p class="muted">YUCLAW · <a href="index.html" style="color:#A0AEC0">Home</a></p>
-<div class="ftr-stamp" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#718096;margin:18px 0 0;line-height:1.6">Data through 2026-12-10 (last completed U.S. trading day); generated at 2026-12-11 00:02 UTC.</div>
-<footer class="buildinfo" style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#4A5568;margin:18px 0 6px">build 2026-12-11 00:02 UTC · daily evidence block root f426e5070de6 (block 2026-12-11)</footer><script data-public-freshness-deadline="1796954400000">(function(){function check(){if(Date.now()<=1796954400000||document.getElementById("public-update-overdue"))return;var n=document.createElement("div");n.id="public-update-overdue";n.setAttribute("role","status");n.style.cssText="padding:14px 20px;background:#fff3cd;color:#493600;border-bottom:2px solid #b8860b;font:16px/1.5 sans-serif";n.textContent="Scheduled website update overdue. This page is a saved snapshot. Check its displayed data dates before using it.";document.body.prepend(n);}check();setInterval(check,60000);})();</script>
+<div class="ftr-stamp" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#718096;margin:18px 0 0;line-height:1.6">Data through 2026-12-11 (last completed U.S. trading day); generated at 2026-12-12 00:01 UTC.</div>
+<footer class="buildinfo" style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#4A5568;margin:18px 0 6px">build 2026-12-12 00:01 UTC · daily evidence block root 67aba4e0432c (block 2026-12-12)</footer><script data-public-freshness-deadline="1797040800000">(function(){function check(){if(Date.now()<=1797040800000||document.getElementById("public-update-overdue"))return;var n=document.createElement("div");n.id="public-update-overdue";n.setAttribute("role","status");n.style.cssText="padding:14px 20px;background:#fff3cd;color:#493600;border-bottom:2px solid #b8860b;font:16px/1.5 sans-serif";n.textContent="Scheduled website update overdue. This page is a saved snapshot. Check its displayed data dates before using it.";document.body.prepend(n);}check();setInterval(check,60000);})();</script>
 </div></body></html>

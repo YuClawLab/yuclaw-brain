@@ -1,34 +1,44 @@
 {
  "ticker": "AMAT",
- "generated": "2026-12-11T00:02:20.767349+00:00",
- "label": "WEAKENING",
- "score": -0.081,
+ "generated": "2026-12-12T00:01:18.331771+00:00",
+ "label": "WATCH",
+ "score": 0.1352,
  "threshold_band": {
-  "floor": -0.2,
-  "ceiling": 0.0
+  "floor": 0.0,
+  "ceiling": 0.2
  },
  "components": {
-  "c1": -0.994,
+  "c1": -0.841,
   "c2": 0.0,
-  "c3": -0.74347055,
+  "c3": 0.4814201,
   "c4": 0.6,
   "c5": 0.0,
   "c6": 0.0,
-  "c7": 0.595734,
+  "c7": 0.44147977,
   "c8": 0.0,
   "c9": 0.0
  },
  "evidence_coverage": {
-  "ecs": 49,
-  "events_90d": 2,
-  "recency_days": 45.1,
+  "ecs": 72,
+  "events_90d": 3,
+  "recency_days": 0.1,
   "substrate_active": 1,
   "type_diversity": 2,
-  "as_of": "2026-12-11T00:02:10.509226+00:00",
-  "source_sha256": "63c90bb009470a2ce2db6081065825118829239c208ad812d0f1fd82a9e22225",
+  "as_of": "2026-12-12T00:01:07.937796+00:00",
+  "source_sha256": "f1e5ca4af8db087e6ca25d03aa5e173817d90b58880f8b5423b53f397880bedf",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "AMAT",
+   "evidence_type": "OTHER_MATERIAL",
+   "filing_date": "2026-12-11",
+   "accession_number": "0001628280-26-078645",
+   "excerpt": "APPLIED MATERIALS INC /DE 0000006951 2026 FY false http://fasb.org/us-gaap/2026#GeneralAndAdministrativeExpense",
+   "source_hash": "f27543173b915eb60a9e1f1ce57545dc723f0b22b4776300281cdc936ff25e92",
+   "available_as_of": "2026-12-11T14:26:52-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "AMAT",
    "evidence_type": "OTHER_MATERIAL",
@@ -484,21 +494,21 @@
   "formula": "sum(weight * confidence * score) / sum(weight * confidence), excluding not_implemented components",
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
-  "denominator": 0.5265,
-  "reconstructed_score": -0.08101001556491731,
-  "stored_score": -0.081,
+  "denominator": 0.5625,
+  "reconstructed_score": 0.13517565692994854,
+  "stored_score": 0.1352,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": -0.9939999999999999,
+    "score": -0.8410000000000001,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
-    "effective_weight": 0.20512820512820515,
-    "contribution": -0.2038974358974359,
+    "effective_weight": 0.192,
+    "contribution": -0.16147200000000003,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -515,14 +525,14 @@
    },
    {
     "id": "c3",
-    "score": -0.7434705677290164,
+    "score": 0.4814201005005168,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
-    "effective_weight": 0.18233618233618235,
-    "contribution": -0.13556158499902293,
+    "effective_weight": 0.17066666666666666,
+    "contribution": 0.08216236381875487,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -533,8 +543,8 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1275,
-    "effective_weight": 0.24216524216524218,
-    "contribution": 0.1452991452991453,
+    "effective_weight": 0.22666666666666668,
+    "contribution": 0.136,
     "input_status": "FROZEN_2026-05-18"
    },
    {
@@ -545,32 +555,32 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.015,
-    "effective_weight": 0.02849002849002849,
+    "effective_weight": 0.026666666666666665,
     "contribution": 0.0,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c6",
     "score": 0.0,
-    "confidence": 0.0,
+    "confidence": 0.2,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
-    "weight_times_confidence": 0.0,
-    "effective_weight": 0.0,
+    "weight_times_confidence": 0.036,
+    "effective_weight": 0.064,
     "contribution": 0.0,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": 0.595734013070566,
+    "score": 0.4414797737504644,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
-    "effective_weight": 0.1899335232668566,
-    "contribution": 0.1131498600323962,
+    "effective_weight": 0.17777777777777778,
+    "contribution": 0.07848529311119368,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -593,7 +603,7 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.08,
-    "effective_weight": 0.1519468186134853,
+    "effective_weight": 0.14222222222222222,
     "contribution": 0.0,
     "input_status": "NOT_ASSESSED"
    }
@@ -601,16 +611,16 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-11T17:02:20.812257-07:00",
-  "window_end_inclusive": "2026-12-10T17:02:20.812257-07:00",
-  "event_objects": 2,
-  "distinct_accessions": 2,
+  "window_start_exclusive": "2026-09-12T17:01:18.379874-07:00",
+  "window_end_inclusive": "2026-12-11T17:01:18.379874-07:00",
+  "event_objects": 3,
+  "distinct_accessions": 3,
   "objects_without_accession": 0,
   "by_event_type": {
    "INSIDER_SELL": 1,
-   "OTHER_MATERIAL": 1
+   "OTHER_MATERIAL": 2
   },
-  "largest_type_share": 0.5,
+  "largest_type_share": 0.6666666666666666,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -618,21 +628,21 @@
  "evidence_objects_collection": {
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for AMAT in the declared corpus",
-  "returned": 45,
-  "total_available": 45,
+  "returned": 46,
+  "total_available": 46,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-02-18T16:48:35-07:00",
-  "newest_returned_available_as_of": "2026-10-26T14:34:29-06:00",
-  "build_id": "why-2026-12-11T000220",
+  "newest_returned_available_as_of": "2026-12-11T14:26:52-07:00",
+  "build_id": "why-2026-12-12T000118",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-10T17:02:20.812257-07:00",
+  "corpus_end": "2026-12-11T17:01:18.379874-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/AMAT.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-11T000220",
+ "build_id": "why-2026-12-12T000118",
  "corrections": [
   {
    "original": {
@@ -661,6 +671,10 @@
   }
  ],
  "label_history": [
+  {
+   "date": "2026-12-11",
+   "label": "WATCH"
+  },
   {
    "date": "2026-12-10",
    "label": "WEAKENING"
@@ -775,10 +789,6 @@
   },
   {
    "date": "2026-11-02",
-   "label": "WEAKENING"
-  },
-  {
-   "date": "2026-10-30",
    "label": "WEAKENING"
   }
  ],

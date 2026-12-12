@@ -1,14 +1,14 @@
 {
  "ticker": "VIXY",
- "generated": "2026-12-11T00:02:20.767349+00:00",
+ "generated": "2026-12-12T00:01:18.331771+00:00",
  "label": "BULLISH",
- "score": 0.4889,
+ "score": 0.4514,
  "threshold_band": {
   "floor": 0.4,
   "ceiling": 0.55
  },
  "components": {
-  "c1": 1.0,
+  "c1": 0.873,
   "c2": 0.0,
   "c3": 0.0,
   "c4": 0.6,
@@ -19,13 +19,13 @@
   "c9": -0.06666667
  },
  "evidence_coverage": {
-  "ecs": 42,
+  "ecs": 41,
   "events_90d": 1,
-  "recency_days": 37.1,
+  "recency_days": 38.1,
   "substrate_active": 1,
   "type_diversity": 1,
-  "as_of": "2026-12-11T00:02:10.509226+00:00",
-  "source_sha256": "63c90bb009470a2ce2db6081065825118829239c208ad812d0f1fd82a9e22225",
+  "as_of": "2026-12-12T00:01:07.937796+00:00",
+  "source_sha256": "f1e5ca4af8db087e6ca25d03aa5e173817d90b58880f8b5423b53f397880bedf",
   "metric_id": "ecs"
  },
  "evidence_objects": [
@@ -55,20 +55,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.3665,
-  "reconstructed_score": 0.48885857207821737,
-  "stored_score": 0.4889,
+  "reconstructed_score": 0.45143428831286947,
+  "stored_score": 0.4514,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": 1.0,
+    "score": 0.873,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.2946793997271487,
-    "contribution": 0.2946793997271487,
+    "contribution": 0.2572551159618008,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -171,8 +171,8 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-11T17:02:21.597974-07:00",
-  "window_end_inclusive": "2026-12-10T17:02:21.597974-07:00",
+  "window_start_exclusive": "2026-09-12T17:01:19.122804-07:00",
+  "window_end_inclusive": "2026-12-11T17:01:19.122804-07:00",
   "event_objects": 1,
   "distinct_accessions": 1,
   "objects_without_accession": 0,
@@ -193,17 +193,21 @@
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-08-07T09:46:28-06:00",
   "newest_returned_available_as_of": "2026-11-03T14:43:49-07:00",
-  "build_id": "why-2026-12-11T000220",
+  "build_id": "why-2026-12-12T000118",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-10T17:02:21.597974-07:00",
+  "corpus_end": "2026-12-11T17:01:19.122804-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/VIXY.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-11T000220",
+ "build_id": "why-2026-12-12T000118",
  "corrections": [],
  "label_history": [
+  {
+   "date": "2026-12-11",
+   "label": "BULLISH"
+  },
   {
    "date": "2026-12-10",
    "label": "BULLISH"
@@ -318,10 +322,6 @@
   },
   {
    "date": "2026-11-02",
-   "label": "NEUTRAL"
-  },
-  {
-   "date": "2026-10-30",
    "label": "NEUTRAL"
   }
  ],

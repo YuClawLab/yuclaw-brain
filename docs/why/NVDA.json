@@ -1,34 +1,64 @@
 {
  "ticker": "NVDA",
- "generated": "2026-12-11T00:02:20.767349+00:00",
- "label": "WEAKENING",
- "score": -0.0472,
+ "generated": "2026-12-12T00:01:18.331771+00:00",
+ "label": "WATCH",
+ "score": 0.0425,
  "threshold_band": {
-  "floor": -0.2,
-  "ceiling": 0.0
+  "floor": 0.0,
+  "ceiling": 0.2
  },
  "components": {
   "c1": -1.0,
   "c2": 0.0,
-  "c3": -0.74347055,
+  "c3": 0.4814201,
   "c4": 0.6,
   "c5": -0.56489956,
-  "c6": 0.14688766,
-  "c7": 0.5657525,
+  "c6": -0.06063643,
+  "c7": 0.41536286,
   "c8": 0.0,
   "c9": 0.06666667
  },
  "evidence_coverage": {
-  "ecs": 93,
-  "events_90d": 13,
-  "recency_days": 1.1,
+  "ecs": 94,
+  "events_90d": 16,
+  "recency_days": 0.1,
   "substrate_active": 1,
   "type_diversity": 3,
-  "as_of": "2026-12-11T00:02:10.509226+00:00",
-  "source_sha256": "63c90bb009470a2ce2db6081065825118829239c208ad812d0f1fd82a9e22225",
+  "as_of": "2026-12-12T00:01:07.937796+00:00",
+  "source_sha256": "f1e5ca4af8db087e6ca25d03aa5e173817d90b58880f8b5423b53f397880bedf",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "NVDA",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-11",
+   "accession_number": "0001588670-26-000018",
+   "excerpt": "Kress Colette S 861 shares @ $130.84 on 2026-12-10 ($112,656)",
+   "source_hash": "fae4849fd3434de8b6e3bdc55a633fde516da0718b23bd5da636e3bf5f776f12",
+   "available_as_of": "2026-12-11T15:11:19.869602-07:00",
+   "protocol_id": null
+  },
+  {
+   "ticker": "NVDA",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-11",
+   "accession_number": "0001588670-26-000018",
+   "excerpt": "Kress Colette S 5691 shares @ $131.67 on 2026-12-10 ($749,329)",
+   "source_hash": "77fd4299f692b2d8c78ac2d7f0cf9a1b1316a7aa4c35817e85e70a003741c6a3",
+   "available_as_of": "2026-12-11T15:11:19.869602-07:00",
+   "protocol_id": null
+  },
+  {
+   "ticker": "NVDA",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-11",
+   "accession_number": "0001588670-26-000018",
+   "excerpt": "Kress Colette S 899 shares @ $132.28 on 2026-12-10 ($118,919)",
+   "source_hash": "01392e2d951d5130a5a2cff8c27fbb9013292dc900408bde66bced8b78806b4c",
+   "available_as_of": "2026-12-11T15:11:19.869602-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "NVDA",
    "evidence_type": "INSIDER_SELL",
@@ -865,8 +895,8 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.7265,
-  "reconstructed_score": -0.04720756672465363,
-  "stored_score": -0.0472,
+  "reconstructed_score": 0.04253256264229509,
+  "stored_score": 0.0425,
   "missing_components": [],
   "components": [
    {
@@ -895,14 +925,14 @@
    },
    {
     "id": "c3",
-    "score": -0.7434705677290164,
+    "score": 0.4814201005005168,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
     "effective_weight": 0.1321403991741225,
-    "contribution": -0.09824249759392371,
+    "contribution": 0.06361504425058447,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -931,26 +961,26 @@
    },
    {
     "id": "c6",
-    "score": 0.14688766685052124,
+    "score": -0.060636431910223505,
     "confidence": 1.0,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.18,
     "effective_weight": 0.24776324845147968,
-    "contribution": 0.036393365496343866,
+    "contribution": -0.015023479344583937,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": 0.5657524825971544,
+    "score": 0.41536285871702533,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
     "effective_weight": 0.13764624913971094,
-    "contribution": 0.07787370717097788,
+    "contribution": 0.057173139534346225,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -981,17 +1011,17 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-11T17:02:21.366899-07:00",
-  "window_end_inclusive": "2026-12-10T17:02:21.366899-07:00",
-  "event_objects": 13,
-  "distinct_accessions": 8,
+  "window_start_exclusive": "2026-09-12T17:01:18.903589-07:00",
+  "window_end_inclusive": "2026-12-11T17:01:18.903589-07:00",
+  "event_objects": 16,
+  "distinct_accessions": 9,
   "objects_without_accession": 0,
   "by_event_type": {
    "EXEC_CHANGE": 3,
-   "INSIDER_SELL": 9,
+   "INSIDER_SELL": 12,
    "OTHER_MATERIAL": 1
   },
-  "largest_type_share": 0.6923076923076923,
+  "largest_type_share": 0.75,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -999,23 +1029,27 @@
  "evidence_objects_collection": {
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for NVDA in the declared corpus",
-  "returned": 83,
-  "total_available": 83,
+  "returned": 86,
+  "total_available": 86,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-02-25T14:31:25-07:00",
-  "newest_returned_available_as_of": "2026-12-09T14:50:22.520623-07:00",
-  "build_id": "why-2026-12-11T000220",
+  "newest_returned_available_as_of": "2026-12-11T15:11:19.869602-07:00",
+  "build_id": "why-2026-12-12T000118",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-10T17:02:21.366899-07:00",
+  "corpus_end": "2026-12-11T17:01:18.903589-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/NVDA.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-11T000220",
+ "build_id": "why-2026-12-12T000118",
  "corrections": [],
  "label_history": [
+  {
+   "date": "2026-12-11",
+   "label": "WATCH"
+  },
   {
    "date": "2026-12-10",
    "label": "WEAKENING"
@@ -1130,10 +1164,6 @@
   },
   {
    "date": "2026-11-02",
-   "label": "WEAKENING"
-  },
-  {
-   "date": "2026-10-30",
    "label": "WEAKENING"
   }
  ],
