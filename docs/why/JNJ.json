@@ -1,34 +1,44 @@
 {
  "ticker": "JNJ",
- "generated": "2026-12-12T00:01:18.331771+00:00",
+ "generated": "2026-12-15T00:02:32.154497+00:00",
  "label": "WATCH",
- "score": 0.0695,
+ "score": 0.1174,
  "threshold_band": {
   "floor": 0.0,
   "ceiling": 0.2
  },
  "components": {
-  "c1": -0.397,
+  "c1": -0.372,
   "c2": 0.0,
-  "c3": 0.038505677,
+  "c3": 0.21842496,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": -0.04604687,
-  "c7": 0.38437685,
+  "c6": 0.0,
+  "c7": 0.43837884,
   "c8": 0.0,
   "c9": -0.33333334
  },
  "evidence_coverage": {
-  "ecs": 72,
-  "events_90d": 4,
-  "recency_days": 3.5,
+  "ecs": 78,
+  "events_90d": 5,
+  "recency_days": 0.4,
   "substrate_active": 1,
   "type_diversity": 2,
-  "as_of": "2026-12-12T00:01:07.937796+00:00",
-  "source_sha256": "f1e5ca4af8db087e6ca25d03aa5e173817d90b58880f8b5423b53f397880bedf",
+  "as_of": "2026-12-15T00:02:21.839191+00:00",
+  "source_sha256": "e593b7e9e3246feb772d444a174f76b790b2a5b4d3e9db3bf3e5663a29798f67",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "JNJ",
+   "evidence_type": "OTHER_MATERIAL",
+   "filing_date": "2026-12-14",
+   "accession_number": "0000200406-26-000221",
+   "excerpt": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, DC 20549 FORM  8-K CURRENT REPORT Pursuant to Section 13 or 15(d) of The Securities Exchange Act of 1934",
+   "source_hash": "767296cd045acd90e3e93a85163e52c40162d63cc0066931f158c0b892e25feb",
+   "available_as_of": "2026-12-14T07:16:17-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "JNJ",
    "evidence_type": "OTHER_MATERIAL",
@@ -385,20 +395,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.6345000000000001,
-  "reconstructed_score": 0.06953270425708948,
-  "stored_score": 0.0695,
+  "reconstructed_score": 0.11735857332052796,
+  "stored_score": 0.1174,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": -0.39699999999999996,
+    "score": -0.372,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.17021276595744678,
-    "contribution": -0.06757446808510637,
+    "contribution": -0.0633191489361702,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -415,14 +425,14 @@
    },
    {
     "id": "c3",
-    "score": 0.038505677339891395,
+    "score": 0.21842496419244983,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
     "effective_weight": 0.15130023640661938,
-    "contribution": 0.005825918084522575,
+    "contribution": 0.033047748719425035,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -451,26 +461,26 @@
    },
    {
     "id": "c6",
-    "score": -0.046046870186676234,
+    "score": 0.0,
     "confidence": 0.6,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.17021276595744678,
-    "contribution": -0.007837765138157655,
+    "contribution": 0.0,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": 0.38437684473321404,
+    "score": 0.4383788487606648,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
     "effective_weight": 0.15760441292356187,
-    "contribution": 0.06057948695558929,
+    "contribution": 0.0690904410970315,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -501,16 +511,16 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-12T17:01:18.707595-07:00",
-  "window_end_inclusive": "2026-12-11T17:01:18.707595-07:00",
-  "event_objects": 4,
-  "distinct_accessions": 4,
+  "window_start_exclusive": "2026-09-15T17:02:32.569472-07:00",
+  "window_end_inclusive": "2026-12-14T17:02:32.569472-07:00",
+  "event_objects": 5,
+  "distinct_accessions": 5,
   "objects_without_accession": 0,
   "by_event_type": {
    "INSIDER_SELL": 1,
-   "OTHER_MATERIAL": 3
+   "OTHER_MATERIAL": 4
   },
-  "largest_type_share": 0.75,
+  "largest_type_share": 0.8,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -518,21 +528,21 @@
  "evidence_objects_collection": {
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for JNJ in the declared corpus",
-  "returned": 35,
-  "total_available": 35,
+  "returned": 36,
+  "total_available": 36,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-02-18T19:11:31-07:00",
-  "newest_returned_available_as_of": "2026-12-08T05:04:46-07:00",
-  "build_id": "why-2026-12-12T000118",
+  "newest_returned_available_as_of": "2026-12-14T07:16:17-07:00",
+  "build_id": "why-2026-12-15T000232",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-11T17:01:18.707595-07:00",
+  "corpus_end": "2026-12-14T17:02:32.569472-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/JNJ.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-12T000118",
+ "build_id": "why-2026-12-15T000232",
  "corrections": [
   {
    "original": {
@@ -586,6 +596,10 @@
   }
  ],
  "label_history": [
+  {
+   "date": "2026-12-14",
+   "label": "WATCH"
+  },
   {
    "date": "2026-12-11",
    "label": "WATCH"
@@ -701,10 +715,6 @@
   {
    "date": "2026-11-03",
    "label": "WATCH"
-  },
-  {
-   "date": "2026-11-02",
-   "label": "NEUTRAL"
   }
  ],
  "as_of_recipe": "Load /why/{TICKER}.json for history_url and history_manifest_url. Use ONLY the COMPLETE history file whose build_id, SHA-256, byte count and object count match the manifest. Filter available_as_of <= D after normalizing timestamps to UTC; a date-only D means 23:59:59.999999 UTC. Do not substitute filing_date or generated. A capped PREVIEW returns INCOMPLETE unless returned equals total_available; it cannot establish zero historical evidence. D outside corpus_start/corpus_end returns OUT_OF_RANGE. Classification at D uses the label_history entry with the maximum eligible date, not list order. Before that ribbon, use yuclaw replay TICKER --date D on a research backend.",
