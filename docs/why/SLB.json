@@ -1,34 +1,44 @@
 {
  "ticker": "SLB",
- "generated": "2026-12-15T00:02:32.154497+00:00",
- "label": "WATCH",
- "score": 0.0572,
+ "generated": "2026-12-16T00:02:39.592526+00:00",
+ "label": "WEAKENING",
+ "score": -0.0686,
  "threshold_band": {
-  "floor": 0.0,
-  "ceiling": 0.2
+  "floor": -0.2,
+  "ceiling": 0.0
  },
  "components": {
-  "c1": -0.8125,
+  "c1": -0.8955,
   "c2": 0.0,
-  "c3": -0.017754158,
+  "c3": -0.76848537,
   "c4": 0.6,
-  "c5": -0.4971046,
-  "c6": -0.06888796,
-  "c7": 0.5313325,
+  "c5": -0.68837786,
+  "c6": -0.06241119,
+  "c7": 0.6809232,
   "c8": 0.0,
   "c9": 0.26666668
  },
  "evidence_coverage": {
-  "ecs": 82,
-  "events_90d": 7,
-  "recency_days": 13.1,
+  "ecs": 93,
+  "events_90d": 8,
+  "recency_days": 0.5,
   "substrate_active": 1,
   "type_diversity": 3,
-  "as_of": "2026-12-15T00:02:21.839191+00:00",
-  "source_sha256": "e593b7e9e3246feb772d444a174f76b790b2a5b4d3e9db3bf3e5663a29798f67",
+  "as_of": "2026-12-16T00:02:29.287410+00:00",
+  "source_sha256": "bc03cb33d3bf8ca3c8c1cb1ac2b2fff9088182e4d0061b7a313b2aa5c3ef6058",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "SLB",
+   "evidence_type": "EXEC_CHANGE",
+   "filing_date": "2026-12-15",
+   "accession_number": "0001193125-26-496712",
+   "excerpt": "Item&#8201;5.02 Departure of Directors or Principal Officers; Election of Dire",
+   "source_hash": "d8ab58f00221c5c528f36680c791ac2dd617fb64fbccf9ae051efbff81f6728e",
+   "available_as_of": "2026-12-15T05:00:06-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "SLB",
    "evidence_type": "INSIDER_SELL",
@@ -264,21 +274,21 @@
   "formula": "sum(weight * confidence * score) / sum(weight * confidence), excluding not_implemented components",
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
-  "denominator": 0.5975,
-  "reconstructed_score": 0.05719998110837481,
-  "stored_score": 0.0572,
+  "denominator": 0.6335,
+  "reconstructed_score": -0.0686273641531217,
+  "stored_score": -0.0686,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": -0.8125,
+    "score": -0.8955,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
-    "effective_weight": 0.1807531380753138,
-    "contribution": -0.14686192468619247,
+    "effective_weight": 0.17048145224940806,
+    "contribution": -0.1526661404893449,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -295,14 +305,14 @@
    },
    {
     "id": "c3",
-    "score": -0.017754158506238453,
+    "score": -0.7684853415704977,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
-    "effective_weight": 0.1606694560669456,
-    "contribution": -0.0028525509901236677,
+    "effective_weight": 0.1515390686661405,
+    "contribution": -0.1164555529451741,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -313,44 +323,44 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1275,
-    "effective_weight": 0.21338912133891214,
-    "contribution": 0.1280334728033473,
+    "effective_weight": 0.20126282557221786,
+    "contribution": 0.12075769534333071,
     "input_status": "FROZEN_2026-05-18"
    },
    {
     "id": "c5",
-    "score": -0.49710458590284956,
+    "score": -0.6883778287356048,
     "confidence": 1.0,
     "nominal_weight": 0.05,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.05,
-    "effective_weight": 0.08368200836820083,
-    "contribution": -0.041598710117393266,
+    "effective_weight": 0.07892659826361485,
+    "contribution": -0.05433132034219455,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c6",
-    "score": -0.06888795884705132,
-    "confidence": 0.2,
+    "score": -0.06241118850016445,
+    "confidence": 0.4,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
-    "weight_times_confidence": 0.036,
-    "effective_weight": 0.060251046025104595,
-    "contribution": -0.0041505715790692,
+    "weight_times_confidence": 0.072,
+    "effective_weight": 0.11365430149960537,
+    "contribution": -0.0070933000347463936,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": 0.5313325040915584,
+    "score": 0.6809232127522393,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
-    "effective_weight": 0.16736401673640167,
-    "contribution": 0.08892594210737378,
+    "effective_weight": 0.1578531965272297,
+    "contribution": 0.10748590572253187,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -373,25 +383,25 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.08,
-    "effective_weight": 0.13389121338912133,
-    "contribution": 0.03570432357043234,
+    "effective_weight": 0.12628255722178375,
+    "contribution": 0.03367534859247566,
     "input_status": "NOT_ASSESSED"
    }
   ],
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-15T17:02:32.878621-07:00",
-  "window_end_inclusive": "2026-12-14T17:02:32.878621-07:00",
-  "event_objects": 7,
-  "distinct_accessions": 7,
+  "window_start_exclusive": "2026-09-16T17:02:40.301903-07:00",
+  "window_end_inclusive": "2026-12-15T17:02:40.301903-07:00",
+  "event_objects": 8,
+  "distinct_accessions": 8,
   "objects_without_accession": 0,
   "by_event_type": {
    "DIVIDEND_CHANGE": 1,
-   "EXEC_CHANGE": 1,
+   "EXEC_CHANGE": 2,
    "INSIDER_SELL": 5
   },
-  "largest_type_share": 0.7142857142857143,
+  "largest_type_share": 0.625,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -399,21 +409,21 @@
  "evidence_objects_collection": {
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for SLB in the declared corpus",
-  "returned": 23,
-  "total_available": 23,
+  "returned": 24,
+  "total_available": 24,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-02-25T15:30:51-07:00",
-  "newest_returned_available_as_of": "2026-12-01T15:34:09.915720-07:00",
-  "build_id": "why-2026-12-15T000232",
+  "newest_returned_available_as_of": "2026-12-15T05:00:06-07:00",
+  "build_id": "why-2026-12-16T000239",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-14T17:02:32.878621-07:00",
+  "corpus_end": "2026-12-15T17:02:40.301903-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/SLB.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-15T000232",
+ "build_id": "why-2026-12-16T000239",
  "corrections": [
   {
    "original": {
@@ -468,6 +478,10 @@
   }
  ],
  "label_history": [
+  {
+   "date": "2026-12-15",
+   "label": "WEAKENING"
+  },
   {
    "date": "2026-12-14",
    "label": "WATCH"
@@ -583,10 +597,6 @@
   {
    "date": "2026-11-04",
    "label": "WEAKENING"
-  },
-  {
-   "date": "2026-11-03",
-   "label": "WATCH"
   }
  ],
  "as_of_recipe": "Load /why/{TICKER}.json for history_url and history_manifest_url. Use ONLY the COMPLETE history file whose build_id, SHA-256, byte count and object count match the manifest. Filter available_as_of <= D after normalizing timestamps to UTC; a date-only D means 23:59:59.999999 UTC. Do not substitute filing_date or generated. A capped PREVIEW returns INCOMPLETE unless returned equals total_available; it cannot establish zero historical evidence. D outside corpus_start/corpus_end returns OUT_OF_RANGE. Classification at D uses the label_history entry with the maximum eligible date, not list order. Before that ribbon, use yuclaw replay TICKER --date D on a research backend.",

@@ -1,8 +1,8 @@
 {
  "ticker": "VIXY",
- "generated": "2026-12-15T00:02:32.154497+00:00",
+ "generated": "2026-12-16T00:02:39.592526+00:00",
  "label": "BULLISH",
- "score": 0.4889,
+ "score": 0.5034,
  "threshold_band": {
   "floor": 0.4,
   "ceiling": 0.55
@@ -16,16 +16,16 @@
   "c6": 0.0,
   "c7": 0.0,
   "c8": 0.0,
-  "c9": -0.06666667
+  "c9": 0.0
  },
  "evidence_coverage": {
   "ecs": 41,
   "events_90d": 1,
-  "recency_days": 41.1,
+  "recency_days": 42.1,
   "substrate_active": 1,
   "type_diversity": 1,
-  "as_of": "2026-12-15T00:02:21.839191+00:00",
-  "source_sha256": "e593b7e9e3246feb772d444a174f76b790b2a5b4d3e9db3bf3e5663a29798f67",
+  "as_of": "2026-12-16T00:02:29.287410+00:00",
+  "source_sha256": "bc03cb33d3bf8ca3c8c1cb1ac2b2fff9088182e4d0061b7a313b2aa5c3ef6058",
   "metric_id": "ecs"
  },
  "evidence_objects": [
@@ -55,8 +55,8 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.3665,
-  "reconstructed_score": 0.48885857207821737,
-  "stored_score": 0.4889,
+  "reconstructed_score": 0.5034106412005457,
+  "stored_score": 0.5034,
   "missing_components": [],
   "components": [
    {
@@ -157,22 +157,22 @@
    },
    {
     "id": "c9",
-    "score": -0.06666666666666665,
+    "score": 0.0,
     "confidence": 1.0,
     "nominal_weight": 0.08,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.08,
     "effective_weight": 0.21828103683492497,
-    "contribution": -0.014552069122328329,
+    "contribution": 0.0,
     "input_status": "NOT_ASSESSED"
    }
   ],
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-15T17:02:32.990870-07:00",
-  "window_end_inclusive": "2026-12-14T17:02:32.990870-07:00",
+  "window_start_exclusive": "2026-09-16T17:02:40.426519-07:00",
+  "window_end_inclusive": "2026-12-15T17:02:40.426519-07:00",
   "event_objects": 1,
   "distinct_accessions": 1,
   "objects_without_accession": 0,
@@ -193,17 +193,21 @@
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-08-07T09:46:28-06:00",
   "newest_returned_available_as_of": "2026-11-03T14:43:49-07:00",
-  "build_id": "why-2026-12-15T000232",
+  "build_id": "why-2026-12-16T000239",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-14T17:02:32.990870-07:00",
+  "corpus_end": "2026-12-15T17:02:40.426519-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/VIXY.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-15T000232",
+ "build_id": "why-2026-12-16T000239",
  "corrections": [],
  "label_history": [
+  {
+   "date": "2026-12-15",
+   "label": "BULLISH"
+  },
   {
    "date": "2026-12-14",
    "label": "BULLISH"
@@ -319,10 +323,6 @@
   {
    "date": "2026-11-04",
    "label": "WATCH"
-  },
-  {
-   "date": "2026-11-03",
-   "label": "NEUTRAL"
   }
  ],
  "as_of_recipe": "Load /why/{TICKER}.json for history_url and history_manifest_url. Use ONLY the COMPLETE history file whose build_id, SHA-256, byte count and object count match the manifest. Filter available_as_of <= D after normalizing timestamps to UTC; a date-only D means 23:59:59.999999 UTC. Do not substitute filing_date or generated. A capped PREVIEW returns INCOMPLETE unless returned equals total_available; it cannot establish zero historical evidence. D outside corpus_start/corpus_end returns OUT_OF_RANGE. Classification at D uses the label_history entry with the maximum eligible date, not list order. Before that ribbon, use yuclaw replay TICKER --date D on a research backend.",

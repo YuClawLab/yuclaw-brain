@@ -1,14 +1,14 @@
 {
  "ticker": "RKLB",
- "generated": "2026-12-15T00:02:32.154497+00:00",
+ "generated": "2026-12-16T00:02:39.592526+00:00",
  "label": "WEAKENING",
- "score": -0.1793,
+ "score": -0.1502,
  "threshold_band": {
   "floor": -0.2,
   "ceiling": 0.0
  },
  "components": {
-  "c1": -0.6975,
+  "c1": -0.55,
   "c2": 0.0,
   "c3": 0.0,
   "c4": 0.6,
@@ -19,16 +19,26 @@
   "c9": -0.2
  },
  "evidence_coverage": {
-  "ecs": 79,
-  "events_90d": 38,
-  "recency_days": 12.1,
+  "ecs": 87,
+  "events_90d": 39,
+  "recency_days": 0.1,
   "substrate_active": 1,
   "type_diversity": 2,
-  "as_of": "2026-12-15T00:02:21.839191+00:00",
-  "source_sha256": "e593b7e9e3246feb772d444a174f76b790b2a5b4d3e9db3bf3e5663a29798f67",
+  "as_of": "2026-12-16T00:02:29.287410+00:00",
+  "source_sha256": "bc03cb33d3bf8ca3c8c1cb1ac2b2fff9088182e4d0061b7a313b2aa5c3ef6058",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "RKLB",
+   "evidence_type": "OTHER_MATERIAL",
+   "filing_date": "2026-12-15",
+   "accession_number": "0001753926-26-002424",
+   "excerpt": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION WASHINGTON, D.C. 20549 FORM 8-K CURRENT REPORT Pursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934",
+   "source_hash": "717fb32956ce868202cb0e81c2f47ff181d54f90a9d373e045e19784c072a602",
+   "available_as_of": "2026-12-15T14:28:13-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "RKLB",
    "evidence_type": "INSIDER_SELL",
@@ -1018,16 +1028,6 @@
    "source_hash": "d78280ffc1263afee1882c4208fdf309f76325e8ec368b443aeb441018ff51c3",
    "available_as_of": "2026-07-16T01:27:46.145775-06:00",
    "protocol_id": null
-  },
-  {
-   "ticker": "RKLB",
-   "evidence_type": "INSIDER_SELL",
-   "filing_date": "2026-06-05",
-   "accession_number": "0002001011-26-000095",
-   "excerpt": "Slusky Alexander R S 40000 shares @ $123.60 on 2026-06-02 ($4,944,000)",
-   "source_hash": "061cb2ec4d52fa9d2cb68383fb0a8458f66f2d7f6205983f4160c437155fd32c",
-   "available_as_of": "2026-07-16T01:27:43.127465-06:00",
-   "protocol_id": null
   }
  ],
  "component_anatomy": {
@@ -1035,20 +1035,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.5465,
-  "reconstructed_score": -0.17934325399231796,
-  "stored_score": -0.1793,
+  "reconstructed_score": -0.15019412315974706,
+  "stored_score": -0.1502,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": -0.6974999999999999,
+    "score": -0.5499999999999999,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.19762122598353157,
-    "contribution": -0.13784080512351327,
+    "contribution": -0.10869167429094236,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1151,16 +1151,16 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-15T17:02:32.862577-07:00",
-  "window_end_inclusive": "2026-12-14T17:02:32.862577-07:00",
-  "event_objects": 38,
-  "distinct_accessions": 13,
+  "window_start_exclusive": "2026-09-16T17:02:40.284587-07:00",
+  "window_end_inclusive": "2026-12-15T17:02:40.284587-07:00",
+  "event_objects": 39,
+  "distinct_accessions": 14,
   "objects_without_accession": 0,
   "by_event_type": {
    "INSIDER_SELL": 35,
-   "OTHER_MATERIAL": 3
+   "OTHER_MATERIAL": 4
   },
-  "largest_type_share": 0.9210526315789473,
+  "largest_type_share": 0.8974358974358975,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -1169,20 +1169,20 @@
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for RKLB in the declared corpus",
   "returned": 100,
-  "total_available": 166,
+  "total_available": 167,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
-  "oldest_returned_available_as_of": "2026-07-16T01:27:43.127465-06:00",
-  "newest_returned_available_as_of": "2026-12-02T14:12:34.804785-07:00",
-  "build_id": "why-2026-12-15T000232",
+  "oldest_returned_available_as_of": "2026-07-16T01:27:46.145775-06:00",
+  "newest_returned_available_as_of": "2026-12-15T14:28:13-07:00",
+  "build_id": "why-2026-12-16T000239",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-14T17:02:32.862577-07:00",
+  "corpus_end": "2026-12-15T17:02:40.284587-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/RKLB.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-15T000232",
+ "build_id": "why-2026-12-16T000239",
  "corrections": [
   {
    "original": {
@@ -1211,6 +1211,10 @@
   }
  ],
  "label_history": [
+  {
+   "date": "2026-12-15",
+   "label": "WEAKENING"
+  },
   {
    "date": "2026-12-14",
    "label": "WEAKENING"
@@ -1326,10 +1330,6 @@
   {
    "date": "2026-11-04",
    "label": "NEGATIVE_EVENT"
-  },
-  {
-   "date": "2026-11-03",
-   "label": "WEAKENING"
   }
  ],
  "as_of_recipe": "Load /why/{TICKER}.json for history_url and history_manifest_url. Use ONLY the COMPLETE history file whose build_id, SHA-256, byte count and object count match the manifest. Filter available_as_of <= D after normalizing timestamps to UTC; a date-only D means 23:59:59.999999 UTC. Do not substitute filing_date or generated. A capped PREVIEW returns INCOMPLETE unless returned equals total_available; it cannot establish zero historical evidence. D outside corpus_start/corpus_end returns OUT_OF_RANGE. Classification at D uses the label_history entry with the maximum eligible date, not list order. Before that ribbon, use yuclaw replay TICKER --date D on a research backend.",

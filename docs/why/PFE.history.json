@@ -1,21 +1,21 @@
 {
  "schema": "WhyHistory.v1",
  "ticker": "PFE",
- "build_id": "why-2026-12-15T000232",
- "generated": "2026-12-15T00:02:32.154497+00:00",
+ "build_id": "why-2026-12-16T000239",
+ "generated": "2026-12-16T00:02:39.592526+00:00",
  "collection": {
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for PFE in the declared corpus",
-  "returned": 9,
-  "total_available": 9,
+  "returned": 10,
+  "total_available": 10,
   "cap": null,
   "ordering": "available_as_of ASC, accession_number ASC, source_hash ASC",
   "oldest_returned_available_as_of": "2026-06-18T11:17:22-06:00",
-  "newest_returned_available_as_of": "2026-11-03T06:07:34-07:00",
-  "build_id": "why-2026-12-15T000232",
+  "newest_returned_available_as_of": "2026-12-15T05:05:38-07:00",
+  "build_id": "why-2026-12-16T000239",
   "completeness": "COMPLETE",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-14T17:02:32.803048-07:00",
+  "corpus_end": "2026-12-15T17:02:40.223444-07:00",
   "note": "COMPLETE for the declared scope and build; not a claim to hold every SEC filing ever made"
  },
  "evidence_objects": [
@@ -108,6 +108,16 @@
    "source_hash": "ad6936e8d9cfc8cb6d1fc76e6a475794d288ea9c98a7802c66043a3c5855ad28",
    "available_as_of": "2026-11-03T06:07:34-07:00",
    "protocol_id": null
+  },
+  {
+   "ticker": "PFE",
+   "evidence_type": "OTHER_MATERIAL",
+   "filing_date": "2026-12-15",
+   "accession_number": "0000078003-26-000139",
+   "excerpt": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C.&#160;&#160;20549 FORM 8-K CURRENT REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934",
+   "source_hash": "ad6936e8d9cfc8cb6d1fc76e6a475794d288ea9c98a7802c66043a3c5855ad28",
+   "available_as_of": "2026-12-15T05:05:38-07:00",
+   "protocol_id": null
   }
  ],
  "corrections": [
@@ -185,6 +195,31 @@
     "verified_against": "primary document (EDGAR)"
    },
    "corrected_at": null
+  },
+  {
+   "original": {
+    "ticker": "PFE",
+    "accession_number": "0000078003-26-000087",
+    "source_hash": "ad6936e8d9cfc8cb6d1fc76e6a475794d288ea9c98a7802c66043a3c5855ad28",
+    "excerpt_sha256": "f99034470291843a3a2a901997386cde2bb67ed50429d0762be153bff6919b71"
+   },
+   "rule_ids": [
+    "entity_inside"
+   ],
+   "recorded_at": "2026-09-15T04:05:28.838883+00:00",
+   "correction_id": "exc-ad6936e8d9cfc8cb",
+   "kind": "display_correction",
+   "status": "CORRECTED",
+   "reason": "HTML entity fragment / dangling tail in the stored excerpt; display text decoded and completed to the clause boundary from the primary document",
+   "corrected_excerpt": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION Washington, D.C. 20549 FORM 8-K CURRENT REPORT PURSUANT TO SECTION 13 OR 15(d) OF THE SECURITIES EXCHANGE ACT OF 1934 Date of report (Date of earliest event reported): June 18, 2026 PFIZER INC .",
+   "corrected_sha256": "7fdb50127228f5207c84bb8dbb7119e05f12c59dea17b9de799dafd75e507c06",
+   "source_location": {
+    "accession_number": "0000078003-26-000087",
+    "document_url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000087/pfe-20260618.htm",
+    "char_offset": 424,
+    "verified_against": "primary document (EDGAR)"
+   },
+   "corrected_at": "2026-09-15T04:05:28.838883+00:00"
   },
   {
    "original": {
