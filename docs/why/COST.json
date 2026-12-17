@@ -1,34 +1,74 @@
 {
  "ticker": "COST",
- "generated": "2026-12-16T00:02:39.592526+00:00",
+ "generated": "2026-12-17T00:02:31.281856+00:00",
  "label": "WATCH",
- "score": 0.1219,
+ "score": 0.1272,
  "threshold_band": {
   "floor": 0.0,
   "ceiling": 0.2
  },
  "components": {
-  "c1": -0.368,
+  "c1": -0.419,
   "c2": 0.0,
-  "c3": 0.0065089636,
+  "c3": -0.48251867,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": 0.23656729,
-  "c7": 0.12397689,
+  "c6": 0.4065023,
+  "c7": 0.21367025,
   "c8": 0.0,
   "c9": 0.13043478
  },
  "evidence_coverage": {
-  "ecs": 96,
-  "events_90d": 11,
-  "recency_days": 5.1,
+  "ecs": 100,
+  "events_90d": 15,
+  "recency_days": 0.0,
   "substrate_active": 1,
   "type_diversity": 4,
-  "as_of": "2026-12-16T00:02:29.287410+00:00",
-  "source_sha256": "bc03cb33d3bf8ca3c8c1cb1ac2b2fff9088182e4d0061b7a313b2aa5c3ef6058",
+  "as_of": "2026-12-17T00:02:20.785636+00:00",
+  "source_sha256": "4e56fefb5060cf90617c82720b989089f62ef8050799375e0ff2f1307dcfb467",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "COST",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-16",
+   "accession_number": "0000909832-26-000191",
+   "excerpt": "MILLERCHIP GARY S 1982 shares @ $1037.54 on 2026-12-14 ($2,056,092)",
+   "source_hash": "ba07c5ea7440f7abff0de5ce51e7cf9c61cf34fdc188dcf097464011405e23ca",
+   "available_as_of": "2026-12-16T16:20:24.857028-07:00",
+   "protocol_id": null
+  },
+  {
+   "ticker": "COST",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-16",
+   "accession_number": "0000909832-26-000193",
+   "excerpt": "Barbre Tiffany Marie S 1202 shares @ $1034.58 on 2026-12-14 ($1,243,245)",
+   "source_hash": "6be7b095e70c491179b18e27a53f6a5a3c5a9b84b93621ad07658a1e9284f919",
+   "available_as_of": "2026-12-16T16:20:24.238375-07:00",
+   "protocol_id": null
+  },
+  {
+   "ticker": "COST",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-16",
+   "accession_number": "0000909832-26-000189",
+   "excerpt": "Riel Pierre S 3833 shares @ $1036.95 on 2026-12-14 ($3,974,629)",
+   "source_hash": "72df7270c33df04785f21f226e80c9ecb7c09983918f44f28493c41b853389d5",
+   "available_as_of": "2026-12-16T16:14:40.342833-07:00",
+   "protocol_id": null
+  },
+  {
+   "ticker": "COST",
+   "evidence_type": "OTHER_MATERIAL",
+   "filing_date": "2026-12-16",
+   "accession_number": "0000909832-26-000185",
+   "excerpt": "443,801,000 443,266,000 443,801,000 443,266,000 1 3 xbrli:shares iso4217:USD iso4217:USD xbrli:shares cost:warehouse",
+   "source_hash": "699e6db848ea74230ec38cfd46539f93467e18c6bdbe7735754cd6941ac8158c",
+   "available_as_of": "2026-12-16T14:38:13-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "COST",
    "evidence_type": "OTHER_MATERIAL",
@@ -214,21 +254,21 @@
   "formula": "sum(weight * confidence * score) / sum(weight * confidence), excluding not_implemented components",
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
-  "denominator": 0.5438333333333334,
-  "reconstructed_score": 0.12190310665302424,
-  "stored_score": 0.1219,
+  "denominator": 0.6878333333333333,
+  "reconstructed_score": 0.12715820109792766,
+  "stored_score": 0.1272,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": -0.368,
+    "score": -0.41900000000000004,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
-    "effective_weight": 0.19859025436714678,
-    "contribution": -0.07308121360711001,
+    "effective_weight": 0.15701478071238187,
+    "contribution": -0.065789193118488,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -245,14 +285,14 @@
    },
    {
     "id": "c3",
-    "score": 0.006508963483357895,
+    "score": -0.4825186768006355,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
-    "effective_weight": 0.1765246705485749,
-    "contribution": 0.0011489926345124568,
+    "effective_weight": 0.13956869396656169,
+    "contribution": -0.06734450153553818,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -263,8 +303,8 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1275,
-    "effective_weight": 0.23444682807232606,
-    "contribution": 0.14066809684339562,
+    "effective_weight": 0.18536467167433973,
+    "contribution": 0.11121880300460384,
     "input_status": "FROZEN_2026-05-18"
    },
    {
@@ -275,32 +315,32 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.015,
-    "effective_weight": 0.02758197977321483,
+    "effective_weight": 0.02180760843227526,
     "contribution": 0.0,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c6",
-    "score": 0.23656729438240615,
-    "confidence": 0.2,
+    "score": 0.4065023172787885,
+    "confidence": 1.0,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
-    "weight_times_confidence": 0.036,
-    "effective_weight": 0.06619675145571559,
-    "contribution": 0.015659986388783242,
+    "weight_times_confidence": 0.18,
+    "effective_weight": 0.2616913011873031,
+    "contribution": 0.10637812034434009,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": 0.12397689742634052,
+    "score": 0.2136702518453699,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
-    "effective_weight": 0.18387986515476554,
-    "contribution": 0.022796855181061695,
+    "effective_weight": 0.14538405621516842,
+    "contribution": 0.03106424790579645,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -323,26 +363,26 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.06133333333333334,
-    "effective_weight": 0.1127796506282562,
-    "contribution": 0.014710389212381235,
+    "effective_weight": 0.08916888781196997,
+    "contribution": 0.011630724497213467,
     "input_status": "NOT_ASSESSED"
    }
   ],
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-16T17:02:39.779420-07:00",
-  "window_end_inclusive": "2026-12-15T17:02:39.779420-07:00",
-  "event_objects": 11,
-  "distinct_accessions": 11,
+  "window_start_exclusive": "2026-09-17T17:02:31.474918-07:00",
+  "window_end_inclusive": "2026-12-16T17:02:31.474918-07:00",
+  "event_objects": 15,
+  "distinct_accessions": 15,
   "objects_without_accession": 0,
   "by_event_type": {
    "DIVIDEND_CHANGE": 1,
    "EXEC_CHANGE": 2,
-   "INSIDER_SELL": 5,
-   "OTHER_MATERIAL": 3
+   "INSIDER_SELL": 8,
+   "OTHER_MATERIAL": 4
   },
-  "largest_type_share": 0.45454545454545453,
+  "largest_type_share": 0.5333333333333333,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -350,21 +390,21 @@
  "evidence_objects_collection": {
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for COST in the declared corpus",
-  "returned": 18,
-  "total_available": 18,
+  "returned": 22,
+  "total_available": 22,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-03-05T14:19:07-07:00",
-  "newest_returned_available_as_of": "2026-12-10T14:20:01-07:00",
-  "build_id": "why-2026-12-16T000239",
+  "newest_returned_available_as_of": "2026-12-16T16:20:24.857028-07:00",
+  "build_id": "why-2026-12-17T000231",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-15T17:02:39.779420-07:00",
+  "corpus_end": "2026-12-16T17:02:31.474918-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/COST.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-16T000239",
+ "build_id": "why-2026-12-17T000231",
  "corrections": [
   {
    "original": {
@@ -393,6 +433,10 @@
   }
  ],
  "label_history": [
+  {
+   "date": "2026-12-16",
+   "label": "WATCH"
+  },
   {
    "date": "2026-12-15",
    "label": "WATCH"
@@ -507,10 +551,6 @@
   },
   {
    "date": "2026-11-05",
-   "label": "BULLISH"
-  },
-  {
-   "date": "2026-11-04",
    "label": "BULLISH"
   }
  ],

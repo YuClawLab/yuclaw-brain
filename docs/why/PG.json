@@ -1,16 +1,16 @@
 {
  "ticker": "PG",
- "generated": "2026-12-16T00:02:39.592526+00:00",
+ "generated": "2026-12-17T00:02:31.281856+00:00",
  "label": "WATCH",
- "score": 0.1484,
+ "score": 0.0479,
  "threshold_band": {
   "floor": 0.0,
   "ceiling": 0.2
  },
  "components": {
-  "c1": 0.1135,
+  "c1": 0.088,
   "c2": 0.0,
-  "c3": 0.0065089636,
+  "c3": -0.48251867,
   "c4": 0.6,
   "c5": 0.0,
   "c6": 0.0,
@@ -21,11 +21,11 @@
  "evidence_coverage": {
   "ecs": 71,
   "events_90d": 22,
-  "recency_days": 33.1,
+  "recency_days": 34.1,
   "substrate_active": 1,
   "type_diversity": 2,
-  "as_of": "2026-12-16T00:02:29.287410+00:00",
-  "source_sha256": "bc03cb33d3bf8ca3c8c1cb1ac2b2fff9088182e4d0061b7a313b2aa5c3ef6058",
+  "as_of": "2026-12-17T00:02:20.785636+00:00",
+  "source_sha256": "4e56fefb5060cf90617c82720b989089f62ef8050799375e0ff2f1307dcfb467",
   "metric_id": "ecs"
  },
  "evidence_objects": [
@@ -435,20 +435,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.4945,
-  "reconstructed_score": 0.14839810008979243,
-  "stored_score": 0.1484,
+  "reconstructed_score": 0.04789121744618602,
+  "stored_score": 0.0479,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": 0.1135,
+    "score": 0.088,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.21840242669362994,
-    "contribution": 0.024788675429727,
+    "contribution": 0.019219413549039433,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -465,14 +465,14 @@
    },
    {
     "id": "c3",
-    "score": 0.006508963483357895,
+    "score": -0.4825186768006355,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
     "effective_weight": 0.19413549039433772,
-    "contribution": 0.0012636208178005216,
+    "contribution": -0.09367399994511832,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -551,8 +551,8 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-16T17:02:40.236165-07:00",
-  "window_end_inclusive": "2026-12-15T17:02:40.236165-07:00",
+  "window_start_exclusive": "2026-09-17T17:02:31.922566-07:00",
+  "window_end_inclusive": "2026-12-16T17:02:31.922566-07:00",
   "event_objects": 22,
   "distinct_accessions": 22,
   "objects_without_accession": 0,
@@ -574,17 +574,21 @@
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-02-23T08:05:12-07:00",
   "newest_returned_available_as_of": "2026-11-12T15:12:54.401900-07:00",
-  "build_id": "why-2026-12-16T000239",
+  "build_id": "why-2026-12-17T000231",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-15T17:02:40.236165-07:00",
+  "corpus_end": "2026-12-16T17:02:31.922566-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/PG.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-16T000239",
+ "build_id": "why-2026-12-17T000231",
  "corrections": [],
  "label_history": [
+  {
+   "date": "2026-12-16",
+   "label": "WATCH"
+  },
   {
    "date": "2026-12-15",
    "label": "WATCH"
@@ -699,10 +703,6 @@
   },
   {
    "date": "2026-11-05",
-   "label": "NEUTRAL"
-  },
-  {
-   "date": "2026-11-04",
    "label": "NEUTRAL"
   }
  ],

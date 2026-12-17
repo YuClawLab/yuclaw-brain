@@ -1,34 +1,54 @@
 {
  "ticker": "TSLA",
- "generated": "2026-12-16T00:02:39.592526+00:00",
- "label": "WATCH",
- "score": 0.0059,
+ "generated": "2026-12-17T00:02:31.281856+00:00",
+ "label": "WEAKENING",
+ "score": -0.0363,
  "threshold_band": {
-  "floor": 0.0,
-  "ceiling": 0.2
+  "floor": -0.2,
+  "ceiling": 0.0
  },
  "components": {
-  "c1": -0.3935,
+  "c1": -0.3415,
   "c2": 0.0,
-  "c3": -0.24287544,
+  "c3": -0.5121677,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": 0.11440962,
+  "c6": 0.103705,
   "c7": 0.0,
   "c8": 0.0,
   "c9": -0.2
  },
  "evidence_coverage": {
-  "ecs": 79,
-  "events_90d": 5,
-  "recency_days": 6.9,
+  "ecs": 91,
+  "events_90d": 7,
+  "recency_days": 0.0,
   "substrate_active": 1,
   "type_diversity": 3,
-  "as_of": "2026-12-16T00:02:29.287410+00:00",
-  "source_sha256": "bc03cb33d3bf8ca3c8c1cb1ac2b2fff9088182e4d0061b7a313b2aa5c3ef6058",
+  "as_of": "2026-12-17T00:02:20.785636+00:00",
+  "source_sha256": "4e56fefb5060cf90617c82720b989089f62ef8050799375e0ff2f1307dcfb467",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "TSLA",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-16",
+   "accession_number": "0001104659-26-137966",
+   "excerpt": "Zhu Xiaotong S 19970 shares @ $363.70 on 2026-12-14 ($7,263,109)",
+   "source_hash": "c806211c845050425773e56a1f20369658a9e46680c40d1b2ba3644cbb2fd81f",
+   "available_as_of": "2026-12-16T17:01:03.620081-07:00",
+   "protocol_id": null
+  },
+  {
+   "ticker": "TSLA",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-16",
+   "accession_number": "0001104659-26-137966",
+   "excerpt": "Zhu Xiaotong S 13000 shares @ $366.15 on 2026-12-14 ($4,759,937)",
+   "source_hash": "775558d6784a7dc0ad8eadc1a0630de5f48a99a6746b96583a596e238165e651",
+   "available_as_of": "2026-12-16T17:01:03.620081-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "TSLA",
    "evidence_type": "INSIDER_SELL",
@@ -525,20 +545,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.4985,
-  "reconstructed_score": 0.005864492146084949,
-  "stored_score": 0.0059,
+  "reconstructed_score": -0.03627549877822532,
+  "stored_score": -0.0363,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": -0.3935,
+    "score": -0.34149999999999997,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.21664994984954863,
-    "contribution": -0.0852517552657974,
+    "contribution": -0.07398595787362085,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -555,14 +575,14 @@
    },
    {
     "id": "c3",
-    "score": -0.24287544811595044,
+    "score": -0.5121676652035291,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
     "effective_weight": 0.1925777331995988,
-    "contribution": -0.04677240324800651,
+    "contribution": -0.09863208798302667,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -591,14 +611,14 @@
    },
    {
     "id": "c6",
-    "score": 0.11440961602714703,
+    "score": 0.10370499609157575,
     "confidence": 0.4,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.072,
     "effective_weight": 0.14443329989969908,
-    "contribution": 0.016524558383058344,
+    "contribution": 0.014978454801591682,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -641,17 +661,17 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-16T17:02:40.377947-07:00",
-  "window_end_inclusive": "2026-12-15T17:02:40.377947-07:00",
-  "event_objects": 5,
-  "distinct_accessions": 5,
+  "window_start_exclusive": "2026-09-17T17:02:32.059875-07:00",
+  "window_end_inclusive": "2026-12-16T17:02:32.059875-07:00",
+  "event_objects": 7,
+  "distinct_accessions": 6,
   "objects_without_accession": 0,
   "by_event_type": {
    "EXEC_CHANGE": 1,
-   "INSIDER_SELL": 1,
+   "INSIDER_SELL": 3,
    "OTHER_MATERIAL": 3
   },
-  "largest_type_share": 0.6,
+  "largest_type_share": 0.42857142857142855,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -659,23 +679,27 @@
  "evidence_objects_collection": {
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for TSLA in the declared corpus",
-  "returned": 49,
-  "total_available": 49,
+  "returned": 51,
+  "total_available": 51,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-02-27T17:00:21-07:00",
-  "newest_returned_available_as_of": "2026-12-08T19:45:41.286469-07:00",
-  "build_id": "why-2026-12-16T000239",
+  "newest_returned_available_as_of": "2026-12-16T17:01:03.620081-07:00",
+  "build_id": "why-2026-12-17T000231",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-15T17:02:40.377947-07:00",
+  "corpus_end": "2026-12-16T17:02:32.059875-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/TSLA.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-16T000239",
+ "build_id": "why-2026-12-17T000231",
  "corrections": [],
  "label_history": [
+  {
+   "date": "2026-12-16",
+   "label": "WEAKENING"
+  },
   {
    "date": "2026-12-15",
    "label": "WATCH"
@@ -791,10 +815,6 @@
   {
    "date": "2026-11-05",
    "label": "WATCH"
-  },
-  {
-   "date": "2026-11-04",
-   "label": "NEUTRAL"
   }
  ],
  "as_of_recipe": "Load /why/{TICKER}.json for history_url and history_manifest_url. Use ONLY the COMPLETE history file whose build_id, SHA-256, byte count and object count match the manifest. Filter available_as_of <= D after normalizing timestamps to UTC; a date-only D means 23:59:59.999999 UTC. Do not substitute filing_date or generated. A capped PREVIEW returns INCOMPLETE unless returned equals total_available; it cannot establish zero historical evidence. D outside corpus_start/corpus_end returns OUT_OF_RANGE. Classification at D uses the label_history entry with the maximum eligible date, not list order. Before that ribbon, use yuclaw replay TICKER --date D on a research backend.",

@@ -1,19 +1,19 @@
 {
  "ticker": "GOOGL",
- "generated": "2026-12-16T00:02:39.592526+00:00",
+ "generated": "2026-12-17T00:02:31.281856+00:00",
  "label": "WATCH",
- "score": 0.1174,
+ "score": 0.0303,
  "threshold_band": {
   "floor": 0.0,
   "ceiling": 0.2
  },
  "components": {
-  "c1": -0.605,
+  "c1": -0.5035,
   "c2": 0.0,
-  "c3": 0.5025427,
+  "c3": -0.094542,
   "c4": 0.6,
   "c5": -0.56489956,
-  "c6": -0.0010150067,
+  "c6": 0.0,
   "c7": 0.0,
   "c8": 0.0,
   "c9": 0.26666668
@@ -21,11 +21,11 @@
  "evidence_coverage": {
   "ecs": 62,
   "events_90d": 4,
-  "recency_days": 21.1,
+  "recency_days": 22.1,
   "substrate_active": 1,
   "type_diversity": 2,
-  "as_of": "2026-12-16T00:02:29.287410+00:00",
-  "source_sha256": "bc03cb33d3bf8ca3c8c1cb1ac2b2fff9088182e4d0061b7a313b2aa5c3ef6058",
+  "as_of": "2026-12-17T00:02:20.785636+00:00",
+  "source_sha256": "4e56fefb5060cf90617c82720b989089f62ef8050799375e0ff2f1307dcfb467",
   "metric_id": "ecs"
  },
  "evidence_objects": [
@@ -784,21 +784,21 @@
   "formula": "sum(weight * confidence * score) / sum(weight * confidence), excluding not_implemented components",
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
-  "denominator": 0.5185,
-  "reconstructed_score": 0.11744043926818341,
-  "stored_score": 0.1174,
+  "denominator": 0.4825,
+  "reconstructed_score": 0.030275269724564846,
+  "stored_score": 0.0303,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": -0.605,
+    "score": -0.5035,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
-    "effective_weight": 0.20829315332690454,
-    "contribution": -0.12601735776277725,
+    "effective_weight": 0.22383419689119172,
+    "contribution": -0.11270051813471502,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -815,14 +815,14 @@
    },
    {
     "id": "c3",
-    "score": 0.5025427006110246,
+    "score": -0.09454199314180128,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
-    "effective_weight": 0.18514946962391515,
-    "contribution": 0.09304551448150118,
+    "effective_weight": 0.1989637305699482,
+    "contribution": -0.018810427651011243,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -833,8 +833,8 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1275,
-    "effective_weight": 0.24590163934426232,
-    "contribution": 0.14754098360655737,
+    "effective_weight": 0.26424870466321243,
+    "contribution": 0.15854922279792746,
     "input_status": "FROZEN_2026-05-18"
    },
    {
@@ -845,20 +845,20 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.034999999999999996,
-    "effective_weight": 0.06750241080038573,
-    "contribution": -0.03813208167718008,
+    "effective_weight": 0.07253886010362694,
+    "contribution": -0.040977169636513724,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c6",
-    "score": -0.0010150066919543507,
-    "confidence": 0.4,
+    "score": 0.0,
+    "confidence": 0.2,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
-    "weight_times_confidence": 0.072,
-    "effective_weight": 0.13886210221793635,
-    "contribution": -0.0001409459630100545,
+    "weight_times_confidence": 0.036,
+    "effective_weight": 0.07461139896373056,
+    "contribution": 0.0,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -893,16 +893,16 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.08,
-    "effective_weight": 0.15429122468659595,
-    "contribution": 0.04114432658309224,
+    "effective_weight": 0.16580310880829016,
+    "contribution": 0.044214162348877366,
     "input_status": "NOT_ASSESSED"
    }
   ],
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-16T17:02:39.906300-07:00",
-  "window_end_inclusive": "2026-12-15T17:02:39.906300-07:00",
+  "window_start_exclusive": "2026-09-17T17:02:31.593171-07:00",
+  "window_end_inclusive": "2026-12-16T17:02:31.593171-07:00",
   "event_objects": 4,
   "distinct_accessions": 4,
   "objects_without_accession": 0,
@@ -924,15 +924,15 @@
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-02-19T18:48:14-07:00",
   "newest_returned_available_as_of": "2026-11-24T14:49:44-07:00",
-  "build_id": "why-2026-12-16T000239",
+  "build_id": "why-2026-12-17T000231",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-15T17:02:39.906300-07:00",
+  "corpus_end": "2026-12-16T17:02:31.593171-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/GOOGL.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-16T000239",
+ "build_id": "why-2026-12-17T000231",
  "corrections": [
   {
    "original": {
@@ -1011,6 +1011,10 @@
   }
  ],
  "label_history": [
+  {
+   "date": "2026-12-16",
+   "label": "WATCH"
+  },
   {
    "date": "2026-12-15",
    "label": "WATCH"
@@ -1125,10 +1129,6 @@
   },
   {
    "date": "2026-11-05",
-   "label": "WATCH"
-  },
-  {
-   "date": "2026-11-04",
    "label": "WATCH"
   }
  ],
