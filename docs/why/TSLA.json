@@ -1,31 +1,31 @@
 {
  "ticker": "TSLA",
- "generated": "2026-12-17T00:02:31.281856+00:00",
+ "generated": "2026-12-18T00:02:03.849272+00:00",
  "label": "WEAKENING",
- "score": -0.0363,
+ "score": -0.0136,
  "threshold_band": {
   "floor": -0.2,
   "ceiling": 0.0
  },
  "components": {
-  "c1": -0.3415,
+  "c1": -0.049,
   "c2": 0.0,
-  "c3": -0.5121677,
+  "c3": -0.19421652,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": 0.103705,
+  "c6": -0.30774102,
   "c7": 0.0,
   "c8": 0.0,
   "c9": -0.2
  },
  "evidence_coverage": {
-  "ecs": 91,
+  "ecs": 90,
   "events_90d": 7,
-  "recency_days": 0.0,
+  "recency_days": 1.0,
   "substrate_active": 1,
   "type_diversity": 3,
-  "as_of": "2026-12-17T00:02:20.785636+00:00",
-  "source_sha256": "4e56fefb5060cf90617c82720b989089f62ef8050799375e0ff2f1307dcfb467",
+  "as_of": "2026-12-18T00:01:53.316478+00:00",
+  "source_sha256": "211f825c30daf8f9850c4a5fba463d2b22a71adf3954e1db8f552d65c44a52a0",
   "metric_id": "ecs"
  },
  "evidence_objects": [
@@ -544,21 +544,21 @@
   "formula": "sum(weight * confidence * score) / sum(weight * confidence), excluding not_implemented components",
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
-  "denominator": 0.4985,
-  "reconstructed_score": -0.03627549877822532,
-  "stored_score": -0.0363,
+  "denominator": 0.5705,
+  "reconstructed_score": -0.01358719302795983,
+  "stored_score": -0.0136,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": -0.34149999999999997,
+    "score": -0.048999999999999995,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
-    "effective_weight": 0.21664994984954863,
-    "contribution": -0.07398595787362085,
+    "effective_weight": 0.18930762489044697,
+    "contribution": -0.0092760736196319,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -575,14 +575,14 @@
    },
    {
     "id": "c3",
-    "score": -0.5121676652035291,
+    "score": -0.19421652190447794,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
-    "effective_weight": 0.1925777331995988,
-    "contribution": -0.09863208798302667,
+    "effective_weight": 0.16827344434706398,
+    "contribution": -0.032681483089973505,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -593,8 +593,8 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1275,
-    "effective_weight": 0.25576730190571717,
-    "contribution": 0.1534603811434303,
+    "effective_weight": 0.22348816827344434,
+    "contribution": 0.1340929009640666,
     "input_status": "FROZEN_2026-05-18"
    },
    {
@@ -605,20 +605,20 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.015,
-    "effective_weight": 0.03009027081243731,
+    "effective_weight": 0.026292725679228746,
     "contribution": 0.0,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c6",
-    "score": 0.10370499609157575,
-    "confidence": 0.4,
+    "score": -0.3077410244418139,
+    "confidence": 0.8,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
-    "weight_times_confidence": 0.072,
-    "effective_weight": 0.14443329989969908,
-    "contribution": 0.014978454801591682,
+    "weight_times_confidence": 0.144,
+    "effective_weight": 0.25241016652059595,
+    "contribution": -0.07767696322457703,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -653,16 +653,16 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.08,
-    "effective_weight": 0.160481444332999,
-    "contribution": -0.03209628886659979,
+    "effective_weight": 0.14022787028921999,
+    "contribution": -0.02804557405784399,
     "input_status": "NOT_ASSESSED"
    }
   ],
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-17T17:02:32.059875-07:00",
-  "window_end_inclusive": "2026-12-16T17:02:32.059875-07:00",
+  "window_start_exclusive": "2026-09-18T17:02:04.609874-07:00",
+  "window_end_inclusive": "2026-12-17T17:02:04.609874-07:00",
   "event_objects": 7,
   "distinct_accessions": 6,
   "objects_without_accession": 0,
@@ -685,17 +685,21 @@
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-02-27T17:00:21-07:00",
   "newest_returned_available_as_of": "2026-12-16T17:01:03.620081-07:00",
-  "build_id": "why-2026-12-17T000231",
+  "build_id": "why-2026-12-18T000203",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-16T17:02:32.059875-07:00",
+  "corpus_end": "2026-12-17T17:02:04.609874-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/TSLA.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-17T000231",
+ "build_id": "why-2026-12-18T000203",
  "corrections": [],
  "label_history": [
+  {
+   "date": "2026-12-17",
+   "label": "WEAKENING"
+  },
   {
    "date": "2026-12-16",
    "label": "WEAKENING"
@@ -810,10 +814,6 @@
   },
   {
    "date": "2026-11-06",
-   "label": "WATCH"
-  },
-  {
-   "date": "2026-11-05",
    "label": "WATCH"
   }
  ],

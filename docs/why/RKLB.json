@@ -1,34 +1,44 @@
 {
  "ticker": "RKLB",
- "generated": "2026-12-17T00:02:31.281856+00:00",
+ "generated": "2026-12-18T00:02:03.849272+00:00",
  "label": "WEAKENING",
- "score": -0.1658,
+ "score": -0.0511,
  "threshold_band": {
   "floor": -0.2,
   "ceiling": 0.0
  },
  "components": {
-  "c1": -0.629,
+  "c1": -0.054,
   "c2": 0.0,
   "c3": 0.0,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": -0.46211717,
+  "c6": -0.45889822,
   "c7": 0.0,
   "c8": 0.0,
   "c9": -0.2
  },
  "evidence_coverage": {
   "ecs": 87,
-  "events_90d": 39,
-  "recency_days": 1.1,
+  "events_90d": 40,
+  "recency_days": 0.4,
   "substrate_active": 1,
   "type_diversity": 2,
-  "as_of": "2026-12-17T00:02:20.785636+00:00",
-  "source_sha256": "4e56fefb5060cf90617c82720b989089f62ef8050799375e0ff2f1307dcfb467",
+  "as_of": "2026-12-18T00:01:53.316478+00:00",
+  "source_sha256": "211f825c30daf8f9850c4a5fba463d2b22a71adf3954e1db8f552d65c44a52a0",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "RKLB",
+   "evidence_type": "OTHER_MATERIAL",
+   "filing_date": "2026-12-17",
+   "accession_number": "0001753926-26-002444",
+   "excerpt": "UNITED STATES SECURITIES AND EXCHANGE COMMISSION WASHINGTON, D.C. 20549 FORM 8-K CURRENT REPORT Pursuant to Section 13 or 15(d) of the Securities Exchange Act of 1934",
+   "source_hash": "717fb32956ce868202cb0e81c2f47ff181d54f90a9d373e045e19784c072a602",
+   "available_as_of": "2026-12-17T07:24:26-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "RKLB",
    "evidence_type": "OTHER_MATERIAL",
@@ -1018,16 +1028,6 @@
    "source_hash": "f61fe41363854567574d20ec575c05b45ecd2bb0afef60a145a5fc0e8cc43143",
    "available_as_of": "2026-07-16T01:27:46.145775-06:00",
    "protocol_id": null
-  },
-  {
-   "ticker": "RKLB",
-   "evidence_type": "INSIDER_SELL",
-   "filing_date": "2026-06-01",
-   "accession_number": "0002001011-26-000082",
-   "excerpt": "Slusky Alexander R S 40000 shares @ $149.10 on 2026-05-28 ($5,964,092)",
-   "source_hash": "d78280ffc1263afee1882c4208fdf309f76325e8ec368b443aeb441018ff51c3",
-   "available_as_of": "2026-07-16T01:27:46.145775-06:00",
-   "protocol_id": null
   }
  ],
  "component_anatomy": {
@@ -1035,20 +1035,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.5465,
-  "reconstructed_score": -0.16580620001244603,
-  "stored_score": -0.1658,
+  "reconstructed_score": -0.05111378004191395,
+  "stored_score": -0.0511,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": -0.6289999999999999,
+    "score": -0.054,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.19762122598353157,
-    "contribution": -0.12430375114364134,
+    "contribution": -0.010671546203110704,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1101,14 +1101,14 @@
    },
    {
     "id": "c6",
-    "score": -0.46211715726000974,
+    "score": -0.4588982266272554,
     "confidence": 1.0,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.18,
     "effective_weight": 0.32936870997255263,
-    "contribution": -0.15220693194291265,
+    "contribution": -0.1511467169129112,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1151,16 +1151,16 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-17T17:02:31.973383-07:00",
-  "window_end_inclusive": "2026-12-16T17:02:31.973383-07:00",
-  "event_objects": 39,
-  "distinct_accessions": 14,
+  "window_start_exclusive": "2026-09-18T17:02:04.527435-07:00",
+  "window_end_inclusive": "2026-12-17T17:02:04.527435-07:00",
+  "event_objects": 40,
+  "distinct_accessions": 15,
   "objects_without_accession": 0,
   "by_event_type": {
    "INSIDER_SELL": 35,
-   "OTHER_MATERIAL": 4
+   "OTHER_MATERIAL": 5
   },
-  "largest_type_share": 0.8974358974358975,
+  "largest_type_share": 0.875,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -1169,20 +1169,20 @@
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for RKLB in the declared corpus",
   "returned": 100,
-  "total_available": 167,
+  "total_available": 168,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-07-16T01:27:46.145775-06:00",
-  "newest_returned_available_as_of": "2026-12-15T14:28:13-07:00",
-  "build_id": "why-2026-12-17T000231",
+  "newest_returned_available_as_of": "2026-12-17T07:24:26-07:00",
+  "build_id": "why-2026-12-18T000203",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-16T17:02:31.973383-07:00",
+  "corpus_end": "2026-12-17T17:02:04.527435-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/RKLB.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-17T000231",
+ "build_id": "why-2026-12-18T000203",
  "corrections": [
   {
    "original": {
@@ -1211,6 +1211,10 @@
   }
  ],
  "label_history": [
+  {
+   "date": "2026-12-17",
+   "label": "WEAKENING"
+  },
   {
    "date": "2026-12-16",
    "label": "WEAKENING"
@@ -1326,10 +1330,6 @@
   {
    "date": "2026-11-06",
    "label": "WEAKENING"
-  },
-  {
-   "date": "2026-11-05",
-   "label": "NEGATIVE_EVENT"
   }
  ],
  "as_of_recipe": "Load /why/{TICKER}.json for history_url and history_manifest_url. Use ONLY the COMPLETE history file whose build_id, SHA-256, byte count and object count match the manifest. Filter available_as_of <= D after normalizing timestamps to UTC; a date-only D means 23:59:59.999999 UTC. Do not substitute filing_date or generated. A capped PREVIEW returns INCOMPLETE unless returned equals total_available; it cannot establish zero historical evidence. D outside corpus_start/corpus_end returns OUT_OF_RANGE. Classification at D uses the label_history entry with the maximum eligible date, not list order. Before that ribbon, use yuclaw replay TICKER --date D on a research backend.",

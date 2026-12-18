@@ -1,34 +1,44 @@
 {
  "ticker": "MU",
- "generated": "2026-12-17T00:02:31.281856+00:00",
- "label": "NEUTRAL",
- "score": 0.2706,
+ "generated": "2026-12-18T00:02:03.849272+00:00",
+ "label": "BULLISH",
+ "score": 0.4688,
  "threshold_band": {
-  "floor": 0.2,
-  "ceiling": 0.4
+  "floor": 0.4,
+  "ceiling": 0.55
  },
  "components": {
-  "c1": 0.151,
+  "c1": 0.979,
   "c2": 0.0,
-  "c3": 0.7373057,
+  "c3": 0.80831873,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": 0.0,
-  "c7": -0.10435246,
+  "c6": 0.37577695,
+  "c7": 0.009943133,
   "c8": 0.0,
   "c9": -0.13333334
  },
  "evidence_coverage": {
-  "ecs": 75,
-  "events_90d": 31,
-  "recency_days": 41.1,
+  "ecs": 94,
+  "events_90d": 32,
+  "recency_days": 0.1,
   "substrate_active": 1,
   "type_diversity": 3,
-  "as_of": "2026-12-17T00:02:20.785636+00:00",
-  "source_sha256": "4e56fefb5060cf90617c82720b989089f62ef8050799375e0ff2f1307dcfb467",
+  "as_of": "2026-12-18T00:01:53.316478+00:00",
+  "source_sha256": "211f825c30daf8f9850c4a5fba463d2b22a71adf3954e1db8f552d65c44a52a0",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "MU",
+   "evidence_type": "OTHER_MATERIAL",
+   "filing_date": "2026-12-17",
+   "accession_number": "0000723125-26-000042",
+   "excerpt": "On December 17, 2026 , Micron Technology, Inc. (the \"Company\", \"we\" or \"our\") announced the financial results for our first quarter of fiscal 2027 ended December 3, 2026.",
+   "source_hash": "6004eb67a9443eb8493d75bb670abcf076d4984682feae62174f0dc4e9b389a1",
+   "available_as_of": "2026-12-17T14:02:00-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "MU",
    "evidence_type": "EXEC_CHANGE",
@@ -1018,37 +1028,27 @@
    "source_hash": "c1f64c993d029fe4d3956f56422be516d4bb53d5d38aec461bd0c1c72f410c78",
    "available_as_of": "2026-07-27T17:34:28.267502-06:00",
    "protocol_id": null
-  },
-  {
-   "ticker": "MU",
-   "evidence_type": "INSIDER_SELL",
-   "filing_date": "2026-06-02",
-   "accession_number": "0001242654-26-000009",
-   "excerpt": "MEHROTRA SANJAY S 1196 shares @ $954.28 on 2026-05-29 ($1,141,319)",
-   "source_hash": "ffe4214a0ee429b8280d8452bd795aba07c3d6c40d43bceace03baca2a362d10",
-   "available_as_of": "2026-07-16T01:26:50.142146-06:00",
-   "protocol_id": null
   }
  ],
  "component_anatomy": {
   "formula": "sum(weight * confidence * score) / sum(weight * confidence), excluding not_implemented components",
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
-  "denominator": 0.5265,
-  "reconstructed_score": 0.27063140205538666,
-  "stored_score": 0.2706,
+  "denominator": 0.5625,
+  "reconstructed_score": 0.4687754963170765,
+  "stored_score": 0.4688,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": 0.151,
+    "score": 0.9789999999999999,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
-    "effective_weight": 0.20512820512820515,
-    "contribution": 0.030974358974358976,
+    "effective_weight": 0.192,
+    "contribution": 0.18796799999999997,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1065,14 +1065,14 @@
    },
    {
     "id": "c3",
-    "score": 0.7373056880197171,
+    "score": 0.8083187531094121,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
-    "effective_weight": 0.18233618233618235,
-    "contribution": 0.1344375043682675,
+    "effective_weight": 0.17066666666666666,
+    "contribution": 0.13795306719733966,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1083,8 +1083,8 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1275,
-    "effective_weight": 0.24216524216524218,
-    "contribution": 0.1452991452991453,
+    "effective_weight": 0.22666666666666668,
+    "contribution": 0.136,
     "input_status": "FROZEN_2026-05-18"
    },
    {
@@ -1095,32 +1095,32 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.015,
-    "effective_weight": 0.02849002849002849,
+    "effective_weight": 0.026666666666666665,
     "contribution": 0.0,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c6",
-    "score": 0.0,
-    "confidence": 0.0,
+    "score": 0.37577693624344866,
+    "confidence": 0.2,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
-    "weight_times_confidence": 0.0,
-    "effective_weight": 0.0,
-    "contribution": 0.0,
+    "weight_times_confidence": 0.036,
+    "effective_weight": 0.064,
+    "contribution": 0.024049723919580716,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": -0.10435246201065121,
+    "score": 0.009943133417544839,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
-    "effective_weight": 0.1899335232668566,
-    "contribution": -0.019820030771253792,
+    "effective_weight": 0.17777777777777778,
+    "contribution": 0.0017676681631190825,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1143,25 +1143,25 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.08,
-    "effective_weight": 0.1519468186134853,
-    "contribution": -0.02025957581513137,
+    "effective_weight": 0.14222222222222222,
+    "contribution": -0.01896296296296296,
     "input_status": "NOT_ASSESSED"
    }
   ],
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-17T17:02:31.860227-07:00",
-  "window_end_inclusive": "2026-12-16T17:02:31.860227-07:00",
-  "event_objects": 31,
-  "distinct_accessions": 5,
+  "window_start_exclusive": "2026-09-18T17:02:04.411188-07:00",
+  "window_end_inclusive": "2026-12-17T17:02:04.411188-07:00",
+  "event_objects": 32,
+  "distinct_accessions": 6,
   "objects_without_accession": 0,
   "by_event_type": {
    "EXEC_CHANGE": 1,
    "INSIDER_SELL": 28,
-   "OTHER_MATERIAL": 2
+   "OTHER_MATERIAL": 3
   },
-  "largest_type_share": 0.9032258064516129,
+  "largest_type_share": 0.875,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -1170,22 +1170,26 @@
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for MU in the declared corpus",
   "returned": 100,
-  "total_available": 265,
+  "total_available": 266,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
-  "oldest_returned_available_as_of": "2026-07-16T01:26:50.142146-06:00",
-  "newest_returned_available_as_of": "2026-11-05T14:33:48-07:00",
-  "build_id": "why-2026-12-17T000231",
+  "oldest_returned_available_as_of": "2026-07-27T17:34:28.267502-06:00",
+  "newest_returned_available_as_of": "2026-12-17T14:02:00-07:00",
+  "build_id": "why-2026-12-18T000203",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-16T17:02:31.860227-07:00",
+  "corpus_end": "2026-12-17T17:02:04.411188-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/MU.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-17T000231",
+ "build_id": "why-2026-12-18T000203",
  "corrections": [],
  "label_history": [
+  {
+   "date": "2026-12-17",
+   "label": "BULLISH"
+  },
   {
    "date": "2026-12-16",
    "label": "NEUTRAL"
@@ -1301,10 +1305,6 @@
   {
    "date": "2026-11-06",
    "label": "WATCH"
-  },
-  {
-   "date": "2026-11-05",
-   "label": "WEAKENING"
   }
  ],
  "as_of_recipe": "Load /why/{TICKER}.json for history_url and history_manifest_url. Use ONLY the COMPLETE history file whose build_id, SHA-256, byte count and object count match the manifest. Filter available_as_of <= D after normalizing timestamps to UTC; a date-only D means 23:59:59.999999 UTC. Do not substitute filing_date or generated. A capped PREVIEW returns INCOMPLETE unless returned equals total_available; it cannot establish zero historical evidence. D outside corpus_start/corpus_end returns OUT_OF_RANGE. Classification at D uses the label_history entry with the maximum eligible date, not list order. Before that ribbon, use yuclaw replay TICKER --date D on a research backend.",
