@@ -1,34 +1,54 @@
 {
  "ticker": "WMT",
- "generated": "2026-12-18T00:02:03.849272+00:00",
+ "generated": "2026-12-19T00:01:13.782723+00:00",
  "label": "WEAKENING",
- "score": -0.049,
+ "score": -0.0108,
  "threshold_band": {
   "floor": -0.2,
   "ceiling": 0.0
  },
  "components": {
-  "c1": -0.323,
+  "c1": -0.225,
   "c2": 0.0,
-  "c3": -0.5943207,
+  "c3": 0.25468886,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": -0.21768154,
-  "c7": 0.35995424,
+  "c6": -0.46211717,
+  "c7": 0.14899229,
   "c8": 0.0,
   "c9": -0.2
  },
  "evidence_coverage": {
-  "ecs": 78,
-  "events_90d": 16,
-  "recency_days": 14.1,
+  "ecs": 87,
+  "events_90d": 18,
+  "recency_days": 0.1,
   "substrate_active": 1,
   "type_diversity": 2,
-  "as_of": "2026-12-18T00:01:53.316478+00:00",
-  "source_sha256": "211f825c30daf8f9850c4a5fba463d2b22a71adf3954e1db8f552d65c44a52a0",
+  "as_of": "2026-12-19T00:01:03.091617+00:00",
+  "source_sha256": "e210e5eea652134c379bcec333c33910b45bae6bdd432f7fbdba74079067671e",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "WMT",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-18",
+   "accession_number": "0001696737-26-000024",
+   "excerpt": "Furner John R. S 13125 shares @ $118.57 on 2026-12-17 ($1,556,174)",
+   "source_hash": "912ff1083fd0bafbc35e918766c1af5683203c7e67fbb21d9e5b36670cecb24d",
+   "available_as_of": "2026-12-18T15:23:43.248050-07:00",
+   "protocol_id": null
+  },
+  {
+   "ticker": "WMT",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-18",
+   "accession_number": "0001992808-26-000032",
+   "excerpt": "Nicholas Christopher James S 2900 shares @ $118.57 on 2026-12-17 ($343,854)",
+   "source_hash": "1bb48b32bffdb9c7ed6e5b865cfe0462c8c7b5fb19448027391b02c0f066f571",
+   "available_as_of": "2026-12-18T15:23:42.715893-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "WMT",
    "evidence_type": "INSIDER_SELL",
@@ -905,20 +925,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.7065,
-  "reconstructed_score": -0.04901067743273073,
-  "stored_score": -0.049,
+  "reconstructed_score": -0.010802164448524974,
+  "stored_score": -0.0108,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": -0.323,
+    "score": -0.22499999999999998,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.15286624203821655,
-    "contribution": -0.04937579617834395,
+    "contribution": -0.03439490445859872,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -935,14 +955,14 @@
    },
    {
     "id": "c3",
-    "score": -0.5943207267289733,
+    "score": 0.25468886615114444,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
     "effective_weight": 0.13588110403397027,
-    "contribution": -0.08075695649820444,
+    "contribution": 0.03460740431777759,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -971,26 +991,26 @@
    },
    {
     "id": "c6",
-    "score": -0.2176815458198324,
+    "score": -0.46211715726000974,
     "confidence": 1.0,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.18,
     "effective_weight": 0.25477707006369427,
-    "contribution": -0.05546026645091271,
+    "contribution": -0.11773685535286872,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": 0.3599542440732701,
+    "score": 0.14899227973408988,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
     "effective_weight": 0.14154281670205238,
-    "contribution": 0.05094893758998869,
+    "contribution": 0.021088786940423196,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1021,16 +1041,16 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-18T17:02:04.694801-07:00",
-  "window_end_inclusive": "2026-12-17T17:02:04.694801-07:00",
-  "event_objects": 16,
-  "distinct_accessions": 13,
+  "window_start_exclusive": "2026-09-19T17:01:14.667044-07:00",
+  "window_end_inclusive": "2026-12-18T17:01:14.667044-07:00",
+  "event_objects": 18,
+  "distinct_accessions": 15,
   "objects_without_accession": 0,
   "by_event_type": {
-   "INSIDER_SELL": 12,
+   "INSIDER_SELL": 14,
    "OTHER_MATERIAL": 4
   },
-  "largest_type_share": 0.75,
+  "largest_type_share": 0.7777777777777778,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -1038,21 +1058,21 @@
  "evidence_objects_collection": {
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for WMT in the declared corpus",
-  "returned": 87,
-  "total_available": 87,
+  "returned": 89,
+  "total_available": 89,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-02-19T16:40:27-07:00",
-  "newest_returned_available_as_of": "2026-12-03T15:02:47.217192-07:00",
-  "build_id": "why-2026-12-18T000203",
+  "newest_returned_available_as_of": "2026-12-18T15:23:43.248050-07:00",
+  "build_id": "why-2026-12-19T000113",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-17T17:02:04.694801-07:00",
+  "corpus_end": "2026-12-18T17:01:14.667044-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/WMT.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-18T000203",
+ "build_id": "why-2026-12-19T000113",
  "corrections": [
   {
    "original": {
@@ -1106,6 +1126,10 @@
   }
  ],
  "label_history": [
+  {
+   "date": "2026-12-18",
+   "label": "WEAKENING"
+  },
   {
    "date": "2026-12-17",
    "label": "WEAKENING"
@@ -1220,10 +1244,6 @@
   },
   {
    "date": "2026-11-09",
-   "label": "WATCH"
-  },
-  {
-   "date": "2026-11-06",
    "label": "WATCH"
   }
  ],

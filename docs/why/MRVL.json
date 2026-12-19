@@ -1,31 +1,31 @@
 {
  "ticker": "MRVL",
- "generated": "2026-12-18T00:02:03.849272+00:00",
+ "generated": "2026-12-19T00:01:13.782723+00:00",
  "label": "NEUTRAL",
- "score": 0.3468,
+ "score": 0.3034,
  "threshold_band": {
   "floor": 0.2,
   "ceiling": 0.4
  },
  "components": {
-  "c1": 1.0,
+  "c1": 0.8895,
   "c2": 0.0,
-  "c3": 0.80831873,
+  "c3": 0.48011371,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": 0.050706077,
-  "c7": 0.004472103,
+  "c6": 0.056119394,
+  "c7": 0.033343244,
   "c8": 0.0,
   "c9": -0.33333334
  },
  "evidence_coverage": {
-  "ecs": 100,
+  "ecs": 99,
   "events_90d": 14,
-  "recency_days": 0.1,
+  "recency_days": 1.1,
   "substrate_active": 1,
   "type_diversity": 5,
-  "as_of": "2026-12-18T00:01:53.316478+00:00",
-  "source_sha256": "211f825c30daf8f9850c4a5fba463d2b22a71adf3954e1db8f552d65c44a52a0",
+  "as_of": "2026-12-19T00:01:03.091617+00:00",
+  "source_sha256": "e210e5eea652134c379bcec333c33910b45bae6bdd432f7fbdba74079067671e",
   "metric_id": "ecs"
  },
  "evidence_objects": [
@@ -504,21 +504,21 @@
   "formula": "sum(weight * confidence * score) / sum(weight * confidence), excluding not_implemented components",
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
-  "denominator": 0.7065,
-  "reconstructed_score": 0.3467887303918341,
-  "stored_score": 0.3468,
+  "denominator": 0.6705,
+  "reconstructed_score": 0.3033643050277731,
+  "stored_score": 0.3034,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": 1.0,
+    "score": 0.8895,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
-    "effective_weight": 0.15286624203821655,
-    "contribution": 0.15286624203821655,
+    "effective_weight": 0.1610738255033557,
+    "contribution": 0.14327516778523489,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -535,14 +535,14 @@
    },
    {
     "id": "c3",
-    "score": 0.8083187531094121,
+    "score": 0.48011370702133943,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
-    "effective_weight": 0.13588110403397027,
-    "contribution": 0.10983524458386916,
+    "effective_weight": 0.14317673378076062,
+    "contribution": 0.06874111241468842,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -553,8 +553,8 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1275,
-    "effective_weight": 0.18046709129511676,
-    "contribution": 0.10828025477707005,
+    "effective_weight": 0.19015659955257272,
+    "contribution": 0.11409395973154363,
     "input_status": "FROZEN_2026-05-18"
    },
    {
@@ -565,32 +565,32 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.015,
-    "effective_weight": 0.021231422505307854,
+    "effective_weight": 0.02237136465324385,
     "contribution": 0.0,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c6",
-    "score": 0.0507060782987559,
-    "confidence": 1.0,
+    "score": 0.05611939473197594,
+    "confidence": 0.8,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
-    "weight_times_confidence": 0.18,
-    "effective_weight": 0.25477707006369427,
-    "contribution": 0.012918746063377298,
+    "weight_times_confidence": 0.144,
+    "effective_weight": 0.21476510067114093,
+    "contribution": 0.01205248745921631,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": 0.004472102962178371,
+    "score": 0.03334324472335418,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
-    "effective_weight": 0.14154281670205238,
-    "contribution": 0.0006329940498483186,
+    "effective_weight": 0.14914243102162567,
+    "contribution": 0.004972892576190035,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -613,16 +613,16 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.08,
-    "effective_weight": 0.11323425336164189,
-    "contribution": -0.0377447511205473,
+    "effective_weight": 0.11931394481730052,
+    "contribution": -0.03977131493910018,
     "input_status": "NOT_ASSESSED"
    }
   ],
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-18T17:02:04.364446-07:00",
-  "window_end_inclusive": "2026-12-17T17:02:04.364446-07:00",
+  "window_start_exclusive": "2026-09-19T17:01:14.349545-07:00",
+  "window_end_inclusive": "2026-12-18T17:01:14.349545-07:00",
   "event_objects": 14,
   "distinct_accessions": 14,
   "objects_without_accession": 0,
@@ -647,15 +647,15 @@
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-02-18T04:05:14-07:00",
   "newest_returned_available_as_of": "2026-12-17T13:50:53.213379-07:00",
-  "build_id": "why-2026-12-18T000203",
+  "build_id": "why-2026-12-19T000113",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-17T17:02:04.364446-07:00",
+  "corpus_end": "2026-12-18T17:01:14.349545-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/MRVL.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-18T000203",
+ "build_id": "why-2026-12-19T000113",
  "corrections": [
   {
    "original": {
@@ -785,6 +785,10 @@
  ],
  "label_history": [
   {
+   "date": "2026-12-18",
+   "label": "NEUTRAL"
+  },
+  {
    "date": "2026-12-17",
    "label": "NEUTRAL"
   },
@@ -898,10 +902,6 @@
   },
   {
    "date": "2026-11-09",
-   "label": "NEUTRAL"
-  },
-  {
-   "date": "2026-11-06",
    "label": "NEUTRAL"
   }
  ],

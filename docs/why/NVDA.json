@@ -1,31 +1,31 @@
 {
  "ticker": "NVDA",
- "generated": "2026-12-18T00:02:03.849272+00:00",
- "label": "WATCH",
- "score": 0.0068,
+ "generated": "2026-12-19T00:01:13.782723+00:00",
+ "label": "WEAKENING",
+ "score": -0.0168,
  "threshold_band": {
-  "floor": 0.0,
-  "ceiling": 0.2
+  "floor": -0.2,
+  "ceiling": 0.0
  },
  "components": {
-  "c1": -0.5885,
+  "c1": -0.458,
   "c2": 0.0,
-  "c3": 0.80831873,
+  "c3": 0.48011371,
   "c4": 0.6,
   "c5": -0.56489956,
-  "c6": -0.41019234,
-  "c7": -0.07985659,
+  "c6": -0.4152107,
+  "c7": -0.06801333,
   "c8": 0.0,
   "c9": 0.2
  },
  "evidence_coverage": {
-  "ecs": 93,
+  "ecs": 92,
   "events_90d": 16,
-  "recency_days": 1.1,
+  "recency_days": 2.1,
   "substrate_active": 1,
   "type_diversity": 3,
-  "as_of": "2026-12-18T00:01:53.316478+00:00",
-  "source_sha256": "211f825c30daf8f9850c4a5fba463d2b22a71adf3954e1db8f552d65c44a52a0",
+  "as_of": "2026-12-19T00:01:03.091617+00:00",
+  "source_sha256": "e210e5eea652134c379bcec333c33910b45bae6bdd432f7fbdba74079067671e",
   "metric_id": "ecs"
  },
  "evidence_objects": [
@@ -925,20 +925,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.7265,
-  "reconstructed_score": 0.006811884187089369,
-  "stored_score": 0.0068,
+  "reconstructed_score": -0.016770581154509894,
+  "stored_score": -0.0168,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": -0.5884999999999999,
+    "score": -0.45799999999999996,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.1486579490708878,
-    "contribution": -0.08748520302821747,
+    "contribution": -0.06808534067446662,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -955,14 +955,14 @@
    },
    {
     "id": "c3",
-    "score": 0.8083187531094121,
+    "score": 0.48011370702133943,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
     "effective_weight": 0.1321403991741225,
-    "contribution": 0.1068115626958067,
+    "contribution": 0.0634424168947675,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -991,26 +991,26 @@
    },
    {
     "id": "c6",
-    "score": -0.4101923517913959,
+    "score": -0.4152106989458471,
     "confidence": 1.0,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.18,
     "effective_weight": 0.24776324845147968,
-    "contribution": -0.10163058956978838,
+    "contribution": -0.10287395156263245,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": -0.07985658764514018,
+    "score": -0.06801332922929679,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
     "effective_weight": 0.13764624913971094,
-    "contribution": -0.010991959758450128,
+    "contribution": -0.009361779659916969,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1041,8 +1041,8 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-18T17:02:04.429612-07:00",
-  "window_end_inclusive": "2026-12-17T17:02:04.429612-07:00",
+  "window_start_exclusive": "2026-09-19T17:01:14.410874-07:00",
+  "window_end_inclusive": "2026-12-18T17:01:14.410874-07:00",
   "event_objects": 16,
   "distinct_accessions": 9,
   "objects_without_accession": 0,
@@ -1065,17 +1065,21 @@
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-02-25T14:31:25-07:00",
   "newest_returned_available_as_of": "2026-12-16T15:11:42.314330-07:00",
-  "build_id": "why-2026-12-18T000203",
+  "build_id": "why-2026-12-19T000113",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-17T17:02:04.429612-07:00",
+  "corpus_end": "2026-12-18T17:01:14.410874-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/NVDA.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-18T000203",
+ "build_id": "why-2026-12-19T000113",
  "corrections": [],
  "label_history": [
+  {
+   "date": "2026-12-18",
+   "label": "WEAKENING"
+  },
   {
    "date": "2026-12-17",
    "label": "WATCH"
@@ -1190,10 +1194,6 @@
   },
   {
    "date": "2026-11-09",
-   "label": "WATCH"
-  },
-  {
-   "date": "2026-11-06",
    "label": "WATCH"
   }
  ],

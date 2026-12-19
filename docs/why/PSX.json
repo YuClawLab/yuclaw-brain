@@ -1,34 +1,44 @@
 {
  "ticker": "PSX",
- "generated": "2026-12-18T00:02:03.849272+00:00",
+ "generated": "2026-12-19T00:01:13.782723+00:00",
  "label": "NEUTRAL",
- "score": 0.2202,
+ "score": 0.309,
  "threshold_band": {
   "floor": 0.2,
   "ceiling": 0.4
  },
  "components": {
-  "c1": -0.368,
+  "c1": -0.2035,
   "c2": 0.0,
-  "c3": 0.082898185,
+  "c3": 0.7278419,
   "c4": 0.6,
-  "c5": 0.14986484,
-  "c6": 0.0,
-  "c7": 0.60763705,
+  "c5": 0.12784994,
+  "c6": -0.0950576,
+  "c7": 0.46577933,
   "c8": 0.0,
   "c9": 0.13333334
  },
  "evidence_coverage": {
-  "ecs": 52,
-  "events_90d": 3,
-  "recency_days": 50.3,
+  "ecs": 81,
+  "events_90d": 4,
+  "recency_days": 0.1,
   "substrate_active": 1,
-  "type_diversity": 2,
-  "as_of": "2026-12-18T00:01:53.316478+00:00",
-  "source_sha256": "211f825c30daf8f9850c4a5fba463d2b22a71adf3954e1db8f552d65c44a52a0",
+  "type_diversity": 3,
+  "as_of": "2026-12-19T00:01:03.091617+00:00",
+  "source_sha256": "e210e5eea652134c379bcec333c33910b45bae6bdd432f7fbdba74079067671e",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "PSX",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-18",
+   "accession_number": "0002021896-26-000014",
+   "excerpt": "Kluppel Ann M S 2000 shares @ $240.05 on 2026-12-17 ($480,091)",
+   "source_hash": "cb7cd0de85858edac8afd206705d3b94b84d1af113a72063e13770ae59f32f82",
+   "available_as_of": "2026-12-18T15:17:47.167667-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "PSX",
    "evidence_type": "OTHER_MATERIAL",
@@ -344,21 +354,21 @@
   "formula": "sum(weight * confidence * score) / sum(weight * confidence), excluding not_implemented components",
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
-  "denominator": 0.5615,
-  "reconstructed_score": 0.22019205109592502,
-  "stored_score": 0.2202,
+  "denominator": 0.5975,
+  "reconstructed_score": 0.30897045677298884,
+  "stored_score": 0.309,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": -0.368,
+    "score": -0.2035,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
-    "effective_weight": 0.1923419412288513,
-    "contribution": -0.07078183437221727,
+    "effective_weight": 0.1807531380753138,
+    "contribution": -0.03678326359832636,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -375,14 +385,14 @@
    },
    {
     "id": "c3",
-    "score": 0.08289818235599641,
+    "score": 0.7278419321936959,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
-    "effective_weight": 0.1709706144256456,
-    "contribution": 0.01417315317217392,
+    "effective_weight": 0.1606694560669456,
+    "contribution": 0.11694196734827582,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -393,44 +403,44 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1275,
-    "effective_weight": 0.22707034728406056,
-    "contribution": 0.13624220837043632,
+    "effective_weight": 0.21338912133891214,
+    "contribution": 0.1280334728033473,
     "input_status": "FROZEN_2026-05-18"
    },
    {
     "id": "c5",
-    "score": 0.14986483543880996,
+    "score": 0.12784994216065787,
     "confidence": 1.0,
     "nominal_weight": 0.05,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.05,
-    "effective_weight": 0.08904719501335709,
-    "contribution": 0.013345043226964379,
+    "effective_weight": 0.08368200836820083,
+    "contribution": 0.010698739929762164,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c6",
-    "score": 0.0,
-    "confidence": 0.0,
+    "score": -0.09505759972186589,
+    "confidence": 0.2,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
-    "weight_times_confidence": 0.0,
-    "effective_weight": 0.0,
-    "contribution": 0.0,
+    "weight_times_confidence": 0.036,
+    "effective_weight": 0.060251046025104595,
+    "contribution": -0.005727319815878111,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": 0.6076370274557907,
+    "score": 0.4657793224655364,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
-    "effective_weight": 0.17809439002671418,
-    "contribution": 0.10821674576238483,
+    "effective_weight": 0.16736401673640167,
+    "contribution": 0.07795469832059186,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -453,24 +463,25 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.08,
-    "effective_weight": 0.14247551202137132,
-    "contribution": 0.018996734936182837,
+    "effective_weight": 0.13389121338912133,
+    "contribution": 0.01785216178521617,
     "input_status": "NOT_ASSESSED"
    }
   ],
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-18T17:02:04.490227-07:00",
-  "window_end_inclusive": "2026-12-17T17:02:04.490227-07:00",
-  "event_objects": 3,
-  "distinct_accessions": 3,
+  "window_start_exclusive": "2026-09-19T17:01:14.465785-07:00",
+  "window_end_inclusive": "2026-12-18T17:01:14.465785-07:00",
+  "event_objects": 4,
+  "distinct_accessions": 4,
   "objects_without_accession": 0,
   "by_event_type": {
    "EXEC_CHANGE": 1,
+   "INSIDER_SELL": 1,
    "OTHER_MATERIAL": 2
   },
-  "largest_type_share": 0.6666666666666666,
+  "largest_type_share": 0.5,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -478,21 +489,21 @@
  "evidence_objects_collection": {
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for PSX in the declared corpus",
-  "returned": 31,
-  "total_available": 31,
+  "returned": 32,
+  "total_available": 32,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-02-19T15:17:27-07:00",
-  "newest_returned_available_as_of": "2026-10-28T11:59:52-06:00",
-  "build_id": "why-2026-12-18T000203",
+  "newest_returned_available_as_of": "2026-12-18T15:17:47.167667-07:00",
+  "build_id": "why-2026-12-19T000113",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-17T17:02:04.490227-07:00",
+  "corpus_end": "2026-12-18T17:01:14.465785-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/PSX.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-18T000203",
+ "build_id": "why-2026-12-19T000113",
  "corrections": [
   {
    "original": {
@@ -597,6 +608,10 @@
   }
  ],
  "label_history": [
+  {
+   "date": "2026-12-18",
+   "label": "NEUTRAL"
+  },
   {
    "date": "2026-12-17",
    "label": "NEUTRAL"
@@ -712,10 +727,6 @@
   {
    "date": "2026-11-09",
    "label": "WEAKENING"
-  },
-  {
-   "date": "2026-11-06",
-   "label": "WATCH"
   }
  ],
  "as_of_recipe": "Load /why/{TICKER}.json for history_url and history_manifest_url. Use ONLY the COMPLETE history file whose build_id, SHA-256, byte count and object count match the manifest. Filter available_as_of <= D after normalizing timestamps to UTC; a date-only D means 23:59:59.999999 UTC. Do not substitute filing_date or generated. A capped PREVIEW returns INCOMPLETE unless returned equals total_available; it cannot establish zero historical evidence. D outside corpus_start/corpus_end returns OUT_OF_RANGE. Classification at D uses the label_history entry with the maximum eligible date, not list order. Before that ribbon, use yuclaw replay TICKER --date D on a research backend.",

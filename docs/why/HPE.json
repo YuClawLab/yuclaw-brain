@@ -1,34 +1,54 @@
 {
  "ticker": "HPE",
- "generated": "2026-12-18T00:02:03.849272+00:00",
+ "generated": "2026-12-19T00:01:13.782723+00:00",
  "label": "WATCH",
- "score": 0.097,
+ "score": 0.075,
  "threshold_band": {
   "floor": 0.0,
   "ceiling": 0.2
  },
  "components": {
-  "c1": 0.0625,
+  "c1": 0.242,
   "c2": 0.0,
-  "c3": 0.80831873,
+  "c3": 0.48011371,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": -0.42985642,
-  "c7": 0.06365364,
+  "c6": -0.46211717,
+  "c7": 0.088038824,
   "c8": 0.0,
   "c9": -0.26666668
  },
  "evidence_coverage": {
-  "ecs": 91,
-  "events_90d": 30,
-  "recency_days": 3.1,
+  "ecs": 94,
+  "events_90d": 32,
+  "recency_days": 0.1,
   "substrate_active": 1,
   "type_diversity": 3,
-  "as_of": "2026-12-18T00:01:53.316478+00:00",
-  "source_sha256": "211f825c30daf8f9850c4a5fba463d2b22a71adf3954e1db8f552d65c44a52a0",
+  "as_of": "2026-12-19T00:01:03.091617+00:00",
+  "source_sha256": "e210e5eea652134c379bcec333c33910b45bae6bdd432f7fbdba74079067671e",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "HPE",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-18",
+   "accession_number": "0001560849-26-000022",
+   "excerpt": "rahim rami S 4272 shares @ $47.10 on 2026-12-17 ($201,230)",
+   "source_hash": "b98443814d763719581f08aedda439bcfed923ae91c7a03da1789df21cb27f66",
+   "available_as_of": "2026-12-18T14:14:30.472738-07:00",
+   "protocol_id": null
+  },
+  {
+   "ticker": "HPE",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-18",
+   "accession_number": "0001560849-26-000022",
+   "excerpt": "rahim rami S 21283 shares @ $47.10 on 2026-12-17 ($1,002,525)",
+   "source_hash": "13a887836f49b897badd8c8f377d7f0f235b9dd57a0e402fdde2b167b41fe478",
+   "available_as_of": "2026-12-18T14:14:30.472738-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "HPE",
    "evidence_type": "INSIDER_SELL",
@@ -575,20 +595,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.7065,
-  "reconstructed_score": 0.0969659977156268,
-  "stored_score": 0.097,
+  "reconstructed_score": 0.07504087304164747,
+  "stored_score": 0.075,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": 0.0625,
+    "score": 0.242,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.15286624203821655,
-    "contribution": 0.009554140127388535,
+    "contribution": 0.03699363057324841,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -605,14 +625,14 @@
    },
    {
     "id": "c3",
-    "score": 0.8083187531094121,
+    "score": 0.48011370702133943,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
     "effective_weight": 0.13588110403397027,
-    "contribution": 0.10983524458386916,
+    "contribution": 0.06523838057190175,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -641,26 +661,26 @@
    },
    {
     "id": "c6",
-    "score": -0.42985640967580496,
+    "score": -0.46211715726000974,
     "confidence": 1.0,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.18,
     "effective_weight": 0.25477707006369427,
-    "contribution": -0.10951755660530063,
+    "contribution": -0.11773685535286872,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": 0.06365364162565018,
+    "score": 0.0880388257001045,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
     "effective_weight": 0.14154281670205238,
-    "contribution": 0.009009715729037535,
+    "contribution": 0.01246126336873383,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -691,17 +711,17 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-18T17:02:04.183066-07:00",
-  "window_end_inclusive": "2026-12-17T17:02:04.183066-07:00",
-  "event_objects": 30,
-  "distinct_accessions": 19,
+  "window_start_exclusive": "2026-09-19T17:01:14.140936-07:00",
+  "window_end_inclusive": "2026-12-18T17:01:14.140936-07:00",
+  "event_objects": 32,
+  "distinct_accessions": 20,
   "objects_without_accession": 0,
   "by_event_type": {
-   "INSIDER_SELL": 27,
+   "INSIDER_SELL": 29,
    "M_AND_A_ANNOUNCE": 1,
    "OTHER_MATERIAL": 2
   },
-  "largest_type_share": 0.9,
+  "largest_type_share": 0.90625,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -709,21 +729,21 @@
  "evidence_objects_collection": {
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for HPE in the declared corpus",
-  "returned": 54,
-  "total_available": 54,
+  "returned": 56,
+  "total_available": 56,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-03-18T14:40:49-06:00",
-  "newest_returned_available_as_of": "2026-12-14T14:22:30.184441-07:00",
-  "build_id": "why-2026-12-18T000203",
+  "newest_returned_available_as_of": "2026-12-18T14:14:30.472738-07:00",
+  "build_id": "why-2026-12-19T000113",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-17T17:02:04.183066-07:00",
+  "corpus_end": "2026-12-18T17:01:14.140936-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/HPE.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-18T000203",
+ "build_id": "why-2026-12-19T000113",
  "corrections": [
   {
    "original": {
@@ -777,6 +797,10 @@
   }
  ],
  "label_history": [
+  {
+   "date": "2026-12-18",
+   "label": "WATCH"
+  },
   {
    "date": "2026-12-17",
    "label": "WATCH"
@@ -891,10 +915,6 @@
   },
   {
    "date": "2026-11-09",
-   "label": "WATCH"
-  },
-  {
-   "date": "2026-11-06",
    "label": "WATCH"
   }
  ],
