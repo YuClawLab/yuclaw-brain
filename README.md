@@ -7,98 +7,230 @@
   </picture>
 </p>
 
-<!-- MISSION-VISION-CANONICAL:BEGIN -->
-<h1 align="center">YUCLAW</h1>
+<h1 align="center">YUCLAW 10.0.0</h1>
 
 <p align="center">
-<b>Evidence-First Financial AI</b><br>
-The Science Trust Layer for Financial AI.
+  <strong>Evidence-First Financial AI</strong><br>
+  A local research workbench for cash flow, financing and source verification.<br>
+  English · <a href="https://github.com/YuClawLab/yuclaw-brain/blob/main/guides/v10/FR.md" lang="fr">Français</a> · Built in Canada
 </p>
 
-<h2 align="center">Evidence before answers.</h2>
+<p align="center">
+  <a href="https://pypi.org/project/yuclaw/10.0.0/"><img alt="PyPI version" src="https://img.shields.io/pypi/v/yuclaw"></a>
+  <a href="https://pypi.org/project/yuclaw/10.0.0/"><img alt="Python 3.10 or newer" src="https://img.shields.io/badge/Python-3.10%2B-blue"></a>
+  <a href="https://github.com/YuClawLab/yuclaw-brain/blob/main/LICENSE"><img alt="Apache License 2.0" src="https://img.shields.io/badge/License-Apache--2.0-green"></a>
+</p>
 
-> Financial AI normally gives you an answer.
->
-> **YUCLAW gives you the evidence** — what was known, when it was known, what it can support, what it cannot, and whether the conclusion survived.
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#47-research-functions">47 functions</a> ·
+  <a href="#ai-protection">AI Protection</a> ·
+  <a href="https://yuclaw.ca/">Public research</a> ·
+  <a href="https://github.com/YuClawLab/yuclaw-brain/releases/tag/v10.0.0">Release notes</a>
+</p>
 
-### Mission
+**Version 10** brings payment schedules, financing plans, dilution and source review into one local workspace. Analysts can compare scenarios and write a bilingual brief. Developers can use the CLI, REST API and MCP tools to trace published results back to their evidence.
 
-**Make financial AI accountable to evidence.**
+## Can a company make its next payment?
 
-- **Trace every claim** to the filing it came from.
-- **Lock every method** before the data arrives.
-- **State every conclusion’s limits.**
-- **Keep every result** — including the ones we wished had come out differently.
+A company owes **CAD 10,000** today. It has **CAD 4,000** available and expects **CAD 6,000** before the day ends. Assume it has no credit line or grace period. Does the payment clear?
 
-A public, hash-linked record, built to be recomputed by anyone.
+| In this fictional case | Cash at the deadline | Conclusion |
+|---|---:|---|
+| The receipt clears before payment | CAD 10,000 | The company can pay in full. |
+| The receipt clears after payment | CAD 4,000 | The company is short CAD 6,000 when payment is due. |
+| Posting order is unknown | CAD 4,000 or CAD 10,000 | Check the posting order before drawing a conclusion. |
 
-### Vision
+The daily totals are identical. **The posting order changes the answer.** Trace the expected receipt to its source, then check the posting time and any restrictions on the funds. If the source gives only a date, keep both scenarios in the brief and flag the posting time as an open question.
 
-**Become the Science Trust Layer for Financial AI.**
+## Quick start
 
-The evidence infrastructure that AI systems, researchers, and institutions use to decide what deserves to be believed.
+Use the [public site](https://yuclaw.ca/) to explore published research without installing anything. To work with your own scenarios, install the local workbench. The example below uses Python 3.12, a new directory and fictional data on macOS or Linux.
 
-### How we work
-
-| Principle | Practice |
-| :--- | :--- |
-| **We don’t ask you to trust us.** | We give you the hash. |
-| **We don’t predict.** | We register, compute once, and disclose. |
-| **We don’t hide the days we were wrong.** | We chain them. |
-
-### What you get
-
-| For | What you get |
-| :--- | :--- |
-| **Analysts** | The evidence behind every label, and the label’s limits. |
-| **Builders** | Machine-readable receipts — passports, endpoints, and a registry you can walk line by line. |
-| **Institutions** | A record that can be audited without asking us. |
-
----
-
-> *Statistics is one instrument. Evidence is the foundation. Science is the discipline.*
->
-> *AI is the market. Trust is the product. Accountability is the mission.*
-
-<p align="center">🍁 <b>Built in Canada</b></p>
-<!-- MISSION-VISION-CANONICAL:END -->
-
-<div align="center">
-
-<!-- REPLICATION-SENTENCE-CANONICAL BEGIN -->
-Designed for reproduction from published artifacts. One affiliated external-machine reproduction recorded; unaffiliated replications: 0.
-<!-- REPLICATION-SENTENCE-CANONICAL END -->
-
-![PyPI](https://img.shields.io/pypi/v/yuclaw)
-![License Apache--2.0](https://img.shields.io/badge/License-Apache--2.0-green)
-![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue)
-![Ledger git-anchored](https://img.shields.io/badge/Ledger-git--anchored-blue)
-
-</div>
-
-## YUCLAW 10.0.0 • Can a company make its next payment?
-
-Start with a cash question. Trace the figures to a dated source, check which cash can be used and compare financing scenarios. Keep the evidence, assumptions and open questions together in English or French.
-
-[Get started in English](https://github.com/YuClawLab/yuclaw-brain/blob/main/guides/v10/README.md) · [Guide en français](https://github.com/YuClawLab/yuclaw-brain/blob/main/guides/v10/FR.md) · [Version 10 downloads](https://github.com/YuClawLab/yuclaw-brain/releases/tag/v10.0.0)
-
-For the new local workbench, install the version 10 wheel in a separate environment and start with fictional data. Read the platform and recovery limits before opening a workspace. The CLI examples below also cover earlier research tools.
-
-**First touch — install, ask for help, check a claim, reproduce the Lab** (expected exit code in the comment):
-
-```bash
-pip install yuclaw                                              # installs the CLI
-yuclaw --help                                                   # command list with one-line descriptions · exit 0
-yuclaw check-claim --text "NVDA reported an insider sale in May 2026"   # Evidence Passport JSON · exit 0
-yuclaw check-claim --ticker NVDA --accession 0001045810-26-000019       # passport for one cited filing · exit 0
-yuclaw check-claim --accession 0001045810-26-000019            # accession alone: unique → same passport · exit 0
-                                                               # (ambiguous accession → exit 2 with the candidate tickers)
-yuclaw replay-lab                                              # rebuilds every published Lab statistic · exit 0 = reproduced
+```sh
+python3.12 -m venv .yuclaw-10
+. .yuclaw-10/bin/activate
+python -m pip install "yuclaw==10.0.0"
+python -I -m v9.delta installed
 ```
 
-Exit-code contract for every command: 0 = success · 1 = ran, negative result (e.g. a
-replay mismatch) · 2 = usage or validation error · 3 = environment unsupported. The
-transcript below is generated from the release-candidate wheel and regenerated every release:
+Confirm the installed version is **10.0.0**. The Python module keeps its earlier name, `v9.delta`, for compatibility. A PyPI install can leave the wheel digest blank. To check the exact file, follow the [wheel verification steps](https://github.com/YuClawLab/yuclaw-brain/blob/main/guides/v10/README.md#install-in-a-separate-environment).
+
+```sh
+python -I -m v9.delta practice-init ./yuclaw-practice \
+  --question-journey --action-sources --financing --funding
+python -I -m v9.delta start ./yuclaw-practice --port 0 --profile private
+```
+
+If a step fails, stop and review the diagnostic. Otherwise, open the local address printed in the terminal. Stop the server with **Ctrl+C**.
+
+**Try the included example.** Open **ZZ Fixture Co** (`ZZFX`) and find question `ZZFX-T1`. Follow the citations for the USD 30 payment and USD 4 service fee. With USD 40 in opening cash and no other flows, you should be able to account for the remaining USD 6. Switch to French and compare the same figures with the original quotations.
+
+| Version 10 documentation | English | Français |
+|---|---|---|
+| Installation and first case | [Getting started](https://github.com/YuClawLab/yuclaw-brain/blob/main/guides/v10/README.md) | [Guide de démarrage](https://github.com/YuClawLab/yuclaw-brain/blob/main/guides/v10/FR.md) |
+| Complete function reference | [47 functions](https://github.com/YuClawLab/yuclaw-brain/blob/main/guides/v10/FUNCTIONS.md) | [47 fonctions](https://github.com/YuClawLab/yuclaw-brain/blob/main/guides/v10/FONCTIONS.md) |
+
+## AI Protection
+
+Open **AI Protection** (*Protection IA*) before using real documents. The page distinguishes the settings you requested from the controls active in this session.
+
+| Check | What to look for |
+|---|---|
+| Active profile | Confirm which restrictions the operating system applied. A local browser address alone cannot establish isolation. |
+| Network access | Check whether the workbench permits a document fetch or a model request before proceeding. |
+| Document reader | Check the reader available on this machine. A saved check describes an earlier run. |
+| Proposed changes | Inspect the source quotation, value and unit. Review the exact change before confirming it. |
+
+If the private profile or protected reader cannot start, keep the safeguards enabled and review the diagnostic. Platform coverage varies. See [verification and limits](#verification-and-limits) before working with sensitive material.
+
+## 47 research functions
+
+Expand a group to see what each function does. The entries follow the order of the [v10 reference](https://github.com/YuClawLab/yuclaw-brain/blob/main/guides/v10/FUNCTIONS.md). Availability depends on the platform, source format and evidence in the workspace.
+
+<details>
+<summary><strong>01–09 · Check AI controls and review risk</strong></summary>
+
+| # | Function | What you can check |
+|---:|---|---|
+| 01 | AI Protection | Compare the requested profile with the live restrictions and the last reader check. |
+| 02 | Research controls | See whether a fetch or model call is permitted. |
+| 03 | Proposed facts | Check an extracted value against its quotation and meaning before accepting it. |
+| 04 | Preview and confirmation | Confirm a specific action, workspace and revision. A changed amount requires a new preview. |
+| 05 | Source support | Find conclusions that lose support when a source changes. |
+| 06 | Private error messages | See what failed and whether anything was saved. Typed values stay out of links and diagnostics. |
+| 07 | Project risk signals | Trace a potential shortfall to an obligation, period and assumption. |
+| 08 | Company risk summary | Distinguish a confirmed shortfall from a risk that depends on an unresolved condition. |
+| 09 | Research priorities | Identify which missing fact could change the answer and where to look for it. |
+
+</details>
+
+<details>
+<summary><strong>10–22 · Trace cash, compare financing and test scenarios</strong></summary>
+
+| # | Function | What you can check |
+|---:|---|---|
+| 10 | Payment calendar | Find the first payment that cannot be covered on time and inspect same-day timing. |
+| 11 | Restricted cash | Check eligible uses, entities, dates and currencies for each balance. |
+| 12 | Dated funding plans | Separate commitments, conditional draws, funded principal, repayments and interest. |
+| 13 | Financing alternatives | Compare two plans over the same period and isolate the assumption that changes the result. |
+| 14 | Guided cash questions | Save the question, dates and assumptions alongside the answer and its conditions. |
+| 15 | Cash allocation | Trace which funds cover an obligation and how much remains available or unpaid. |
+| 16 | Currency and exchange rates | Check the rate and date. An unknown rate alone cannot establish a shortfall. |
+| 17 | Conversion and redemption | Compare cash obligations and share counts under each alternative. |
+| 18 | Cash per diluted share | Reconcile gross cash, payments and net cash. A missing or zero denominator leaves the ratio blank. |
+| 19 | Stress tests | Inspect a failing case and the range of assumptions searched. |
+| 20 | Recovery options | Compare the smallest tested combinations that restore payment, including ties. |
+| 21 | Required changes | Identify a change that restores payment and check the bounds of a two-receipt search. |
+| 22 | Sensitivity | Compare tested values on either side of the point where the answer changes. |
+
+</details>
+
+<details>
+<summary><strong>23–35 · Verify documents, follow revisions and recover work</strong></summary>
+
+| # | Function | What you can check |
+|---:|---|---|
+| 23 | Source archive | Distinguish the event date, publication date, retrieval time and research cutoff. |
+| 24 | Document reader | Locate figures in tables, inline XBRL and supported PDFs. |
+| 25 | Cell citations | Check the issuer, period, currency, scale and sign of a cited cell. |
+| 26 | Answer evidence | Follow a result back to the inputs, assumptions and calculations behind it. |
+| 27 | Reconciliation | Bridge reporting periods and retain conflicting figures for review. |
+| 28 | Events and listings | Match corporate events to the issuer, listing and effective date. |
+| 29 | Change inbox | Review proposed source links before accepting them. |
+| 30 | Revision impact | Preview the fields and drafts affected by a revised source. |
+| 31 | Correction history | Trace a challenge, the supporting evidence and the resulting correction. |
+| 32 | Research projects | Save and reopen a question with its sources, assumptions and revision. |
+| 33 | Checkpoints and forks | Compare saved states and isolate changes made in a separate branch of the project. |
+| 34 | Batch changes | Preview edits, identify conflicts and check recovery after interruption. |
+| 35 | History recovery | Restore a backup or confirm a fresh history. Check whether an older version can read the workspace. |
+
+</details>
+
+<details>
+<summary><strong>36–47 · Write briefs, compare Canadian ETFs, review workbooks and verify packages</strong></summary>
+
+| # | Function | What you can check |
+|---:|---|---|
+| 36 | Research briefs | Keep the cutoff, sources, assumptions and open questions together in English or French. |
+| 37 | Comparison board | Pin observations side by side while preserving units and missing values. |
+| 38 | Review workspace | Find decisions that need human judgment and record the reasons for each outcome. |
+| 39 | Canadian companies | Check the listing date, share class and trading currency. |
+| 40 | Canadian ETF comparisons | Align fee periods, currency, price and net asset value before comparing funds. |
+| 41 | ETF exposure | Estimate holdings overlap and indirect exposure with dated coverage and gaps. |
+| 42 | Funding workbooks | Export a plan and preview returned changes to editable and protected cells. |
+| 43 | Question workbooks | Trace mapped inputs in a template-1 model update while preserving the original file. |
+| 44 | Scenario calculator | Enter amounts in the selected language and correct ambiguous values without losing the draft. |
+| 45 | Reference packages | Verify a received package and reproduce a supported result offline. |
+| 46 | Installation and identity | Identify the installed build by its digest and create a practice workspace. |
+| 47 | Language switch | Review the same revision in English or French while preserving quotations, names and values. |
+
+</details>
+
+## Verification and limits
+
+- **Platform coverage.** Testing is strongest on ARM64 Linux. Two Mac PDF checks, native Excel round trips, independent review and a user comprehension study remain open.
+- **How to read the results.** A date without a time can leave a cutoff unresolved. Missing exchange rates, fractional shares and incomplete holdings can change a comparison. Scenario searches cover only the ranges shown.
+- **Corrections.** You can inspect the record of a citation challenge. Some challenges require the command line.
+- **Upgrades.** Back up the workspace before opening it in v10. Older versions cannot read the new research history. To roll back, restore the earlier application with its matching backup and keep newer work separately. A refused start can write a diagnostic to the workspace.
+
+Current package version: `10.0.0` · [PyPI](https://pypi.org/project/yuclaw/10.0.0/) · [Release files and checksums](https://github.com/YuClawLab/yuclaw-brain/releases/tag/v10.0.0) · [Changelog](https://github.com/YuClawLab/yuclaw-brain/blob/main/CHANGELOG.md)
+
+## Public research and developer tools
+
+The [public research site](https://yuclaw.ca/) publishes dated evidence and validation results. The local workbench keeps your projects in a workspace you choose. Check the data dates on each page before comparing it with a saved case.
+
+| Task | Where to start |
+|---|---|
+| Inspect a filing or signal | [Today’s evidence](https://yuclaw.ca/todays_evidence.html) · [Forward tracking](https://yuclaw.ca/validation.html) · [Research ledger](https://github.com/YuClawLab/yuclaw-trust) |
+| Review a sector | [Semiconductors](https://yuclaw.ca/etf_evidence.html) · [Technology](https://yuclaw.ca/xlk_evidence.html) · [Canadian resources](https://yuclaw.ca/canada_resources.html) |
+| Reproduce a result | [Validation Lab](https://yuclaw.ca/validation_lab.html) · [Protocol registry](https://github.com/YuClawLab/yuclaw-brain/blob/main/registry/protocols.jsonl) · [Replication log](https://yuclaw.ca/replication.html) |
+| Assess the evidence | [Evidence Scoreboard](https://yuclaw.ca/evidence_scoreboard.html) · [Methodology](https://yuclaw.ca/methodology.html) · [Weekly note](https://yuclaw.ca/weekly_note.html) |
+| Build an integration | [API discovery](https://yuclaw.ca/capabilities.json) · [Evidence index](https://yuclaw.ca/evidence_index.json) · [MCP](https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/openclaw.md) · [AI builder guide](https://yuclaw.ca/for_ai_builders.html) |
+
+For developers, start with [architecture](https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/architecture.md), [machine-readable documentation](https://yuclaw.ca/llms.txt) and the [signal schema](https://yuclaw.ca/schemas/SignalSnapshot.v1.json). The MCP server exposes `why`, `memo`, `events`, `lens`, `universe`, `validation` and `verify`.
+
+### Check a claim from the command line
+
+After installation, use the bundled snapshot to inspect a sample filing. The result is an Evidence Passport. Look at the matched evidence, time period and support limits before citing it.
+
+```sh
+YUCLAW_CORPUS=snapshot yuclaw check-claim --ticker NVDA --accession 0001045810-26-000019
+```
+
+For a local replay, run `yuclaw replay-lab docs/replay/lab_replay_bundle.json` from the repository root. The dated transcript below uses a specific bundle. A later refresh can change the results. To cite a packet, use its `CITATION.txt` and the event IDs in the accompanying CSV files.
+
+<details>
+<summary><strong>CLI examples and exit codes</strong></summary>
+
+Some commands need a [local research backend](https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/v4/backend_setup.md).
+
+```bash
+yuclaw --help                      # Command list with one-line descriptions (also -h, help)
+yuclaw why TICKER                  # Composite signal + ranked evidence w/ SEC source URLs
+yuclaw check-claim --text "..."    # Evidence Passport — deterministic claim check (also --ticker/--type/--date-range/--accession)
+yuclaw replay TICKER --date DATE   # Point-in-time signal at end of date
+yuclaw replay-lab                  # Reproduce the Validation Lab from the public bundle
+yuclaw validation                  # In-sample event validation + forward tracking ledger
+yuclaw events --ticker SU --since 2026-05-01   # Accepted-events export (derived data only)
+yuclaw lens canada --lens XEG      # Lens summary-card data as JSON (same numbers the page renders)
+yuclaw export --lens GDX --format csv          # Lens events export; --page builds the evidence packet
+yuclaw memo --ticker SU --days 30  # Evidence memo — grounded, citation-verified, linted (docs/usage.md)
+yuclaw verify TICKER --date DATE   # Verified Research Ledger integrity check
+```
+
+See [worked examples](https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/usage.md) and the [five-minute tour](https://yuclaw.ca/tour.html).
+
+**Public signal vocabulary:** `STRONG_BULLISH`, `BULLISH`, `NEUTRAL`, `WATCH`,
+`WEAKENING`, `NEGATIVE_EVENT`, `BEARISH_WATCH`, `RISK_ALERT`.
+There is no `SELL` or `SHORT` label — these are research classifications, not trade directions.
+
+Exit codes are `0` for success, `1` for a negative result, `2` for a usage or validation error and `3` for an unsupported environment. These codes apply to the `yuclaw` CLI.
+
+</details>
+
+<details>
+<summary><strong>Recorded output from YUCLAW 10.0.0</strong></summary>
 
 <!-- CLI-TRANSCRIPT BEGIN -->
 Transcript produced from the release-candidate wheel `yuclaw-10.0.0-py3-none-any.whl` (yuclaw 10.0.0, Python 3.12) by `tools/cli_transcript.py`; the `replay-lab` run uses the documented local-bundle path. Every command ran with `YUCLAW_CORPUS=snapshot`: `check-claim` answers from the corpus snapshot bundled in the wheel and never looks for a research node (without that setting, a host that reaches a research node answers from it and its passport has no `corpus` block). No date: release verification compares this block byte-for-byte with a fresh transcript of the final artifact, made the same way.
@@ -208,298 +340,14 @@ Ledger repo: https://github.com/YuClawLab/yuclaw-trust @ 1fe93268f070
 ```
 <!-- CLI-TRANSCRIPT END -->
 
-Protocol chain (statistics locked BEFORE computation, tamper-evident):
-`curl -sO https://raw.githubusercontent.com/YuClawLab/yuclaw-brain/main/registry/protocols.jsonl` ·
-full clean-environment replication: `make replicate`.
+</details>
 
-**[How we compare →](COMPARISON.md)** · **[Take the 5-minute tour →](https://yuclaw.ca/tour.html)**
+<details>
+<summary><strong>Research methods and historical limitations</strong></summary>
 
-**What you'll find inside:** the baseline test our own composite lost at current
-sample sizes — published under the pre-registered protocol · a label-calibration
-panel that says "directional meaning not yet demonstrated" · retired hypotheses
-preserved with their grounds · 500+ filings shown to be 3 evidence stories ·
-robustness grids that print where results break.
+Forward tracking began on May 20, 2026. Read the observation count and uncertainty beside each result. The in-sample series was reconstructed after the fact. An outage from June 26 through July 3, 2026 left price-derived inputs at June 25 closing values while snapshots continued. Those historical records remain unchanged.
 
-**Research and education only — not investment advice.** Signal labels are
-research classifications, not buy/sell recommendations.
-
-<div align="center">
-
-[Live site (yuclaw.ca)](https://yuclaw.ca) ·
-[Validation Lab](https://yuclaw.ca/validation_lab.html) ·
-[SMH Evidence Lens](https://yuclaw.ca/etf_evidence.html) ·
-[XLK Evidence Lens](https://yuclaw.ca/xlk_evidence.html) ·
-[Canada Resources](https://yuclaw.ca/canada_resources.html) ·
-[Forward Tracking](https://yuclaw.ca/validation.html) ·
-[📖 User Guide (v8 · 8.0.1, EN)](https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/guide/v8/YUCLAW-v8-User-Guide-EN.md) ·
-[📖 Guide utilisateur (v8 · 8.0.1, FR)](https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/guide/v8/YUCLAW-v8-User-Guide-FR.md) ·
-[📖 Current guide (v8)](https://github.com/YuClawLab/yuclaw-brain/blob/main/v8/workbench/resources/OPERATOR_GUIDE.md) ·
-[Earlier PDF guide (version 5 era, historical)](https://yuclaw.ca/YUCLAW_User_Guide.pdf) ·
-[Guide PDF antérieur (FR, historique)](https://yuclaw.ca/YUCLAW_Guide_Utilisateur_FR.pdf) ·
-[Weekly Note](https://yuclaw.ca/weekly_note.html) ·
-[For AI agents → llms.txt](https://yuclaw.ca/llms.txt) ·
-[**⚠️ Disclaimer**](#%EF%B8%8F-disclaimer) ·
-[PyPI](https://pypi.org/project/yuclaw)
-
-</div>
-
-> [!IMPORTANT]
-> **Research and education only — not investment advice.** Signal labels are research
-> classifications, not buy/sell recommendations. Hypothetical research; past results do
-> not predict future performance.
-
----
-
-## v8 — the local workbench and its four modules
-
-`yuclaw.ca` is the **research-content site**. The v8 **workbench** is a different thing: an application that runs **on your own
-computer** — it binds `127.0.0.1` only, your data stays in the workspace folder you name, there is no hosted service and no account.
-It traces one financial commitment from an exact source passage through a **typed, frozen claim**, its revisions, exact calculation,
-history and review to an **export that a fresh workspace re-verifies**. Four modules work on the same records:
-
-| Module | In plain words |
-|---|---|
-| **SHD** — Distillation Shield | Protected evidence intake: a bundle is admitted only with another administrator's signed approval for its exact bytes, and it is parsed inside a restricted worker. |
-| **EVO** — Evolution Evidence Audit | Records what changed in an AI system (model, code, tools, memory, data, runtime, grader, evaluation data) and decides which earlier evidence still applies. |
-| **COM** — Research Commons Guard | A fair, bounded review queue: one task per duplicate group, admission limits, review budgets, disputes kept. |
-| **PRC** — Independent Practice | Attempt first, then compare: one preserved attempt before the comparison opens; assistance and exposure are declared, not hidden. |
-
-```bash
-pip install yuclaw
-yuclaw workbench selftest                                  # checks this installation in a temporary fictional workspace (no test tools needed)
-yuclaw workbench principals init --workspace ~/yuclaw-ws   # optional: roles for the four modules; prints the first administrator's credential once
-yuclaw workbench serve --workspace ~/yuclaw-ws             # then open http://127.0.0.1:8765   (Ctrl-C stops it)
-yuclaw workbench guide                                     # the full guide, from the package (the same text as the link below)
-```
-
-In the browser: load a fictional example on the Workspace page, follow its seven steps, build the export, then verify it in a second,
-fresh workspace ([current guide](https://github.com/YuClawLab/yuclaw-brain/blob/main/v8/workbench/resources/OPERATOR_GUIDE.md); full manuals: [User Guide (EN)](https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/guide/v8/YUCLAW-v8-User-Guide-EN.md) · [Guide utilisateur (FR)](https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/guide/v8/YUCLAW-v8-User-Guide-FR.md)). `python -m v8.workbench …` is the same program.
-
-**Status: experimental, local, owner-operated.** Including the modules activates nothing — no role, approval, budget or study exists
-until you set one up. Protected SHD admission needs **Linux with Landlock**; on macOS, Windows or a kernel without it that one route
-stays closed and everything else works. No independent security review has been performed, and there has been no user study: human
-benefit is PENDING. What has and has not been demonstrated is on the [evidence scoreboard](https://yuclaw.ca/evidence_scoreboard.html),
-under its own as-of time.
-
-## v9 — research briefs with traceable AI assistance
-
-A **brief** is research text whose individual sentences can be inspected for the exact source passage, the frozen v8 claim
-version and the registered calculation they rest on, how the text was produced, what changed since, and which checks could
-or could not be run. It runs locally beside the v8 workbench; the complete journey needs no API key, model download or hosted
-service. Five independent answers per statement — byte integrity, recorded origin, issuer trust, substantive support, time
-scope — are never merged into a score. Introduced in 9.0.0 (see the CHANGELOG for the release state).
-
-```bash
-yuclaw workbench brief example --workspace ~/yuclaw-workspaces/research   # fictional fixture → the acceptance brief (EN; --lang fr)
-yuclaw workbench brief show --workspace ~/yuclaw-workspaces/research --brief brf-… --statement 3
-yuclaw workbench brief export --workspace ~/yuclaw-workspaces/research --brief brf-…
-yuclaw workbench brief verify ~/yuclaw-workspaces/research/exports/bpk-….zip --workspace ~/yuclaw-workspaces/fresh
-yuclaw workbench brief guide --lang fr                                     # packaged quick start, both languages
-```
-
-Guides, schema reference and migration note: [docs/guide/v9/](docs/guide/v9/README.md). Deferred, not in 9.0: live provider
-generation/detection connectors, a local entropy-controlled sampler, detector calibration campaigns. Detector reports can be
-imported and inspected; NOT_DETECTED never proves human authorship, and no detector score is a percentage of AI-written text.
-
-## v7 — check → reproduce → challenge → document use (outsider verification, offline)
-
-Everything below runs without an account or a hosted service. The outputs below were recorded on the 7.0.0 candidate checkout (operator runs; **not** outsider receipts); the commands are unchanged since, and the manifest digest is different for every later tree.
-
-```
-$ yuclaw packet build ./yuclaw-packet --source <checkout>
-[packet] built ./yuclaw-packet: 10 files, source <sha>; verify with: yuclaw packet verify ./yuclaw-packet
-$ yuclaw packet verify ./yuclaw-packet
-[packet] SUCCESS — manifest b89617e9735ecd5d…; exact bytes verified and published Lab statistics/ledger roots reproduced from the frozen bundle; not an outsider receipt, not a research interpretation
-$ # after one byte of an artifact is changed:
-[packet] MISMATCH — manifest b89617e9735ecd5d…; first discrepancy: byte mismatch at docs/capabilities.json: expected 96beff4fa51b4f91…/3341 B, observed 4c2a56369d42a623…/3341 B
-```
-
-- `yuclaw check-claim …` now returns `support_limits` — source match, temporal eligibility, replay status and `research_interpretation: NONE` — plus an explicit unsupported-conclusion sentence ("a coverage statement, not a finding that the claim is false").
-- `yuclaw challenge --store <private> create …` records a challenge bound to an exact artifact (type, sha256, byte length) and a claim id; a `RESOLVED` disposition must name a tested **revised** artifact and never erases the original finding.
-- `yuclaw decision --store <private> record …` records a research decision (investigate further / discard / request evidence) bound to a packet manifest digest; export needs explicit permission.
-- `yuclaw receipts --store <private> …` imports an attempt, verifies artifact bytes, records a designated review and derives counts. Primary counts are **qualified attempts** (failed and inconclusive retained); successful attempts are reported separately; package evidence (wheel, sdist) is separate from site checks; program-wide exact-artifact evidence is separate from a release's exact-target evidence (bound to an independently supplied target manifest, UNBOUND until then). A submission can describe an outcome; it cannot award itself qualification. `yuclaw receipts --store <private> explain <receipt id>` answers "why did this count / not count?" with reason codes; `yuclaw receipts --store <private> history a.json b.json` compares two published scoreboard snapshots (additions, supersessions rendered CORRECTED in their original window, disposition changes, per-window and absolute movement).
-- The **Evidence Scoreboard** (`evidence_scoreboard.html`, `/receipts/scoreboard.json`, REST `/v1/receipts/scoreboard`, MCP `get_evidence_scoreboard`) shows witnesses, pilots, replications, audits, refusals, packet uses and challenges with their counting definitions. Zero and pending are real states; no trust score is computed. Registration of the receipt program is pending (owner decision), so counts are unwindowed.
-
-## Why this is different
-
-- **Statistics are registered before they are computed.** Every published
-  statistic names its protocol in a hash-chained, append-only registry
-  ([registry/protocols.jsonl](registry/protocols.jsonl)); estimator changes
-  are supersessions, never edits. Check the chain yourself:
-
-  ```bash
-  python3 - <<'EOF'
-  import sys; sys.path.insert(0, 'tools')
-  from yuclaw_protocol_registry import Registry
-  Registry('registry/protocols.jsonl').verify_chain(); print('chain OK')
-  EOF
-  ```
-
-- **Self-audits publish as measured.** A pre-registered champion-challenger
-  test found a persistence baseline ahead of our own composite at the primary
-  horizon — that table is on the [Lab page](https://yuclaw.ca/validation_lab.html),
-  not in a drawer. The label-calibration panel prints where labels carry no
-  demonstrated directional meaning.
-- **Lenses pass a published admission standard or they don't ship.** The XLK
-  lens is live because it passed the same admission standard the SMH lens
-  registered; verdicts and their reasons print on each page.
-- **The evidence layer is machine-readable.** [llms.txt](https://yuclaw.ca/llms.txt)
-  and [evidence_index.json](https://yuclaw.ca/evidence_index.json) give AI
-  agents stable URLs for every page, packet, and protocol.
-
----
-
-## What YUCLAW does
-
-- **Every signal traces to a filing.** Each composite score decomposes into nine
-  components, and every evidence event links to the SEC document it was
-  extracted from — checked against the source text before any signal sees it.
-- **Every snapshot is hashed to a public, tamper-evident ledger — git-anchored,
-  never edited.** Daily signal sets are content-hashed and committed to
-  [yuclaw-trust](https://github.com/YuClawLab/yuclaw-trust) before pages
-  publish. Outages are disclosed, never backfilled.
-- **Every Lab chart is reproducible bit-for-bit.** `yuclaw replay-lab` (or a
-  standalone stdlib script) rebuilds the cohorts, recomputes every statistic,
-  and re-derives every ledger hash root from published derived data.
-
----
-
-## Sixty seconds
-
-```bash
-pip install yuclaw
-yuclaw demo                        # 3-minute guided journey — works offline, zero config
-yuclaw why AMD --as-of 2026-05-20  # bundled offline signal, no backend needed
-```
-
-Live signals for **all** tickers need the local backend
-([docs/v4/backend_setup.md](docs/v4/backend_setup.md)); the published-data
-commands work anywhere with no backend. The most recent recorded external-machine
-replication (see the [Replication Log](https://yuclaw.ca/replication.html)) ran
-`replay-lab` from a fresh venv with nothing but `pip install yuclaw` and reproduced
-**74 daily ledger roots exactly plus one anchored-subset day (6,165 leaf hashes
-recomputed)** and every published statistic, exit 0. It exits non-zero on any
-mismatch.
-
----
-
-## Release artifacts and earlier milestones
-
-Current package version: `10.0.0` — the release notes, the frozen wheel and sdist
-SHA-256 hashes, and the shipped-object list live on the
-[GitHub Release for this version](https://github.com/YuClawLab/yuclaw-brain/releases/tag/v10.0.0)
-([all releases](https://github.com/YuClawLab/yuclaw-brain/releases) ·
-[CHANGELOG](CHANGELOG.md)). 7.0.0 adds the receipt engine, the offline verification packet, structured claim-support limits, local challenges and document-use receipts, and the Evidence Scoreboard. Scientific states are unchanged: Gate #15 stays MANUAL_REVIEW, Phase 6 N_eff stays PENDING, C6 stays DESCRIPTIVE, U350 stays shadow-only. Zero outsider receipts exist at release; the scoreboard shows that as a real zero.
-
-### Command surface
-
-```bash
-yuclaw --help                      # Command list with one-line descriptions (also -h, help)
-yuclaw why TICKER                  # Composite signal + ranked evidence w/ SEC source URLs
-yuclaw check-claim --text "..."    # Evidence Passport — deterministic claim check (also --ticker/--type/--date-range/--accession)
-yuclaw replay TICKER --date DATE   # Point-in-time signal at end of date
-yuclaw replay-lab                  # Reproduce the Validation Lab from the public bundle
-yuclaw validation                  # In-sample event validation + forward tracking ledger
-yuclaw events --ticker SU --since 2026-05-01   # Accepted-events export (derived data only)
-yuclaw lens canada --lens XEG      # Lens summary-card data as JSON (same numbers the page renders)
-yuclaw export --lens GDX --format csv          # Lens events export; --page builds the evidence packet
-yuclaw memo --ticker SU --days 30  # Evidence memo — grounded, citation-verified, linted (docs/usage.md)
-yuclaw verify TICKER --date DATE   # Verified Research Ledger integrity check
-```
-
-Worked examples with real output: [docs/usage.md](docs/usage.md).
-
-**Public signal vocabulary:** `STRONG_BULLISH`, `BULLISH`, `NEUTRAL`, `WATCH`,
-`WEAKENING`, `NEGATIVE_EVENT`, `BEARISH_WATCH`, `RISK_ALERT`.
-There is no `SELL` or `SHORT` label — these are research classifications, not trade directions.
-
----
-
-## How it works
-
-```
-SEC EDGAR (Form 4 / 8-K / 10-Q / 10-K / 6-K / 20-F / 40-F)
-  │
-  ▼ systemd poller (always-on, 5-min sweep)
-  ├──▶ Form 4 → deterministic XML parser (no LLM, zero GPU) → events table
-  ▼ prose-first text acquisition (exhibit / MD&A prose; XBRL cover fallback)
-  ▼ Llama 3.1 70B extraction + SourceLock Guard (checked against source text)
-  ▼ events table — the evidence layer
-  ▼ Layer-1 specialist swarm (10 specialists; risk channel kept SEPARATE from direction)
-  ▼ 9-component composite (C1..C9)
-  ▼ signal_snapshots (content-hashed)
-  ├──▶ Verified Research Ledger (git-anchored, public)
-  ├──▶ Forward Tracking Ledger (outcomes vs SPY at 1 / 5 / 20 days)
-  ├──▶ Live landing + Validation Lab pages (regenerated daily)
-  └──▶ SDK / REST / MCP server
-```
-
-**132-name coverage:** a 79-name scoring universe (equities + sector ETFs +
-broad ETFs + macro instruments) plus a 53-filer evidence tier (49 Canada Resources
-issuers + 4 SMH-lens foreign filers: ASML, NXPI, STM, TSM) — ingested and
-dashboarded, never scored; the boundary is machine-enforced.
-
-Deep dives: [system architecture, operations, hardware](docs/architecture.md) ·
-[OpenClaw / MCP integration](docs/openclaw.md) ·
-[methodology](docs/methodology/backfill.md).
-
----
-
-## Signal Validation Lab
-
-A decile-cohort event study of whether YUCLAW's composite score carries forward
-information — methodology reviewed by two senior finance/methodology academics, plus a structured multi-AI critique loop:
-
-- **Regenerated daily** after U.S. market close, freshness-stamped, with a
-  staleness alarm in the health monitor.
-- **Statistical rigor panel:** bootstrap confidence intervals, Newey–West and
-  clustered inference, market-model alpha, and a statistical power meter that
-  quantifies what the current n can and cannot detect.
-- **Statistics computed per-regime** (in-sample vs forward) and never blended
-  across the boundary.
-- **Reproduce this page:** `yuclaw replay-lab` or the standalone stdlib script.
-
-In the Lab's own words: *"No forward alpha has been statistically proven yet."*
-
-🔬 **Live:** [Signal Validation Lab](https://yuclaw.ca/validation_lab.html)
-· [Today's Evidence Digest](https://yuclaw.ca/todays_evidence.html)
-· [Independent Replication Log](https://yuclaw.ca/replication.html)
-· **Methodology:** [docs/methodology/validation_lab.md](docs/methodology/validation_lab.md)
-
-*Hypothetical research illustration — not investment advice, not performance advertising.*
-
----
-
-## Methodology & honest limitations
-
-Full methodology lives in [docs/methodology/backfill.md](docs/methodology/backfill.md).
-The honest limits, stated up front:
-
-- **The forward record is young.** Forward tracking began 2026-05-20; roughly
-  50 trading days of look-ahead-free history exist as of early August 2026 —
-  enough to display, not enough for statistical significance; the Lab's power
-  meter quantifies this.
-- **In-sample is replay reconstruction, not a live backtest.** The in-sample
-  panel was materialized after the fact by the replay engine; the canonical
-  look-ahead statement below says exactly what the extraction model could and
-  could not have seen, and why in-sample results stay systematically optimistic.
-- **C6 risk channel is partially confirmed.** Rareness confirmed OOS; the sign
-  question remains open — the first read under the registered v2 protocol
-  printed INCONCLUSIVE (2026-07-30) and accrual continues. The sign
-  confirmation is the gate for Layers 2–10, and it has not been met.
-- **C4 macro regime is temporarily frozen as of 2026-05-18** with a staleness
-  disclosure, pending macro-engine restoration. C1/C3/C5/C7 read live
-  `price_history`; C6/C8/C9 remain point-in-time exact.
-- **Jun 26 – Jul 3, 2026 outage — disclosed, not patched.** A network outage
-  froze price-derived inputs at Jun 25 closes while snapshots continued
-  point-in-time on-box. No snapshot or ledger row was retroactively edited.
-- **No table of headline % returns appears in this README.** Hit rates are
-  reported alongside their *n* on the
-  [live validation page](https://yuclaw.ca/validation.html); small-*n* panels
-  are tagged.
-
-**Look-ahead statement** — canonical text, byte-identical on every surface
-(README, methodology, Validation Lab page; checked by the copy-consistency gate):
+For the dated methods and limitations, see [backfill methodology](https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/methodology/backfill.md), the [Validation Lab protocol](https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/methodology/validation_lab.md) and the [comparison notes](https://github.com/YuClawLab/yuclaw-brain/blob/main/COMPARISON.md).
 
 <!-- LOOKAHEAD-CANONICAL BEGIN -->
 In-sample look-ahead statement. The in-sample replay rows (signal dates 2026-02-18
@@ -521,26 +369,153 @@ and educational only; the forward record (signal dates from 2026-05-20) is the
 look-ahead-free record.
 <!-- LOOKAHEAD-CANONICAL END -->
 
+</details>
+
+<!-- REPLICATION-SENTENCE-CANONICAL BEGIN -->
+Designed for reproduction from published artifacts. One affiliated external-machine reproduction recorded; unaffiliated replications: 0.
+<!-- REPLICATION-SENTENCE-CANONICAL END -->
+
+## Project and earlier versions
+
+<details>
+<summary><strong>Mission, vision and research principles</strong></summary>
+
+<!-- MISSION-VISION-CANONICAL:BEGIN -->
+<h1 align="center">YUCLAW</h1>
+
+<p align="center">
+<b>Evidence-First Financial AI</b><br>
+The Science Trust Layer for Financial AI.
+</p>
+
+<h2 align="center">Evidence before answers.</h2>
+
+> Financial AI normally gives you an answer.
+>
+> **YUCLAW gives you the evidence** — what was known, when it was known, what it can support, what it cannot, and whether the conclusion survived.
+
+### Mission
+
+**Make financial AI accountable to evidence.**
+
+- **Trace every claim** to the filing it came from.
+- **Lock every method** before the data arrives.
+- **State every conclusion’s limits.**
+- **Keep every result** — including the ones we wished had come out differently.
+
+A public, hash-linked record, built to be recomputed by anyone.
+
+### Vision
+
+**Become the Science Trust Layer for Financial AI.**
+
+The evidence infrastructure that AI systems, researchers, and institutions use to decide what deserves to be believed.
+
+### How we work
+
+| Principle | Practice |
+| :--- | :--- |
+| **We don’t ask you to trust us.** | We give you the hash. |
+| **We don’t predict.** | We register, compute once, and disclose. |
+| **We don’t hide the days we were wrong.** | We chain them. |
+
+### What you get
+
+| For | What you get |
+| :--- | :--- |
+| **Analysts** | The evidence behind every label, and the label’s limits. |
+| **Builders** | Machine-readable receipts — passports, endpoints, and a registry you can walk line by line. |
+| **Institutions** | A record that can be audited without asking us. |
+
 ---
 
-## Community
+> *Statistics is one instrument. Evidence is the foundation. Science is the discipline.*
+>
+> *AI is the market. Trust is the product. Accountability is the mission.*
 
-| | |
+<p align="center">🍁 <b>Built in Canada</b></p>
+<!-- MISSION-VISION-CANONICAL:END -->
+
+</details>
+
+<details>
+<summary><strong>Earlier workflows · local workbench, research briefs and verification packets</strong></summary>
+
+The [v8 manuals](https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/guide/v8/README.md) and [v9 brief guide](https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/guide/v9/README.md) cover earlier workflows. For historical command-line documentation, see the version 5 PDFs in [English](https://yuclaw.ca/YUCLAW_User_Guide.pdf) and [French](https://yuclaw.ca/YUCLAW_Guide_Utilisateur_FR.pdf).
+
+## v8 — the local workbench and its four modules
+
+`yuclaw.ca` is the **research-content site**. The v8 **workbench** runs **on your own
+computer** — it binds to `127.0.0.1` and uses a local workspace. For this workflow, there is no hosted service and no account.
+It traces one financial commitment from an exact source passage through a **typed, frozen claim**, its revisions, exact calculation,
+history and review to an **export that a fresh workspace re-verifies**. Four modules work on the same records:
+
+| Module | In plain words |
 |---|---|
-| **Live site** | [yuclaw.ca](https://yuclaw.ca) |
-| **Validation Lab** | [validation_lab.html](https://yuclaw.ca/validation_lab.html) |
-| **SMH Evidence Lens** | [etf_evidence.html](https://yuclaw.ca/etf_evidence.html) |
-| **XLK Evidence Lens** | [xlk_evidence.html](https://yuclaw.ca/xlk_evidence.html) |
-| **📖 User Guide · Guide utilisateur** | v8 (software 8.0.1, guide edition 1.1, 21 pages each): [English](https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/guide/v8/YUCLAW-v8-User-Guide-EN.md) ([PDF](https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/guide/v8/YUCLAW-v8-User-Guide-EN.pdf) · [DOCX](https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/guide/v8/YUCLAW-v8-User-Guide-EN.docx)) · [Français](https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/guide/v8/YUCLAW-v8-User-Guide-FR.md) ([PDF](https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/guide/v8/YUCLAW-v8-User-Guide-FR.pdf) · [DOCX](https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/guide/v8/YUCLAW-v8-User-Guide-FR.docx)) · [bilingual index](https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/guide/v8/README.md) |
-| **📖 Operator guide** | [Current guide (v8, English)](https://github.com/YuClawLab/yuclaw-brain/blob/main/v8/workbench/resources/OPERATOR_GUIDE.md) — also `yuclaw workbench guide` · earlier PDF guides (written for the version 5 command line, 12 pages, historical, not updated for v8): [EN](https://yuclaw.ca/YUCLAW_User_Guide.pdf) · [FR](https://yuclaw.ca/YUCLAW_Guide_Utilisateur_FR.pdf) |
-| **Twitter** | [@Vincenzhang2026](https://twitter.com/Vincenzhang2026) |
-| **GitHub** | [YuClawLab](https://github.com/YuClawLab) |
-| **PyPI** | [pypi.org/project/yuclaw](https://pypi.org/project/yuclaw) |
-| **Methodology** | [docs/methodology/backfill.md](docs/methodology/backfill.md) |
+| **SHD** — Distillation Shield | Protected evidence intake: a bundle is admitted only with another administrator's signed approval for its exact bytes, and it is parsed inside a restricted worker. |
+| **EVO** — Evolution Evidence Audit | Records what changed in an AI system (model, code, tools, memory, data, runtime, grader, evaluation data) and decides which earlier evidence still applies. |
+| **COM** — Research Commons Guard | A fair, bounded review queue: one task per duplicate group, admission limits, review budgets, disputes kept. |
+| **PRC** — Independent Practice | Attempt first, then compare: one preserved attempt before the comparison opens; assistance and exposure are declared, not hidden. |
 
----
+```bash
+pip install yuclaw
+yuclaw workbench selftest                                  # checks this installation in a temporary fictional workspace (no test tools needed)
+yuclaw workbench principals init --workspace ~/yuclaw-ws   # optional: roles for the four modules; prints the first administrator's credential once
+yuclaw workbench serve --workspace ~/yuclaw-ws             # then open http://127.0.0.1:8765   (Ctrl-C stops it)
+yuclaw workbench guide                                     # the full guide, from the package (the same text as the link below)
+```
 
-## ⚠️ Disclaimer
+In the browser: load a fictional example on the Workspace page, follow its seven steps, build the export, then verify it in a second,
+fresh workspace ([v8 operator guide](https://github.com/YuClawLab/yuclaw-brain/blob/main/v8/workbench/resources/OPERATOR_GUIDE.md); full manuals: [User Guide (EN)](https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/guide/v8/YUCLAW-v8-User-Guide-EN.md) · [Guide utilisateur (FR)](https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/guide/v8/YUCLAW-v8-User-Guide-FR.md)). `python -m v8.workbench …` is the same program.
+
+**Status: experimental, local, owner-operated.** Including the modules activates nothing — no role, approval, budget or study exists
+until you set one up. Protected SHD admission needs **Linux with Landlock**; on macOS, Windows or a kernel without it that one route
+stays closed. No independent security review has been performed, and there has been no user study: human
+benefit is PENDING. What has and has not been demonstrated is on the [evidence scoreboard](https://yuclaw.ca/evidence_scoreboard.html),
+under its own as-of time.
+
+## v9 — research briefs with traceable AI assistance
+
+A **brief** is research text whose individual sentences can be inspected for the exact source passage, the frozen v8 claim
+version and the registered calculation they rest on, how the text was produced, what changed since, and which checks could
+or could not be run. It runs locally beside the v8 workbench; the complete journey needs no API key, model download or hosted
+service. Five independent answers per statement — byte integrity, recorded origin, issuer trust, substantive support, time
+scope — are never merged into a score. Introduced in 9.0.0 (see the CHANGELOG for the release state).
+
+```bash
+yuclaw workbench brief example --workspace ~/yuclaw-workspaces/research   # fictional fixture → the acceptance brief (EN; --lang fr)
+yuclaw workbench brief show --workspace ~/yuclaw-workspaces/research --brief brf-… --statement 3
+yuclaw workbench brief export --workspace ~/yuclaw-workspaces/research --brief brf-…
+yuclaw workbench brief verify ~/yuclaw-workspaces/research/exports/bpk-….zip --workspace ~/yuclaw-workspaces/fresh
+yuclaw workbench brief guide --lang fr                                     # packaged quick start, both languages
+```
+
+Guides, schema reference and migration note: [docs/guide/v9/](https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/guide/v9/README.md). Deferred, not in 9.0: live provider
+generation/detection connectors, a local entropy-controlled sampler, detector calibration campaigns. Detector reports can be
+imported and inspected; NOT_DETECTED never proves human authorship, and no detector score is a percentage of AI-written text.
+
+## v7 — check → reproduce → challenge → document use (outsider verification, offline)
+
+The packet commands below run offline. The outputs below were recorded on the 7.0.0 candidate checkout (operator runs; **not** outsider receipts); the commands are unchanged since, and the manifest digest is different for every later tree.
+
+```
+$ yuclaw packet build ./yuclaw-packet --source <checkout>
+[packet] built ./yuclaw-packet: 10 files, source <sha>; verify with: yuclaw packet verify ./yuclaw-packet
+$ yuclaw packet verify ./yuclaw-packet
+[packet] SUCCESS — manifest b89617e9735ecd5d…; exact bytes verified and published Lab statistics/ledger roots reproduced from the frozen bundle; not an outsider receipt, not a research interpretation
+$ # after one byte of an artifact is changed:
+[packet] MISMATCH — manifest b89617e9735ecd5d…; first discrepancy: byte mismatch at docs/capabilities.json: expected 96beff4fa51b4f91…/3341 B, observed 4c2a56369d42a623…/3341 B
+```
+
+- `yuclaw check-claim …` now returns `support_limits` — source match, temporal eligibility, replay status and `research_interpretation: NONE` — plus an explicit unsupported-conclusion sentence ("a coverage statement, not a finding that the claim is false").
+- `yuclaw challenge --store <private> create …` records a challenge bound to an exact artifact (type, sha256, byte length) and a claim id; a `RESOLVED` disposition must name a tested **revised** artifact and never erases the original finding.
+- `yuclaw decision --store <private> record …` records a research decision (investigate further / discard / request evidence) bound to a packet manifest digest; export needs explicit permission.
+- `yuclaw receipts --store <private> …` imports an attempt, verifies artifact bytes, records a designated review and derives counts. Primary counts are **qualified attempts** (failed and inconclusive retained); successful attempts are reported separately; package evidence (wheel, sdist) is separate from site checks; program-wide exact-artifact evidence is separate from a release's exact-target evidence (bound to an independently supplied target manifest, UNBOUND until then). A submission can describe an outcome; it cannot award itself qualification. `yuclaw receipts --store <private> explain <receipt id>` answers "why did this count / not count?" with reason codes; `yuclaw receipts --store <private> history a.json b.json` compares two published scoreboard snapshots (additions, supersessions rendered CORRECTED in their original window, disposition changes, per-window and absolute movement).
+- The **Evidence Scoreboard** (`evidence_scoreboard.html`, `/receipts/scoreboard.json`, REST `/v1/receipts/scoreboard`, MCP `get_evidence_scoreboard`) shows witnesses, pilots, replications, audits, refusals, packet uses and challenges with their counting definitions. Zero and pending are real states; no trust score is computed. Registration of the receipt program is pending (owner decision), so counts are unwindowed.
+
+</details>
+
+## Disclaimer
 
 YUCLAW is open-source research and educational software. It is **NOT financial advice,
 investment advice, or a recommendation to buy, sell, or hold any security.** All signals,
@@ -554,43 +529,7 @@ YuClawLab, its contributors, and affiliates accept no liability for any losses a
 of this software.
 
 For educational and research purposes only. See
-[docs/methodology/backfill.md](docs/methodology/backfill.md) and
-[DISCLAIMER.md](DISCLAIMER.md) for the long-form versions.
+[docs/methodology/backfill.md](https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/methodology/backfill.md) and
+[DISCLAIMER.md](https://github.com/YuClawLab/yuclaw-brain/blob/main/DISCLAIMER.md) for the long-form versions.
 
----
-
-## For AI agents & researchers
-
-The open evidence layer for financial AI.
-
-Agents citing YUCLAW inherit accession-verified, point-in-time, hash-anchored
-evidence. Start at [capabilities.json](https://yuclaw.ca/capabilities.json) — one URL discovers
-the why-JSON API, the Evidence Passport, the schemas, EvidenceBench, and the MCP tools
-([full pitch](https://yuclaw.ca/for_ai_builders.html)).
-
-- **Start here**: [`llms.txt`](https://yuclaw.ca/llms.txt) and the
-  machine-readable [`evidence_index.json`](https://yuclaw.ca/evidence_index.json)
-  (every page, packet, and protocol with stable URLs and data-through dates).
-- **Objects**: the five frozen v1 JSON Schemas — SignalSnapshot, EvidenceEvent,
-  ResearchProtocol, RobustnessCell, ResearchMemo — at [/schemas/](https://yuclaw.ca/schemas/SignalSnapshot.v1.json);
-  today's real outputs validate against them in the daily gate suite.
-- **Consume**: evidence packets (derived statistics, event CSVs, engine run
-  JSONs, metadata + citation snippets) from `/packets/`; the MCP server
-  exposes `why / memo / events / lens / universe / validation / verify` as
-  tools with friendly no-backend behavior.
-- **Cite**: use the `CITATION.txt` inside any packet; event-level citations
-  use event IDs resolvable in the packet CSVs.
-- **Verify**: `pip install yuclaw && yuclaw replay-lab` recomputes the
-  published Lab statistics from the public bundle; the protocol registry
-  ([registry/protocols.jsonl](registry/protocols.jsonl)) is hash-chained and
-  append-only.
-- **Rules**: derived statistics only; preserve the disclaimers and the
-  frozen implication line when quoting inference; nothing here is advice
-  or a recommendation.
-<div align="center">
-
-**Released under the Apache License 2.0 — free for everyone.**
-
-`pip install yuclaw`
-
-</div>
+[Apache License 2.0](https://github.com/YuClawLab/yuclaw-brain/blob/main/LICENSE) · [YuClawLab](https://github.com/YuClawLab) · [All releases](https://github.com/YuClawLab/yuclaw-brain/releases) · [Quick start](#quick-start)
