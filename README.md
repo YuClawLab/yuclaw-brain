@@ -76,6 +76,14 @@ Designed for reproduction from published artifacts. One affiliated external-mach
 
 </div>
 
+## YUCLAW 10 • Research workbench preview
+
+**Can a company make its next payment?** Follow a worked example from dated evidence to available cash. Explore 47 functions for comparing financing plans, tracing sources and reviewing results in English and French.
+
+[Explore Version 10](https://github.com/YuClawLab/yuclaw-brain/blob/main/guides/v10/README.md) · [Découvrir la version 10](https://github.com/YuClawLab/yuclaw-brain/blob/main/guides/v10/FR.md)
+
+This preview covers the planned workflow and its limits. [Current software downloads](https://github.com/YuClawLab/yuclaw-brain/releases/latest) remain separate.
+
 **First touch — install, ask for help, check a claim, reproduce the Lab** (expected exit code in the comment):
 
 ```bash
