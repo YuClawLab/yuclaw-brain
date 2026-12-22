@@ -7,7 +7,7 @@ no `aria-sort`. Two layers of check:
   * BROWSER (runs when a Playwright driver is installed; otherwise SKIPPED with that reason): keyboard-only filtering and
     sorting, aria-sort and focus after activation, deterministic order, zero results, reset, the ?sector= link, a 390 px viewport.
 These automated checks are not a WCAG or screen-reader certification."""
-import json, pathlib, re, unittest
+import json, os, pathlib, re, subprocess, unittest
 from html.parser import HTMLParser
 
 REPO = pathlib.Path(__file__).resolve().parents[1]; PAGE = REPO / "docs" / "explorer.html"
@@ -58,7 +58,20 @@ class Browser(unittest.TestCase):
         try:
             from playwright.sync_api import sync_playwright
         except ImportError:
-            self.skipTest("no Playwright driver in this environment (the static checks above ran); run with a Playwright-equipped interpreter for the browser check")
+            # R03-43 xl: the suite's interpreter has no driver; an already authorized Playwright-equipped interpreter can be named in
+            # YUCLAW_PLAYWRIGHT_PYTHON (nothing is installed): the same browser check then runs there, in a separate process
+            pw_py = os.environ.get("YUCLAW_PLAYWRIGHT_PYTHON", "")
+            if not pw_py:
+                self.skipTest("no Playwright driver in this environment (the static checks above ran); run with a Playwright-equipped interpreter, "
+                              "or name one in YUCLAW_PLAYWRIGHT_PYTHON, for the browser check")
+            if not os.access(pw_py, os.X_OK):
+                self.skipTest(f"YUCLAW_PLAYWRIGHT_PYTHON is set but is not an executable interpreter ({pathlib.Path(pw_py).name}); browser check not run")
+            env = {k: v for k, v in os.environ.items() if k != "YUCLAW_PLAYWRIGHT_PYTHON"}
+            r = subprocess.run([pw_py, "-I", "-B", str(pathlib.Path(__file__).resolve()), "Browser.test_keyboard_only_filtering_and_sorting"],
+                               capture_output=True, text=True, env=env, timeout=600)
+            self.assertEqual(r.returncode, 0, r.stdout[-2000:] + r.stderr[-4000:])
+            self.assertIn("Ran 1 test", r.stderr); self.assertNotIn("skipped", r.stderr)                                     # it ran in the browser, not skipped there
+            return
         rows_total = len(json.loads((REPO / "docs" / "explorer_data.json").read_text())["rows"])
         with sync_playwright() as pw:
             br = pw.chromium.launch(); pg = br.new_page(viewport={"width": 390, "height": 800}); pg.goto(PAGE.as_uri() + "?sector=Technology"); errors = []; pg.on("pageerror", lambda e: errors.append(str(e)))

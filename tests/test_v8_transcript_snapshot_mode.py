@@ -18,6 +18,10 @@ import hashlib, json, os, pathlib, re, shutil, stat, subprocess, sys, tempfile, 
 
 REPO = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(REPO / "tools")); sys.path.insert(0, str(REPO))
 import cli_transcript as ct                                                     # noqa: E402
+try:
+    import pg16_harness as PGH
+except ImportError:                                                     # imported as tests.<module> with only the repo root on sys.path
+    from tests import pg16_harness as PGH
 
 PGBIN = pathlib.Path("/usr/lib/postgresql/16/bin")
 ACC = ct.UNIQUE
@@ -55,26 +59,27 @@ class SnapshotMode(unittest.TestCase):
             import psycopg2
         except ImportError:
             cls.node_why = "psycopg2 not importable"; return
-        cls.pg = tempfile.mkdtemp(prefix="v17pg-"); cls.data = os.path.join(cls.pg, "data"); cls.port = 55000 + (os.getpid() % 1000); cls.log = os.path.join(cls.pg, "log")
+        cls.pg = tempfile.mkdtemp(prefix="v17pg-"); cls.data = os.path.join(cls.pg, "data"); cls.port = 55000 + (os.getpid() % 1000); cls.sock, cls.sock_own = PGH.socket_dir(cls.pg, cls.port); cls.log = os.path.join(cls.pg, "log")
         r = subprocess.run([str(PGBIN / "initdb"), "-D", cls.data, "-A", "trust", "-U", "t", "-E", "UTF8", "--locale=C", "--no-instructions"], capture_output=True, text=True)
         if r.returncode != 0:
             cls.node_why = "initdb failed: " + r.stderr[-200:]; return
-        r = subprocess.run([str(PGBIN / "pg_ctl"), "-D", cls.data, "-o", f"-p {cls.port} -k {cls.pg} -c listen_addresses='' -c log_connections=on", "-l", cls.log, "start", "-w"], capture_output=True, text=True)
+        r = subprocess.run([str(PGBIN / "pg_ctl"), "-D", cls.data, "-o", f"-p {cls.port} -k {cls.sock} -c listen_addresses='' -c log_connections=on", "-l", cls.log, "start", "-w"], capture_output=True, text=True)
         if r.returncode != 0:
             cls.node_why = "pg_ctl start failed: " + r.stderr[-200:]; return
         cls.started = True
-        cn = psycopg2.connect(host=cls.pg, port=cls.port, user="t", dbname="postgres"); cn.autocommit = True; cn.cursor().execute("CREATE DATABASE yuclaw_events"); cn.close()
-        cn = psycopg2.connect(host=cls.pg, port=cls.port, user="t", dbname="yuclaw_events"); cn.set_client_encoding("UTF8"); cn.autocommit = True; cur = cn.cursor()
+        PGH.stop_at_class_cleanup(cls, PGBIN, cls.data)                 # R03-51 xv (XV-LEFTOVER-PG-01): stopped even if setUpClass raises after the start
+        cn = psycopg2.connect(host=cls.sock, port=cls.port, user="t", dbname="postgres"); cn.autocommit = True; cn.cursor().execute("CREATE DATABASE yuclaw_events"); cn.close()
+        cn = psycopg2.connect(host=cls.sock, port=cls.port, user="t", dbname="yuclaw_events"); cn.set_client_encoding("UTF8"); cn.autocommit = True; cur = cn.cursor()
         cur.execute("CREATE TABLE events (event_id text, ticker text, event_type text, source_publish_time timestamptz, source_url text, raw_excerpt text, content_hash text, available_as_of timestamptz, event_status text)")
         cur.execute("INSERT INTO events VALUES (%s, 'NVDA', 'INSIDER_SELL', '2026-05-12T00:00:00Z', %s, %s, 'synthetic-hash', '2026-05-12T00:00:00Z', 'accepted')",
                     (f"NVDA_F4_{ACC.replace('-', '')}_1", f"https://www.sec.gov/Archives/edgar/data/1045810/{ACC.replace('-', '')}/x.xml", MARKER)); cn.close()
-        cls.node_env = dict(cls.base, PGHOST=cls.pg, PGPORT=str(cls.port), PGUSER="t", PGCLIENTENCODING="UTF8")                  # what the product's DSN `dbname=yuclaw_events` resolves through
+        cls.node_env = dict(cls.base, PGHOST=cls.sock, PGPORT=str(cls.port), PGUSER="t", PGCLIENTENCODING="UTF8")                  # what the product's DSN `dbname=yuclaw_events` resolves through
 
     @classmethod
     def tearDownClass(cls):
         if getattr(cls, "started", False):
             subprocess.run([str(PGBIN / "pg_ctl"), "-D", cls.data, "stop", "-m", "fast", "-w"], capture_output=True)
-        shutil.rmtree(getattr(cls, "pg", ""), ignore_errors=True); shutil.rmtree(cls.tmp, ignore_errors=True)
+        PGH.cleanup(getattr(cls, "sock", None), getattr(cls, "sock_own", False)); shutil.rmtree(getattr(cls, "pg", ""), ignore_errors=True); shutil.rmtree(cls.tmp, ignore_errors=True)
 
     def node_connections(self) -> int:
         return len(re.findall(r"connection authorized: user=t database=yuclaw_events", pathlib.Path(self.log).read_text(errors="replace")))

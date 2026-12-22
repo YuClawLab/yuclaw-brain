@@ -13,7 +13,7 @@ HARD RULES enforced here in code, not convention:
 """
 from __future__ import annotations
 
-import psycopg2
+# R03-52 xv: psycopg2 is imported by the database paths only, so the pure NYSE calendar (v3.u350.market_calendar) imports without it.
 
 DSN = "dbname=yuclaw_events"
 ROLE = "u350_writer"
@@ -219,6 +219,7 @@ def positive_control(cn, run_id: str, fault=None) -> dict:
 def ensure_namespace() -> None:
     """PROVISIONING (not verification): role, schema, grants, tables — idempotent. For a disposable test node or a deliberate
     administrative step. The isolation check no longer calls this: verification inspects, never repairs."""
+    import psycopg2
     with psycopg2.connect(DSN) as cn:
         with cn.cursor() as cur:
             cur.execute(DDL_ROLE)
@@ -237,6 +238,7 @@ def u350_connection():
     the owning superuser (the exact hole the isolation gate's first run
     caught — I1's rollback un-did an in-transaction SET ROLE and I2 then
     ran with superuser privileges)."""
+    import psycopg2
     cn = psycopg2.connect(DSN)
     cn.autocommit = True
     with cn.cursor() as cur:

@@ -1,0 +1,82 @@
+{
+ "schema": "yuclaw.r03-12.oracles/1",
+ "note": "Engineering fixtures. All identities are fictional. Hand-stated expectations from order R03-12, written before the extractors they exercise. Do not edit an expectation to make code pass: add a dated correction note instead.",
+ "F1_same_url_different_bytes": {
+  "url": "https://fictional.invalid/report.htm",
+  "snapshot_a": {"text": "Cash 100", "published": "2026-07-30", "retrieved_at": "2026-11-09T01:00:00Z"},
+  "snapshot_b": {"text": "Cash 160", "published": "2026-10-30", "retrieved_at": "2026-11-09T02:00:00Z"},
+  "pinned_to_a_opens": "Cash 100",
+  "after_removing_a_state": "SOURCE_MISSING_FOR_PIN",
+  "unpinned_state": "UNPINNED_AMBIGUOUS",
+  "languages": ["en", "fr"]
+ },
+ "F2_repeated_text": {
+  "quote": "Capital expenditures 25",
+  "occurrences": 2,
+  "no_selection_state": "AMBIGUOUS_OCCURRENCES",
+  "table_1": {"caption": "(in thousands of Canadian dollars)", "header": "Three months ended June 30, 2026", "currency": "CAD", "scale": 1000, "period_months": 3},
+  "table_2": {"caption": "(in millions of U.S. dollars)", "header": "Nine months ended September 30, 2026", "currency": "USD", "scale": 1000000, "period_months": 9}
+ },
+ "F3_display_scale": {
+  "a": {"raw": "1,250", "currency": "CAD", "scale": "thousand"},
+  "b": {"raw": "1.25", "currency": "CAD", "scale": "million"},
+  "c": {"raw": "1.25", "currency": "USD", "scale": "million"},
+  "count": {"raw": "1,250", "unit": "count"},
+  "a_b": "SCALE_EQUIVALENT",
+  "normalized": "1250000",
+  "a_c": "DIFFERENT_SCOPE",
+  "a_count": "DIFFERENT_SCOPE"
+ },
+ "F4_quarter_derivation": {
+  "six_months": "70", "nine_months": "110", "derived_q3": "40",
+  "restated_six_months": "75", "later_derived_q3": "35",
+  "balance_june": "70", "balance_september": "110",
+  "balance_refusal": "BALANCE_NOT_FLOW"
+ },
+ "F5_scoped_units": {
+  "intro": "(in millions of U.S. dollars)",
+  "table_caption": "(in thousands of Canadian dollars)",
+  "row_label": "Shares outstanding (number of shares)",
+  "expect": {"body_table_without_caption": {"currency": "USD", "scale": 1000000, "scope": "DOCUMENT"},
+             "captioned_table": {"currency": "CAD", "scale": 1000, "scope": "TABLE"},
+             "share_row": {"currency": null, "scale": 1, "unit": "shares", "scope": "ROW"}},
+  "conflicting_captions_state": "UNIT_CONFLICT",
+  "no_association_state": "UNIT_ABSTAINED"
+ },
+ "F6_time_vs_period": {
+  "observation_a": {"period_end": "2026-06-30", "published": "2026-08-06", "cutoff": "2026-07-29", "expected": "NOT_YET_PUBLIC"},
+  "observation_b": {"period_end": "2026-06-30", "published": "2026-07-28", "retrieved": "2026-11-09", "cutoff": "2026-07-29", "expected": "ELIGIBLE"},
+  "observation_c": {"period_end": "2026-06-30", "published": null, "retrieved": "2026-07-01", "cutoff": "2026-07-29", "expected": "AVAILABILITY_UNKNOWN"},
+  "observation_d": {"period_end": "2026-06-30", "published": "2026-07-29", "precision": "DATE", "cutoff": "2026-07-29T16:00:00Z", "expected": "AVAILABILITY_UNKNOWN"}
+ },
+ "F7_missing_evidence": {
+  "formula": "100 + 30 - 120", "result": "10",
+  "remove": "30",
+  "arithmetic_after_removal": "REPRODUCED",
+  "coverage_after_removal": "INCOMPLETE",
+  "other_document_also_says_30": "SOURCE_MISMATCH",
+  "after_reattach": "COMPLETE",
+  "owner_acceptance_after_reattach": "NOT_GRANTED"
+ },
+ "F8_tampered_evidence": {
+  "altered_normalized_quantity": "OBSERVATION_DIGEST_MISMATCH",
+  "altered_locator_occurrence": "LOCATOR_MISMATCH",
+  "altered_attachment": "SOURCE_MISMATCH",
+  "altered_authored_threshold": "NOT_REPRODUCED"
+ },
+ "F9_receipt_separation": {
+  "invalid_report_delivery": "DELIVERED_RECEIPT_MATCHES",
+  "invalid_report_ingestion": "REFUSED",
+  "valid_report_binding": "UNBOUND",
+  "receipt_for_other_digest": "RECEIPT_DIGEST_MISMATCH"
+ },
+ "F10_tool_limits": {
+  "unsupported_pdf_layout": "LAYOUT_NOT_ESTABLISHED",
+  "missing_pdf_tool": "TOOL_UNAVAILABLE",
+  "image_only_page": "PAGE_HAS_NO_TEXT_LAYER",
+  "malformed_html_table": "TABLE_ABSTAINED",
+  "unsupported_ixbrl_transform": "UNSUPPORTED_TRANSFORM",
+  "oversized_numeric": "NUMERIC_TOO_LONG",
+  "archive_path_attack": "ARCHIVE_PATH_REFUSED"
+ }
+}

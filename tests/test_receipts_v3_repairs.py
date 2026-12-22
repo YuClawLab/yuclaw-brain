@@ -3,6 +3,7 @@ authority, observation binding, registration-aware counting, trusted challenge d
 context, board validation, CLI failure paths and credential input. Synthetic fixtures; the only real
 inputs are the public frozen artifacts already on disk (read-only). No DB, no network."""
 import contextlib, hashlib, io, json, os, pathlib, sys, tempfile, unittest
+from unittest import mock
 from datetime import datetime, timedelta, timezone
 
 REPO = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(REPO))
@@ -13,6 +14,22 @@ from v3.receipts.challenge import ChallengeStore  # noqa: E402
 from v3.receipts.decision import DecisionStore  # noqa: E402
 from v3.cli import packet as packet_cli, receipts as receipts_cli, challenge as challenge_cli, decision as decision_cli  # noqa: E402
 from v3.lab import replay_check  # noqa: E402
+
+_POLICY = {}
+
+
+def setUpModule():
+    """Public boards need a publication denylist. These tests never depend on the host's PRIVATE policy: the existing
+    seam (YUCLAW_PUBLICATION_DENYLIST) points at an explicitly SYNTHETIC temporary file for this module. The
+    missing-policy refusal is asserted in test_receipts_v5 / test_v5_closure / test_receipts_journeys."""
+    _POLICY["dir"] = tempfile.TemporaryDirectory(); p = pathlib.Path(_POLICY["dir"].name) / "synthetic_denylist.txt"
+    p.write_text("# SYNTHETIC test fixture - not the private publication policy\nsynthetic-forbidden-term\n")
+    _POLICY["patch"] = mock.patch.dict(os.environ, {"YUCLAW_PUBLICATION_DENYLIST": str(p)}); _POLICY["patch"].start()
+
+
+def tearDownModule():
+    _POLICY["patch"].stop(); _POLICY["dir"].cleanup()
+
 
 T0 = datetime(2026, 9, 14, 12, 0, 0, 1, tzinfo=timezone.utc)
 D0 = T0 - timedelta(days=1)                      # appointments precede the fixed review clock T0 (wall-clock independent)
@@ -368,8 +385,23 @@ class SurfacesAndCli(unittest.TestCase):
             rc, out, err = run(receipts_cli.main, ["--store", st, "--synthetic", "review", dig, "HELD", "--role", "rev", "--token-file", str(tokf), "--token-fd", "0"]); self.assertEqual(rc, 1)
             regf = pathlib.Path(d) / "reg.json"; regf.write_text(json.dumps({"protocol_id": "p", "anchor": "2026-09-14"}))
             rc, out, err = run(receipts_cli.main, ["--store", st, "--synthetic", "--registration", str(regf), "counts"]); self.assertEqual(rc, 1); self.assertIn("not evidence of adoption", err)
-            rc, out, err = run(receipts_cli.main, ["--store", str(REPO / "docs" / "receipts" / "x"), "--synthetic", "counts"]); self.assertEqual(rc, 1); self.assertIn("E_PUBLIC_TREE", err)
-            self.assertFalse((REPO / "docs" / "receipts" / "x").exists())
+            pub = _public_root(d)                                       # R03-52 xv: the checkout itself, or (installed suite) a synthetic public tree
+            rc, out, err = run(receipts_cli.main, ["--store", str(pub / "docs" / "receipts" / "x"), "--synthetic", "counts"]); self.assertEqual(rc, 1); self.assertIn("E_PUBLIC_TREE", err)
+            self.assertFalse((pub / "docs" / "receipts" / "x").exists())
+
+
+def _public_root(scratch):
+    """R03-52 xv: the developer suite keeps asserting against the REAL checkout; an installed-only workspace has none, so the same rule
+    (v3.receipts.storage: a docs/ folder beside release_manifest.json is a public tree) is asserted on a synthetic tree."""
+    try:
+        from xv_paths import checkout_root
+    except ImportError:
+        from tests.xv_paths import checkout_root
+    root = checkout_root()
+    if root is not None:
+        return root
+    pub = pathlib.Path(scratch) / "public-repo"; (pub / "docs" / "receipts").mkdir(parents=True); (pub / "release_manifest.json").write_text("{}\n")
+    return pub
 
 
 if __name__ == "__main__":

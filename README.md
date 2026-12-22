@@ -76,6 +76,14 @@ Designed for reproduction from published artifacts. One affiliated external-mach
 
 </div>
 
+## YUCLAW 10.0.0 • Can a company make its next payment?
+
+Start with a cash question. Trace the figures to a dated source, check which cash can be used and compare financing scenarios. Keep the evidence, assumptions and open questions together in English or French.
+
+[Get started in English](https://github.com/YuClawLab/yuclaw-brain/blob/main/guides/v10/README.md) · [Guide en français](https://github.com/YuClawLab/yuclaw-brain/blob/main/guides/v10/FR.md) · [Version 10 downloads](https://github.com/YuClawLab/yuclaw-brain/releases/tag/v10.0.0)
+
+For the new local workbench, install the version 10 wheel in a separate environment and start with fictional data. Read the platform and recovery limits before opening a workspace. The CLI examples below also cover earlier research tools.
+
 **First touch — install, ask for help, check a claim, reproduce the Lab** (expected exit code in the comment):
 
 ```bash
@@ -93,16 +101,16 @@ replay mismatch) · 2 = usage or validation error · 3 = environment unsupported
 transcript below is generated from the release-candidate wheel and regenerated every release:
 
 <!-- CLI-TRANSCRIPT BEGIN -->
-Transcript produced from the release-candidate wheel `yuclaw-9.1.0-py3-none-any.whl` (yuclaw 9.1.0, Python 3.12) by `tools/cli_transcript.py`; the `replay-lab` run uses the documented local-bundle path. Every command ran with `YUCLAW_CORPUS=snapshot`: `check-claim` answers from the corpus snapshot bundled in the wheel and never looks for a research node (without that setting, a host that reaches a research node answers from it and its passport has no `corpus` block). No date: release verification compares this block byte-for-byte with a fresh transcript of the final artifact, made the same way.
+Transcript produced from the release-candidate wheel `yuclaw-10.0.0-py3-none-any.whl` (yuclaw 10.0.0, Python 3.12) by `tools/cli_transcript.py`; the `replay-lab` run uses the documented local-bundle path. Every command ran with `YUCLAW_CORPUS=snapshot`: `check-claim` answers from the corpus snapshot bundled in the wheel and never looks for a research node (without that setting, a host that reaches a research node answers from it and its passport has no `corpus` block). No date: release verification compares this block byte-for-byte with a fresh transcript of the final artifact, made the same way.
 
 ```text
 $ yuclaw --version
-yuclaw 9.1.0
+yuclaw 10.0.0
 [exit 0]
 ```
 ```text
 $ yuclaw --help
-yuclaw 9.1.0 — evidence-first financial research CLI (research and education only; not investment advice)
+yuclaw 10.0.0 — evidence-first financial research CLI (research and education only; not investment advice)
 
 usage: yuclaw <command> [args]   ·   yuclaw <command> --help
 
@@ -181,17 +189,17 @@ $ yuclaw check-claim --accession 0001045810-26-000019
 ```
 ```text
 $ yuclaw replay-lab docs/replay/lab_replay_bundle.json
-Replay bundle built 2026-10-15 02:45 UTC from source commit eda1549ff47e
-Ledger repo: https://github.com/YuClawLab/yuclaw-trust @ 925c9ab7cbf6
+Replay bundle built 2026-11-03 00:01 UTC from source commit 7b589fe49c34
+Ledger repo: https://github.com/YuClawLab/yuclaw-trust @ 1fe93268f070
 
-[forward] 100 rebalance periods, window ['2026-05-20', '2026-10-14']
-  spread top_minus_bottom   mean/period -0.00259  p=0.320184  n=100  CI95=(-0.0076570546292354606, 0.0024497829429687896)
-  spread top_minus_universe mean/period -0.00162  p=0.270732  n=100  CI95=(-0.004497031658379483, 0.0012196032104730685)
-  IC  1d mean -0.008093758771769873 NW-p=0.735482 T=105 dates
-  IC  5d mean -0.046099243108509505 NW-p=0.183462 T=101 dates
-  IC 20d mean -0.07616357041380668 NW-p=0.044147 T=86 dates
-  market-model vs_universe alpha/period -0.00170 beta 1.12 p=0.25183 n=100
-  market-model vs_spy alpha/period -0.00142 beta 0.99 p=0.353117 n=100
+[forward] 113 rebalance periods, window ['2026-05-20', '2026-11-02']
+  spread top_minus_bottom   mean/period -0.00201  p=0.420243  n=113  CI95=(-0.006965303331336137, 0.0028352404604716688)
+  spread top_minus_universe mean/period -0.00141  p=0.293686  n=113  CI95=(-0.004016106076934278, 0.0012482683823353156)
+  IC  1d mean -0.012654426897603774 NW-p=0.592682 T=118 dates
+  IC  5d mean -0.03229454513014569 NW-p=0.315836 T=114 dates
+  IC 20d mean -0.10877520492980405 NW-p=0.0202081 T=99 dates
+  market-model vs_universe alpha/period -0.00142 beta 1.01 p=0.295201 n=113
+  market-model vs_spy alpha/period -0.00113 beta 0.89 p=0.415866 n=113
 [in_sample] 13 rebalance periods, window ['2026-02-18', '2026-05-18']
   spread top_minus_bottom   mean/period +0.00553  p=0.685718  n=13  CI95=(-0.019365001701843236, 0.030789287070102277)
   spread top_minus_universe mean/period +0.00586  p=0.496075  n=13  CI95=(-0.009809033927242129, 0.02165172551022834)
@@ -375,11 +383,11 @@ mismatch.
 
 ---
 
-## What is in 6.0.x
+## Release artifacts and earlier milestones
 
-Current package version: `9.1.0` — the release notes, the frozen wheel and sdist
+Current package version: `10.0.0` — the release notes, the frozen wheel and sdist
 SHA-256 hashes, and the shipped-object list live on the
-[GitHub Release for this version](https://github.com/YuClawLab/yuclaw-brain/releases/tag/v9.1.0)
+[GitHub Release for this version](https://github.com/YuClawLab/yuclaw-brain/releases/tag/v10.0.0)
 ([all releases](https://github.com/YuClawLab/yuclaw-brain/releases) ·
 [CHANGELOG](CHANGELOG.md)). 7.0.0 adds the receipt engine, the offline verification packet, structured claim-support limits, local challenges and document-use receipts, and the Evidence Scoreboard. Scientific states are unchanged: Gate #15 stays MANUAL_REVIEW, Phase 6 N_eff stays PENDING, C6 stays DESCRIPTIVE, U350 stays shadow-only. Zero outsider receipts exist at release; the scoreboard shows that as a real zero.
 

@@ -11,6 +11,10 @@ commands reach it through PGHOST/PGPORT/PGUSER. Production is never addressed. R
 import json, os, pathlib, shutil, socket, subprocess, sys, tempfile, unittest
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
+try:
+    import pg16_harness as PGH
+except ImportError:                                                     # imported as tests.<module> with only the repo root on sys.path
+    from tests import pg16_harness as PGH
 PGBIN = pathlib.Path("/usr/lib/postgresql/16/bin")
 LIBPQ = ("PGHOST", "PGPORT", "PGUSER", "PGDATABASE", "PGSERVICE", "PGSERVICEFILE", "PGPASSWORD", "PGPASSFILE", "PGSSLMODE", "PGOPTIONS", "PGHOSTADDR", "DATABASE_URL")
 CANARY = "canary-password-never-print-7f3a"
@@ -37,24 +41,25 @@ class BackendStates(unittest.TestCase):
             import psycopg2
         except ImportError:
             cls.why_no_node = "psycopg2 not importable"; return
-        cls.pg = tempfile.mkdtemp(prefix="v801pg-"); cls.data = os.path.join(cls.pg, "data"); cls.port = 57000 + (os.getpid() % 1000)
+        cls.pg = tempfile.mkdtemp(prefix="v801pg-"); cls.data = os.path.join(cls.pg, "data"); cls.port = 57000 + (os.getpid() % 1000); cls.sock, cls.sock_own = PGH.socket_dir(cls.pg, cls.port)   # R03-44: short socket folder when TMPDIR is long
         if subprocess.run([str(PGBIN / "initdb"), "-D", cls.data, "-A", "trust", "-U", "t", "-E", "UTF8", "--locale=C", "--no-instructions"], capture_output=True).returncode != 0:
             cls.why_no_node = "initdb failed"; return
-        if subprocess.run([str(PGBIN / "pg_ctl"), "-D", cls.data, "-o", f"-p {cls.port} -k {cls.pg} -c listen_addresses=''", "-l", os.path.join(cls.pg, "log"), "start", "-w"], capture_output=True).returncode != 0:
+        if subprocess.run([str(PGBIN / "pg_ctl"), "-D", cls.data, "-o", f"-p {cls.port} -k {cls.sock} -c listen_addresses=''", "-l", os.path.join(cls.pg, "log"), "start", "-w"], capture_output=True).returncode != 0:
             cls.why_no_node = "pg_ctl start failed"; return
         cls.started = True
-        cn = psycopg2.connect(host=cls.pg, port=cls.port, user="t", dbname="postgres"); cn.autocommit = True; cn.cursor().execute("CREATE DATABASE yuclaw_events"); cn.close()
-        cn = psycopg2.connect(host=cls.pg, port=cls.port, user="t", dbname="yuclaw_events"); cn.set_client_encoding("UTF8"); cn.autocommit = True; cur = cn.cursor(); cur.execute(f"CREATE TABLE events ({COLS})")   # independent of the process locale (the release-state generator runs the suite with LC_ALL=C)
+        PGH.stop_at_class_cleanup(cls, PGBIN, cls.data)                 # R03-51 xv (XV-LEFTOVER-PG-01): stopped even if setUpClass raises after the start
+        cn = psycopg2.connect(host=cls.sock, port=cls.port, user="t", dbname="postgres"); cn.autocommit = True; cn.cursor().execute("CREATE DATABASE yuclaw_events"); cn.close()
+        cn = psycopg2.connect(host=cls.sock, port=cls.port, user="t", dbname="yuclaw_events"); cn.set_client_encoding("UTF8"); cn.autocommit = True; cur = cn.cursor(); cur.execute(f"CREATE TABLE events ({COLS})")   # independent of the process locale (the release-state generator runs the suite with LC_ALL=C)
         url = "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000045/x.htm"
         cur.execute("INSERT INTO events VALUES ('HPE_SYN_1', 'HPE', 'M_AND_A_CLOSE', 0.5, 1, '2026-05-14T00:00:00Z', 'SYNTHETIC root event (fictional test row)', %s, 0.9, 0, 'synthetic-root-hash', NULL, 'accepted')", (url,))
         cur.execute("INSERT INTO events VALUES ('AMD_SYN_1', 'AMD', 'M_AND_A_CLOSE', 0.05, 1, '2026-05-14T00:00:00Z', 'via HPE→AMD(supply,w=0.10) from SYNTHETIC root (fictional test row)', %s, 0.9, 1, 'synthetic-leaf-hash', 'HPE_SYN_1', 'accepted')", (url,))
-        cn.close(); cls.node = dict(base, PGHOST=cls.pg, PGPORT=str(cls.port), PGUSER="t", PGPASSWORD=CANARY, PGCLIENTENCODING="UTF8")   # the node speaks UTF-8 whatever the locale of the test process
+        cn.close(); cls.node = dict(base, PGHOST=cls.sock, PGPORT=str(cls.port), PGUSER="t", PGPASSWORD=CANARY, PGCLIENTENCODING="UTF8")   # the node speaks UTF-8 whatever the locale of the test process
 
     @classmethod
     def tearDownClass(cls):
         if getattr(cls, "started", False):
             subprocess.run([str(PGBIN / "pg_ctl"), "-D", cls.data, "stop", "-m", "fast", "-w"], capture_output=True)
-        shutil.rmtree(getattr(cls, "pg", ""), ignore_errors=True); shutil.rmtree(cls.tmp, ignore_errors=True)
+        PGH.cleanup(getattr(cls, "sock", None), getattr(cls, "sock_own", False)); shutil.rmtree(getattr(cls, "pg", ""), ignore_errors=True); shutil.rmtree(cls.tmp, ignore_errors=True)
 
     def clean(self, *texts):
         for t in texts:

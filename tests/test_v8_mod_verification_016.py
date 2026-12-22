@@ -13,7 +13,8 @@ from v8.workbench import schema, store                                          
 from v8.workbench.modules import authz, commons as com, core, evolution as evo, modexport as mx, practice as prc, sandbox, shield, shield_worker as W   # noqa: E402
 from v8.workbench.modules.core import ModuleError                                            # noqa: E402
 
-REPO = pathlib.Path(__file__).resolve().parents[1]; FIX = REPO / "v8" / "workbench" / "resources" / "fixtures"
+import v8.workbench as _wb                                                             # noqa: E402
+REPO = pathlib.Path(__file__).resolve().parents[1]; FIX = pathlib.Path(_wb.__file__).resolve().parent / "resources" / "fixtures"   # R03-52 xv: packaged fixtures of the imported product
 FUTURE = (core.now() + timedelta(days=5)).strftime("%Y-%m-%dT%H:%M:%SZ"); CTX = multiprocessing.get_context("spawn")
 KW = dict(kind="SUMMARY", ancestry="KNOWN", derived_from=[], proposed_cost_minutes=10, asserts_withdrawn=False, client_packet_id=None)
 
@@ -464,7 +465,7 @@ class CliBoundary(unittest.TestCase):
         r = self.cli("build-export", "--workspace", root, "--claim", cid); self.assertEqual(r.returncode, 0, r.stderr[-300:]); z = zipfile.ZipFile(json.loads(r.stdout)["zip_path"]); blob = b"".join(z.read(n) for n in z.namelist())
         self.assertNotIn(b"REFERENCE-SECRET-TEXT-016", blob); self.assertNotIn(b"PRC_TASK_FROZEN", blob); self.assertNotIn(b"PRINCIPAL_ENROLLED", blob); self.assertFalse(any("vault" in n or "private" in n for n in z.namelist()))
         self.assertNotIn("REFERENCE-SECRET-TEXT-016", self.cli("status", "--workspace", root).stdout + self.cli("modules", "--workspace", root).stdout)
-        guide = (REPO / "v8/workbench/resources/OPERATOR_GUIDE.md").read_text(); self.assertTrue("principals add" in guide and "host-operator(cli)" in guide, "the packaged guide must state the command line's authority")                # the boundary is documented, not hidden
+        guide = (pathlib.Path(_wb.__file__).resolve().parent / "resources/OPERATOR_GUIDE.md").read_text(); self.assertTrue("principals add" in guide and "host-operator(cli)" in guide, "the packaged guide must state the command line's authority")                # the boundary is documented, not hidden
         # revoke from the command line: the principal's browser session ends and the credential is dead
         srv = Server(ws.root); self.addCleanup(srv.close); c = Client(srv); c.login("pat", new_cred); self.assertEqual(c.get("/prc")[0], 200); self.assertEqual(self.cli("principals", "revoke", "--workspace", root, "--id", "pat").returncode, 0)
         self.assertNotEqual(c.get("/prc")[0], 200); self.assertEqual(code(authz.Principals(ws).authenticate, "pat", new_cred), "E_AUTH")

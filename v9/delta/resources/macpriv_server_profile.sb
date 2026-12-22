@@ -1,0 +1,35 @@
+;; UNVERIFIED_ON_MAC - YUCLAW macOS private SERVER profile (R03-50 wa). Written and reviewed WITHOUT a Mac: no run of this text on macOS
+;; exists. It is never trusted by itself: the server process started under it runs a live self-check before it serves, and the
+;; launcher refuses startup unless every required refusal is observed (v9/delta/macpriv.py). If any rule below is wrong for a macOS
+;; release, the expected outcome is a refused startup with a typed reason (MAC_PRIVATE_UNAVAILABLE), never an unconfined server.
+;;
+;; Applied by /usr/bin/sandbox-exec -p to the server process ONLY. The document reader is NOT started from this process: the unconfined
+;; launcher starts each reader job under the reader profile (iso_mac_profile.sb) as a SIBLING, so no sandbox is nested.
+;; v9/delta/macpriv.py fills each line that is exactly ";; @NAME@". The last matching rule wins.
+(version 1)
+;; Reads, memory and threads of this server behave as before (the installed runtime, the workspace and accepted inputs stay readable).
+(allow default)
+;; R03-51 xp: WRITES are refused everywhere except the folders filled in below by the launcher: this workspace (its desk, output and
+;; ledger folders), this session's private scratch folder (the server's TMPDIR, removed by the launcher at the end) and the null
+;; device. The live self-check proves both sides: an unrelated synthetic folder owned by the launcher must stay untouched (create,
+;; modify, delete and new folder all DENIED) and the session scratch folder must accept a write; otherwise startup is refused.
+(deny file-write*)
+;; @WRITE@
+;; No network of any kind: no outbound IP connection (including to a local relay or proxy on 127.0.0.1), no unix-socket connection,
+;; no new listener, no system or routing socket.
+(deny network*)
+(deny system-socket)
+;; The page socket: bound and listening BEFORE this process started (by the launcher, on loopback, at this one port); only incoming
+;; browser connections on it are accepted.
+;; @INBOUND@
+;; No socket may be created at all (socket(), socketpair()): accepted connections come from the inherited listener.
+(deny syscall-unix (syscall-number SYS_socket SYS_socketpair))
+;; No new process; exec only of this interpreter (a framework build re-executes its Python.app launcher), which replaces this process.
+(deny process-fork)
+(deny process-exec*)
+;; @EXEC@
+;; No system services (XPC/Mach: a name-service, download or proxy daemon would be an outbound relay), no Apple Events to other
+;; applications, no devices.
+(deny mach-lookup)
+(deny appleevent-send)
+(deny iokit-open)

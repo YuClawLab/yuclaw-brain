@@ -1,0 +1,62 @@
+{
+ "schema": "yuclaw.repair-clause-register/1",
+ "order": "R03-16B-FIX",
+ "frozen_before_implementation": true,
+ "retains": {"original_requirements": 26, "fixture_contracts": "F01-F15 (tests/fixtures/r0316/FIXTURE_CONTRACT_R03_16_v1.json, unchanged)", "promotion_conditions": "G1-G7 (unchanged)"},
+ "denominator": 28,
+ "clauses": [
+  {"id": "F09.01", "req": ["R16-X01", "R16-X03"], "text": "Default-deny protected semantic projection across every sheet, anchored to trusted export bytes/record."},
+  {"id": "F09.02", "req": ["R16-X03"], "text": "Real no-edit save semantically equals baseline; allowed E3 edit changes only that amount."},
+  {"id": "F09.03", "req": ["R16-X03"], "text": "Protected value/type/formula/date/identity/unit/entity edits refuse before preview and save."},
+  {"id": "F09.04", "req": ["R16-X03"], "text": "New, missing, duplicate or ambiguously addressed cells/rows refuse; sheet-scoped contract-name shadowing refuses."},
+  {"id": "F09.05", "req": ["R16-X02", "R16-X03"], "text": "Resolved formats and visibility controls prevent percent/date/currency/scaling/hidden-contract reinterpretation."},
+  {"id": "F09.06", "req": ["R16-X03"], "text": "No-edit and edit mutation sweeps exercise every protected cell in four modes and report all attempts/refusals/errors."},
+  {"id": "F09.07", "req": ["R16-X01", "R16-X03"], "text": "New exports bind complete projection; old exports require verified original bytes or explicit re-export refusal."},
+  {"id": "F09.08", "req": ["R16-X03"], "text": "Save binds the exact previewed file digest and current dependencies; replacements require new preview."},
+  {"id": "F11.01", "req": ["R16-X03"], "text": "No-edit genuine return creates zero financial drafts and does not consume export."},
+  {"id": "F11.02", "req": ["R16-X03"], "text": "First allowed edit atomically creates one child and consumes export."},
+  {"id": "F11.03", "req": ["R16-X03"], "text": "Canonical same edit after restart/benign serialization change yields same child and records distinct input digests."},
+  {"id": "F11.04", "req": ["R16-X03"], "text": "Different edit against consumed export refuses; fresh export permits it."},
+  {"id": "F11.05", "req": ["R16-X03"], "text": "Changed dependencies independently make preview stale."},
+  {"id": "F11.06", "req": ["R16-X02"], "text": "1904 flag, protected formula, external links/connections, macro/OLE and traversal refuse."},
+  {"id": "F11.07", "req": ["R16-X02"], "text": "Intake spawns no process and performs no unauthorized outside-root read; independent instrumentation verifies this."},
+  {"id": "F11.08", "req": ["R16-X02", "R16-L02"], "text": "Raw app metadata must not enter product stores/packages/emitted logs; raw local test or labelled structure-equivalent substitute distinguished."},
+  {"id": "F11.09", "req": ["R16-L02", "R16-X03"], "text": "Raw workbook bytes remain quarantined and excluded from forks/packages; scoped names and hidden contract structure checked."},
+  {"id": "F15.01", "req": ["R16-U04"], "text": "Commit a mapping of actual record types to child/unresolved/reference behavior before implementation changes; required C1/P1/B1 cannot be mapped away."},
+  {"id": "F15.02", "req": ["R16-U02", "R16-U04"], "text": "Every graph/scan identity-version has exactly one closed-set disposition; unreadable records retain explicit completeness gaps."},
+  {"id": "F15.03", "req": ["R16-U01", "R16-U03"], "text": "C1 is resolved from exact new bytes/locator and typed fields; no positional or old-value carryover."},
+  {"id": "F15.04", "req": ["R16-U04"], "text": "Source-origin due 30 -> due 28, fixed opening 30: old paid 30 / end 0, new paid 28 / end 2; brief regenerates with new references."},
+  {"id": "F15.05", "req": ["R16-U01", "R16-U04"], "text": "Assumption-origin amounts stay unchanged with explicit warning, never silently become source facts."},
+  {"id": "F15.06", "req": ["R16-U03", "R16-U04"], "text": "Missing new locator: no downstream child versions, context unresolved, plan/brief blocked_by, H1 unknown, explicitly partial proposal."},
+  {"id": "F15.07", "req": ["R16-U04"], "text": "Frozen identity includes canonical content, target versions, dependency/source digests and semantic contract; different content differs."},
+  {"id": "F15.08", "req": ["R16-U04"], "text": "Interrupt before first write, after each of three child writes, and after commit; readers see old complete or committed complete set."},
+  {"id": "F15.09", "req": ["R16-U04"], "text": "Fresh-session retry produces one proposal and one child per intended version; old versions remain replayable."},
+  {"id": "F15.10", "req": ["R16-L01", "R16-L02", "R16-U04"], "text": "Fork/package refuses or excludes incomplete transaction and staged children with explicit status; committed references replay correctly."},
+  {"id": "F15.11", "req": ["R16-U04", "R16-X01"], "text": "Immutable export stays bound to predecessor with re-export action; out-of-project records are listed and never written."}
+ ],
+ "frozen_design": {
+  "workbook_projection": {
+   "module": "v9/delta/wbproj.py (shared by the funding-workbook route wbfund and the legacy returned-workbook route wb_return)",
+   "computed_from": "the exact bytes this product wrote at export (trusted); stored in the export record with the original byte digest; returned files are projected with the same parser and compared, never trusted",
+   "workbook": "sheet names, order and state (visible|hidden|veryHidden; absent = visible); date1904; defined names as (name, scope sheet or workbook, hidden, reference with only quotes around a plain sheet name removed); duplicate names in one scope refuse; a sheet-scoped name equal to a workbook-scoped contract name refuses (shadowing); externalReferences/pivotCaches refuse",
+   "cells": "every non-empty cell of every sheet, addressed by its explicit r attribute (a cell or row without r, or a duplicate address, refuses as ambiguous): type TEXT (shared, inline or rich text joined from <t> runs, phonetic <rPh> excluded, whitespace kept exactly) | NUMBER (exact Decimal from the OOXML text, canonical fixed-point; 5 = 5.0 = 5E0, 1E+2 = 100; no float) | BOOL | ERROR | DATE_TEXT (t=d); formula text when present (frozen; only '=' prefix and quotes around a plain sheet name normalized); formula caches EXCLUDED (untrusted); resolved display style: number-format CODE (built-in ids resolved to codes), font colour, fill pattern and colour, alignment/indent not projected",
+   "empty_cells": "a cell with no value and no formula (an empty styled cell an application may add) is not projected (documented harmless normalization); any new value or formula is an addition and refuses",
+   "visibility": "hidden or zero-height rows, hidden or zero-width columns, merged ranges, conditional formats, data validations, hyperlinks, auto-filters, custom sheet views, drawings/pictures/OLE/controls/tables and a sheet-level extLst are projected; any difference from the export refuses",
+   "ignored_cosmetic": "sheetView/selection/active tab, column widths (non-zero), row heights (non-zero), dimension, sheetFormatPr, page margins/setup, header/footer, print options, breaks, ignoredErrors, sheetProtection (an editing aid, never trust), calcPr/calcChain/fileVersion/revision pointers/workbook extLst, docProps (never read into a product record)",
+   "unknown_elements": "an unknown sheet child element refuses (default deny)",
+   "editable_cells": "only the export's allowlist; value NUMBER or strictly parsed EN/FR TEXT under the frozen F10 rules; BOOL/ERROR/DATE_TEXT/formula refuse; the resolved number-format code must equal the exported code (a percent, date, currency or scaling format refuses)",
+   "observed_app_normalization": "Microsoft Excel for Mac 16.114.3 no-edit save of export fb56d9f775bbd3b6 (metadata-cleaned derivative f09_noedit.xlsx): inline strings -> shared strings; t='n' dropped; state='visible' dropped; defined names re-sorted; fullCalcOnLoad dropped; calcChain added; formula cache filled; numFmtId 4 kept; sheetProtection attributes reduced to defaults; patternFill without type -> patternType none. All are covered by the rules above; no equivalence is defined beyond these observations.",
+   "old_exports": "an export record without a projection is projected from the exported file only when that file's bytes still hash to the record's trusted digest; otherwise WB_REEXPORT_REQUIRED. Trust is never reconstructed from a returned file.",
+   "save_binding": "the preview id binds the returned file's exact sha256, the canonical edit digest, the export record version and the current dependency digests; save re-reads the staged bytes and re-runs the full inspection; different bytes need a new preview; every refusal writes nothing and does not consume the export"
+  },
+  "F15_literal_fixture": {
+   "documents": "fictional HTML source S0 and S1 (U.S. dollars, no scale) in the isolated workspace archive; S1 inserts an extra row ABOVE the cited rows so the old (table,row,col) position points at a different line (no positional carryover)",
+   "contexts": "C1 = 'Payment due' (S0 30 -> S1 28); C2 = 'Service fee' (S0 4 -> S1 4)",
+   "plans": "P1: opening pool 30 (ASSUMPTION), obligation DUE 30 (origin SOURCE, context C1) -> old paid 30 / end 0; new paid 28 / end 2. P2 (one context feeding two plans; two contexts feeding one plan): opening pool 40 (ASSUMPTION, supporting context C1), DUE 30 (SOURCE, C1), FEE 4 (SOURCE, C2) -> old paid 30+4 / end 6; new paid 28+4 / end 8; pool keeps 40 with SUPPORTING_CONTEXT_CHANGED",
+   "brief": "B1 = saved yuclaw.funding-brief/1 of P1 (and B2 of P2); regenerated from the new plan with the new context references",
+   "others": "H1 free-text NOTE naming C1 (UNKNOWN_IMPACT); X1 FUNDING_EXPORT of P1 (NOT_VERSIONED_BY_DESIGN, re-export); P9 plan in another project citing C1 (OUT_OF_PROJECT); one unreadable line (NOT_SCANNABLE)",
+   "negative": "S1' lacks the 'Payment due' row: C1 UNRESOLVED(LOCATOR_NOT_FOUND), P1/P2/B1/B2 UNRESOLVED blocked_by C1, C2 CHILD_CREATED only if the manifest declares the partial set, H1 UNKNOWN_IMPACT; save only with the explicit partial acknowledgement; no new C1/P1/B1",
+   "interrupts": ["before any child", "after C1", "after P1", "after B1 before commit", "after commit"]
+  }
+ }
+}

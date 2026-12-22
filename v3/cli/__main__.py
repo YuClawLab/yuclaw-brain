@@ -123,7 +123,29 @@ def main(argv: list[str] | None = None) -> int:
         print(f"unknown command: {cmd!r}\ncommands: {', '.join(sorted(COMMANDS))}\n"
               f"(yuclaw --help lists them with one-line descriptions)", file=sys.stderr)
         return 2
-    return _resolve(COMMANDS[cmd])(rest)
+    try:
+        return _resolve(COMMANDS[cmd])(rest)
+    except ModuleNotFoundError as exc:                                  # R03-52 xv (XV-CLI-DEPS-01)
+        top = (exc.name or "").split(".")[0]
+        if top not in OPTIONAL_THIRD_PARTY:
+            raise                                                       # an internal error is never swallowed
+        print(_missing_package_text(cmd, top), file=sys.stderr)
+        return 3
+
+
+# R03-52 xv (XV-CLI-DEPS-01): the supported workbench installation (install.sh: the wheel with --no-deps + pins/runtime.lock) carries
+# only what `python -m v9.delta` needs. These importable names belong to the third-party packages the distribution metadata lists
+# (core + extras); a command that needs one of them, when it is absent, ends with exit 3 ("environment unsupported") and a plain
+# message instead of a traceback. Any other missing module is a defect and still raises.
+OPTIONAL_THIRD_PARTY = frozenset({"click", "cryptography", "feedparser", "httpx", "jinja2", "pandas", "psycopg2", "pydantic", "requests",
+                                  "tenacity", "fastapi", "uvicorn", "mcp", "langchain_core", "llama_index"})
+
+
+def _missing_package_text(cmd: str, package: str) -> str:
+    return (f"yuclaw {cmd}: this command needs the Python package '{package}', which this installation does not include. "
+            f"The supported workbench runs with: python -m v9.delta (see the guide). Nothing was changed.\n"
+            f"yuclaw {cmd}\u00a0: cette commande a besoin du paquet Python «\u00a0{package}\u00a0», que cette installation ne contient pas. "
+            f"L’atelier pris en charge se lance avec\u00a0: python -m v9.delta (voir le guide). Rien n’a été modifié.")
 
 
 if __name__ == "__main__":

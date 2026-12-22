@@ -48,7 +48,10 @@ LIMITS = ["A brief packet carries recorded statements, their bindings and the ch
 
 
 def _esc(v) -> str:
-    return html.escape("" if v is None else str(v), quote=True)
+    """R03-31 W02: display text in brief.html follows the v10 reveal convention ([U+202E]); the exact text travels in text/<sha>.txt
+    and brief.json, whose digests are what verification checks. Text without such characters renders byte-identically."""
+    from v9.delta import textsafe as TS
+    return html.escape(TS.reveal(("" if v is None else str(v)).replace("\r\n", "\n")), quote=True)
 
 
 # ------------------------------------------------------------------ readable HTML (static, no scripts, no remote fetches)

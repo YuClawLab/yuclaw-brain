@@ -65,7 +65,7 @@ RE_STAMP = re.compile(r'(built|generated|as of|data through)\s*:?\s*20\d\d-',
 RE_DATA_THROUGH = re.compile(r'data through\s*:?\s*20\d\d-\d\d-\d\d', re.I)
 RE_FRESH_BOX = re.compile(r'<div class="fresh"[^>]*>.*?</div>', re.S)
 RE_STRIP_PHRASE = re.compile(
-    r"(?:Data through \d{4}-\d{2}-\d{2}(?: \(last completed U\.S\. trading day\))?; generated at \d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC\.)"
+    r"(?:Data through \d{4}-\d{2}-\d{2}(?: \((?:last completed U\.S\. trading day|trading-day status unavailable)\))?; generated at \d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC\.)"
     r"|(?:\(last completed U\.S\. trading day[^)]*\) · regenerated (?:daily|weekly))",
     re.I)
 RE_UPDATED = re.compile(r"Updated 20\d\d-\d\d-\d\d")

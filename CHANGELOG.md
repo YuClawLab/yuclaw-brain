@@ -2,6 +2,21 @@
 
 All notable changes to YUCLAW. Format follows [keepachangelog](https://keepachangelog.com/en/1.1.0/).
 
+## [10.0.0] — 2026-12-22
+
+Research and education only. No investment advice.
+
+### Local research workbench
+
+- Follow a payment through eligible cash, restrictions, foreign exchange and dated funding. Compare financing, conversion and dilution scenarios. See which assumptions change an answer.
+- Trace figures to archived sources, review revisions, reopen checkpoints and prepare bilingual briefs. Examine dated Canadian company and ETF holdings information.
+- Preview workbook changes, switch between English and French and check how the current profile handles external requests.
+- Run the workbench with `python -m v9.delta`. The module name is retained for compatibility. Both source and wheel distributions include the workbench and declare the spreadsheet dependency.
+
+### Compatibility and limits
+
+Keep a pre-upgrade backup. Older readers cannot open the new research history format. A refused start can create a diagnostic in the workspace. Native Excel returns, two Mac PDF checks, human comprehension and independent review remain outstanding. See the [English guide](guides/v10/README.md) or [guide en français](guides/v10/FR.md) for current limitations. The 9.1.0 review exception applied only to that version.
+
 ## [9.1.0] — 2026-10-15
 
 Research and education only. Not investment advice.

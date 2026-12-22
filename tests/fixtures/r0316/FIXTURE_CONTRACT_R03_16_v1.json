@@ -1,0 +1,3639 @@
+{
+ "schema": "yuclaw.r03-16.fixture-contract/1",
+ "version": 1,
+ "order_sha256": "b36db2959aefe7c196859ba7950d06d595a2490b3385b3307db4269ab6bb72fd",
+ "frozen_before_product_edits": true,
+ "baseline_head": "320f197bdbeab5d845b02d8a52037cefdd06080f",
+ "units": "USD units (not millions) unless stated; exact decimal/rational arithmetic",
+ "dates": "January/February 2027 calendar dates",
+ "rule": "an independent correction is a new contract version that keeps this expectation and its rationale; a failing expectation is never edited to fit the product",
+ "fixtures": {
+  "F01": {
+   "title": "PRECEDENCE",
+   "stage": "A",
+   "ids": [
+    "R16-R01"
+   ],
+   "cases": {
+    "receipts_first_contradicted": {
+     "plan": {
+      "schema": "yuclaw.funding-plan/1",
+      "semantics": "yuclaw.fplan-semantics/2",
+      "fictional": true,
+      "label": "FICTIONAL FIXTURE (R03-16): no real company, account or instrument — F01 precedence",
+      "money_unit": "USD",
+      "currency": "USD",
+      "share_unit": "shares",
+      "share_class": "common",
+      "entity": "ZZ Fixture Co",
+      "opening_shares": "1000",
+      "horizon_end": "2027-02-28",
+      "next_obligation_beyond_horizon": {
+       "state": "NONE_LISTED",
+       "checked": true
+      },
+      "operating_uses": {
+       "included": [],
+       "omitted": []
+      },
+      "opening": {
+       "as_of": "2027-01-01",
+       "pools": [
+        {
+         "key": "ops",
+         "label": "Operating account",
+         "amount": "0",
+         "entity": "ZZ Fixture Co",
+         "permitted_uses": "ANY",
+         "origin": "ASSUMPTION"
+        }
+       ]
+      },
+      "obligations": [
+       {
+        "id": "P",
+        "date": "2027-01-03",
+        "amount": "10",
+        "use": "debt",
+        "entity": "ZZ Fixture Co",
+        "label": "Payment P",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "receipts": [
+       {
+        "id": "R",
+        "date": "2027-01-03",
+        "amount": "10",
+        "pool": "ops",
+        "entity": "ZZ Fixture Co",
+        "permitted_uses": "ANY",
+        "label": "Receipt R",
+        "origin": "ASSUMPTION",
+        "timing": "CONFIRMED"
+       }
+      ],
+      "facilities": [],
+      "instruments": [],
+      "actions": [],
+      "ordering": {
+       "same_day": "RECEIPTS_FIRST",
+       "basis": "ASSUMPTION",
+       "precedence": [
+        [
+         "R",
+         "P"
+        ]
+       ]
+      },
+      "information_cutoff": "2027-01-01T23:59:59Z"
+     },
+     "expect": {
+      "refused": "FPLAN_ORDER_CONTRADICTION",
+      "when": "before calculation and before save"
+     }
+    },
+    "unknown_keeps_payments_first": {
+     "plan": {
+      "schema": "yuclaw.funding-plan/1",
+      "semantics": "yuclaw.fplan-semantics/2",
+      "fictional": true,
+      "label": "FICTIONAL FIXTURE (R03-16): no real company, account or instrument — F01 precedence",
+      "money_unit": "USD",
+      "currency": "USD",
+      "share_unit": "shares",
+      "share_class": "common",
+      "entity": "ZZ Fixture Co",
+      "opening_shares": "1000",
+      "horizon_end": "2027-02-28",
+      "next_obligation_beyond_horizon": {
+       "state": "NONE_LISTED",
+       "checked": true
+      },
+      "operating_uses": {
+       "included": [],
+       "omitted": []
+      },
+      "opening": {
+       "as_of": "2027-01-01",
+       "pools": [
+        {
+         "key": "ops",
+         "label": "Operating account",
+         "amount": "0",
+         "entity": "ZZ Fixture Co",
+         "permitted_uses": "ANY",
+         "origin": "ASSUMPTION"
+        }
+       ]
+      },
+      "obligations": [
+       {
+        "id": "P",
+        "date": "2027-01-03",
+        "amount": "10",
+        "use": "debt",
+        "entity": "ZZ Fixture Co",
+        "label": "Payment P",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "receipts": [
+       {
+        "id": "R",
+        "date": "2027-01-03",
+        "amount": "10",
+        "pool": "ops",
+        "entity": "ZZ Fixture Co",
+        "permitted_uses": "ANY",
+        "label": "Receipt R",
+        "origin": "ASSUMPTION",
+        "timing": "CONFIRMED"
+       }
+      ],
+      "facilities": [],
+      "instruments": [],
+      "actions": [],
+      "ordering": {
+       "same_day": "UNKNOWN",
+       "precedence": [
+        [
+         "R",
+         "P"
+        ]
+       ]
+      },
+      "information_cutoff": "2027-01-01T23:59:59Z"
+     },
+     "expect": {
+      "orders_tested": [
+       "PAYMENTS_FIRST"
+      ],
+      "orders_excluded": {
+       "RECEIPTS_FIRST": "contradicts R after P"
+      },
+      "P": {
+       "paid": "0",
+       "unpaid": "10"
+      },
+      "end_cash": "10"
+     }
+    },
+    "p_after_r_receipts_first": {
+     "plan": {
+      "schema": "yuclaw.funding-plan/1",
+      "semantics": "yuclaw.fplan-semantics/2",
+      "fictional": true,
+      "label": "FICTIONAL FIXTURE (R03-16): no real company, account or instrument — F01 precedence",
+      "money_unit": "USD",
+      "currency": "USD",
+      "share_unit": "shares",
+      "share_class": "common",
+      "entity": "ZZ Fixture Co",
+      "opening_shares": "1000",
+      "horizon_end": "2027-02-28",
+      "next_obligation_beyond_horizon": {
+       "state": "NONE_LISTED",
+       "checked": true
+      },
+      "operating_uses": {
+       "included": [],
+       "omitted": []
+      },
+      "opening": {
+       "as_of": "2027-01-01",
+       "pools": [
+        {
+         "key": "ops",
+         "label": "Operating account",
+         "amount": "0",
+         "entity": "ZZ Fixture Co",
+         "permitted_uses": "ANY",
+         "origin": "ASSUMPTION"
+        }
+       ]
+      },
+      "obligations": [
+       {
+        "id": "P",
+        "date": "2027-01-03",
+        "amount": "10",
+        "use": "debt",
+        "entity": "ZZ Fixture Co",
+        "label": "Payment P",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "receipts": [
+       {
+        "id": "R",
+        "date": "2027-01-03",
+        "amount": "10",
+        "pool": "ops",
+        "entity": "ZZ Fixture Co",
+        "permitted_uses": "ANY",
+        "label": "Receipt R",
+        "origin": "ASSUMPTION",
+        "timing": "CONFIRMED"
+       }
+      ],
+      "facilities": [],
+      "instruments": [],
+      "actions": [],
+      "ordering": {
+       "same_day": "RECEIPTS_FIRST",
+       "basis": "ASSUMPTION",
+       "precedence": [
+        [
+         "P",
+         "R"
+        ]
+       ]
+      },
+      "information_cutoff": "2027-01-01T23:59:59Z"
+     },
+     "expect": {
+      "orders_tested": [
+       "RECEIPTS_FIRST"
+      ],
+      "P": {
+       "paid": "10",
+       "unpaid": "0"
+      },
+      "end_cash": "0"
+     }
+    },
+    "unknown_reference": {
+     "plan": {
+      "schema": "yuclaw.funding-plan/1",
+      "semantics": "yuclaw.fplan-semantics/2",
+      "fictional": true,
+      "label": "FICTIONAL FIXTURE (R03-16): no real company, account or instrument — F01 precedence",
+      "money_unit": "USD",
+      "currency": "USD",
+      "share_unit": "shares",
+      "share_class": "common",
+      "entity": "ZZ Fixture Co",
+      "opening_shares": "1000",
+      "horizon_end": "2027-02-28",
+      "next_obligation_beyond_horizon": {
+       "state": "NONE_LISTED",
+       "checked": true
+      },
+      "operating_uses": {
+       "included": [],
+       "omitted": []
+      },
+      "opening": {
+       "as_of": "2027-01-01",
+       "pools": [
+        {
+         "key": "ops",
+         "label": "Operating account",
+         "amount": "0",
+         "entity": "ZZ Fixture Co",
+         "permitted_uses": "ANY",
+         "origin": "ASSUMPTION"
+        }
+       ]
+      },
+      "obligations": [
+       {
+        "id": "P",
+        "date": "2027-01-03",
+        "amount": "10",
+        "use": "debt",
+        "entity": "ZZ Fixture Co",
+        "label": "Payment P",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "receipts": [
+       {
+        "id": "R",
+        "date": "2027-01-03",
+        "amount": "10",
+        "pool": "ops",
+        "entity": "ZZ Fixture Co",
+        "permitted_uses": "ANY",
+        "label": "Receipt R",
+        "origin": "ASSUMPTION",
+        "timing": "CONFIRMED"
+       }
+      ],
+      "facilities": [],
+      "instruments": [],
+      "actions": [],
+      "ordering": {
+       "same_day": "UNKNOWN",
+       "precedence": [
+        [
+         "R",
+         "NOPE"
+        ]
+       ]
+      },
+      "information_cutoff": "2027-01-01T23:59:59Z"
+     },
+     "expect": {
+      "refused": "FPLAN_ORDER_UNKNOWN_REF"
+     }
+    },
+    "self_edge": {
+     "plan": {
+      "schema": "yuclaw.funding-plan/1",
+      "semantics": "yuclaw.fplan-semantics/2",
+      "fictional": true,
+      "label": "FICTIONAL FIXTURE (R03-16): no real company, account or instrument — F01 precedence",
+      "money_unit": "USD",
+      "currency": "USD",
+      "share_unit": "shares",
+      "share_class": "common",
+      "entity": "ZZ Fixture Co",
+      "opening_shares": "1000",
+      "horizon_end": "2027-02-28",
+      "next_obligation_beyond_horizon": {
+       "state": "NONE_LISTED",
+       "checked": true
+      },
+      "operating_uses": {
+       "included": [],
+       "omitted": []
+      },
+      "opening": {
+       "as_of": "2027-01-01",
+       "pools": [
+        {
+         "key": "ops",
+         "label": "Operating account",
+         "amount": "0",
+         "entity": "ZZ Fixture Co",
+         "permitted_uses": "ANY",
+         "origin": "ASSUMPTION"
+        }
+       ]
+      },
+      "obligations": [
+       {
+        "id": "P",
+        "date": "2027-01-03",
+        "amount": "10",
+        "use": "debt",
+        "entity": "ZZ Fixture Co",
+        "label": "Payment P",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "receipts": [
+       {
+        "id": "R",
+        "date": "2027-01-03",
+        "amount": "10",
+        "pool": "ops",
+        "entity": "ZZ Fixture Co",
+        "permitted_uses": "ANY",
+        "label": "Receipt R",
+        "origin": "ASSUMPTION",
+        "timing": "CONFIRMED"
+       }
+      ],
+      "facilities": [],
+      "instruments": [],
+      "actions": [],
+      "ordering": {
+       "same_day": "UNKNOWN",
+       "precedence": [
+        [
+         "P",
+         "P"
+        ]
+       ]
+      },
+      "information_cutoff": "2027-01-01T23:59:59Z"
+     },
+     "expect": {
+      "refused": "FPLAN_ORDER_SELF_EDGE"
+     }
+    },
+    "cross_date_edge": {
+     "plan": {
+      "schema": "yuclaw.funding-plan/1",
+      "semantics": "yuclaw.fplan-semantics/2",
+      "fictional": true,
+      "label": "FICTIONAL FIXTURE (R03-16): no real company, account or instrument — F01 precedence",
+      "money_unit": "USD",
+      "currency": "USD",
+      "share_unit": "shares",
+      "share_class": "common",
+      "entity": "ZZ Fixture Co",
+      "opening_shares": "1000",
+      "horizon_end": "2027-02-28",
+      "next_obligation_beyond_horizon": {
+       "state": "NONE_LISTED",
+       "checked": true
+      },
+      "operating_uses": {
+       "included": [],
+       "omitted": []
+      },
+      "opening": {
+       "as_of": "2027-01-01",
+       "pools": [
+        {
+         "key": "ops",
+         "label": "Operating account",
+         "amount": "0",
+         "entity": "ZZ Fixture Co",
+         "permitted_uses": "ANY",
+         "origin": "ASSUMPTION"
+        }
+       ]
+      },
+      "obligations": [
+       {
+        "id": "P",
+        "date": "2027-01-04",
+        "amount": "10",
+        "use": "debt",
+        "entity": "ZZ Fixture Co",
+        "label": "Payment P",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "receipts": [
+       {
+        "id": "R",
+        "date": "2027-01-03",
+        "amount": "10",
+        "pool": "ops",
+        "entity": "ZZ Fixture Co",
+        "permitted_uses": "ANY",
+        "label": "Receipt R",
+        "origin": "ASSUMPTION",
+        "timing": "CONFIRMED"
+       }
+      ],
+      "facilities": [],
+      "instruments": [],
+      "actions": [],
+      "ordering": {
+       "same_day": "UNKNOWN",
+       "precedence": [
+        [
+         "R",
+         "P"
+        ]
+       ]
+      },
+      "information_cutoff": "2027-01-01T23:59:59Z"
+     },
+     "expect": {
+      "refused": "FPLAN_ORDER_CROSS_DATE"
+     }
+    },
+    "cycle": {
+     "plan": {
+      "schema": "yuclaw.funding-plan/1",
+      "semantics": "yuclaw.fplan-semantics/2",
+      "fictional": true,
+      "label": "FICTIONAL FIXTURE (R03-16): no real company, account or instrument — F01 precedence",
+      "money_unit": "USD",
+      "currency": "USD",
+      "share_unit": "shares",
+      "share_class": "common",
+      "entity": "ZZ Fixture Co",
+      "opening_shares": "1000",
+      "horizon_end": "2027-02-28",
+      "next_obligation_beyond_horizon": {
+       "state": "NONE_LISTED",
+       "checked": true
+      },
+      "operating_uses": {
+       "included": [],
+       "omitted": []
+      },
+      "opening": {
+       "as_of": "2027-01-01",
+       "pools": [
+        {
+         "key": "ops",
+         "label": "Operating account",
+         "amount": "0",
+         "entity": "ZZ Fixture Co",
+         "permitted_uses": "ANY",
+         "origin": "ASSUMPTION"
+        }
+       ]
+      },
+      "obligations": [
+       {
+        "id": "P",
+        "date": "2027-01-03",
+        "amount": "10",
+        "use": "debt",
+        "entity": "ZZ Fixture Co",
+        "label": "Payment P",
+        "origin": "ASSUMPTION"
+       },
+       {
+        "id": "Q",
+        "date": "2027-01-03",
+        "amount": "1",
+        "use": "debt",
+        "entity": "ZZ Fixture Co",
+        "label": "Payment Q",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "receipts": [
+       {
+        "id": "R",
+        "date": "2027-01-03",
+        "amount": "10",
+        "pool": "ops",
+        "entity": "ZZ Fixture Co",
+        "permitted_uses": "ANY",
+        "label": "Receipt R",
+        "origin": "ASSUMPTION",
+        "timing": "CONFIRMED"
+       }
+      ],
+      "facilities": [],
+      "instruments": [],
+      "actions": [],
+      "ordering": {
+       "same_day": "UNKNOWN",
+       "precedence": [
+        [
+         "P",
+         "Q"
+        ],
+        [
+         "Q",
+         "P"
+        ]
+       ]
+      },
+      "information_cutoff": "2027-01-01T23:59:59Z"
+     },
+     "expect": {
+      "refused": "FPLAN_ORDER_CYCLE"
+     }
+    },
+    "interest_prefix_not_boundary": {
+     "plan": {
+      "schema": "yuclaw.funding-plan/1",
+      "semantics": "yuclaw.fplan-semantics/2",
+      "fictional": true,
+      "label": "FICTIONAL FIXTURE (R03-16): no real company, account or instrument — F01 prefix",
+      "money_unit": "USD",
+      "currency": "USD",
+      "share_unit": "shares",
+      "share_class": "common",
+      "entity": "ZZ Fixture Co",
+      "opening_shares": "1000",
+      "horizon_end": "2027-02-28",
+      "next_obligation_beyond_horizon": {
+       "state": "NONE_LISTED",
+       "checked": true
+      },
+      "operating_uses": {
+       "included": [],
+       "omitted": []
+      },
+      "opening": {
+       "as_of": "2027-01-01",
+       "pools": [
+        {
+         "key": "ops",
+         "label": "Operating account",
+         "amount": "0",
+         "entity": "ZZ Fixture Co",
+         "permitted_uses": "ANY",
+         "origin": "ASSUMPTION"
+        }
+       ]
+      },
+      "obligations": [
+       {
+        "id": "P",
+        "date": "2027-01-03",
+        "amount": "10",
+        "use": "debt",
+        "entity": "ZZ Fixture Co",
+        "label": "Payment P",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "receipts": [],
+      "facilities": [
+       {
+        "id": "F",
+        "kind": "NON_REVOLVING",
+        "capacity": "100",
+        "outstanding": "0",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "instruments": [],
+      "actions": [
+       {
+        "id": "D1",
+        "kind": "DRAW",
+        "facility": "F",
+        "gross": "10",
+        "fee": {
+         "amount": "0"
+        },
+        "date": "2027-01-03",
+        "timing": "CONFIRMED",
+        "pool": "ops",
+        "entity": "ZZ Fixture Co",
+        "permitted_uses": "ANY",
+        "label": "Draw 10",
+        "origin": "ASSUMPTION",
+        "interest_events": [
+         {
+          "date": "2027-01-10",
+          "amount": "1",
+          "interest_basis": {
+           "kind": "FIXED_STATED_CASH",
+           "origin": "ASSUMPTION",
+           "text": "FICTIONAL fixed"
+          }
+         }
+        ]
+       }
+      ],
+      "ordering": {
+       "same_day": "UNKNOWN",
+       "precedence": [
+        [
+         "P",
+         "D1"
+        ]
+       ]
+      },
+      "information_cutoff": "2027-01-01T23:59:59Z"
+     },
+     "expect": {
+      "edge_resolution": {
+       "D1": [
+        "D1:receipt"
+       ]
+      },
+      "not_in_boundary": [
+       "D1:interest:1"
+      ],
+      "orders_tested": [
+       "RECEIPTS_FIRST"
+      ],
+      "P": {
+       "paid": "10"
+      }
+     },
+     "and": {
+      "precedence": [
+       [
+        "P",
+        "D1:interest:1"
+       ]
+      ],
+      "expect_refused": "FPLAN_ORDER_CROSS_DATE"
+     }
+    },
+    "three_event_interleaving": {
+     "plan": {
+      "schema": "yuclaw.funding-plan/1",
+      "semantics": "yuclaw.fplan-semantics/2",
+      "fictional": true,
+      "label": "FICTIONAL FIXTURE (R03-16): no real company, account or instrument — F01 interleaving",
+      "money_unit": "USD",
+      "currency": "USD",
+      "share_unit": "shares",
+      "share_class": "common",
+      "entity": "ZZ Fixture Co",
+      "opening_shares": "1000",
+      "horizon_end": "2027-02-28",
+      "next_obligation_beyond_horizon": {
+       "state": "NONE_LISTED",
+       "checked": true
+      },
+      "operating_uses": {
+       "included": [],
+       "omitted": []
+      },
+      "opening": {
+       "as_of": "2027-01-01",
+       "pools": [
+        {
+         "key": "ops",
+         "label": "Operating account",
+         "amount": "0",
+         "entity": "ZZ Fixture Co",
+         "permitted_uses": "ANY",
+         "origin": "ASSUMPTION"
+        }
+       ]
+      },
+      "obligations": [
+       {
+        "id": "P1",
+        "date": "2027-01-03",
+        "amount": "4",
+        "use": "debt",
+        "entity": "ZZ Fixture Co",
+        "label": "Payment P1",
+        "origin": "ASSUMPTION"
+       },
+       {
+        "id": "P2",
+        "date": "2027-01-03",
+        "amount": "6",
+        "use": "debt",
+        "entity": "ZZ Fixture Co",
+        "label": "Payment P2",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "receipts": [
+       {
+        "id": "R1",
+        "date": "2027-01-03",
+        "amount": "10",
+        "pool": "ops",
+        "entity": "ZZ Fixture Co",
+        "permitted_uses": "ANY",
+        "label": "Receipt R1",
+        "origin": "ASSUMPTION",
+        "timing": "CONFIRMED"
+       }
+      ],
+      "facilities": [],
+      "instruments": [],
+      "actions": [],
+      "ordering": {
+       "same_day": "UNKNOWN",
+       "precedence": [
+        [
+         "R1",
+         "P1"
+        ]
+       ]
+      },
+      "information_cutoff": "2027-01-01T23:59:59Z"
+     },
+     "expect": {
+      "orders_tested": [
+       "PAYMENTS_FIRST"
+      ],
+      "orders_excluded": {
+       "RECEIPTS_FIRST": "contradicts R1 after P1"
+      },
+      "named": {
+       "P1": {
+        "unpaid": "4"
+       },
+       "P2": {
+        "unpaid": "6"
+       },
+       "end_cash": "10"
+      },
+      "edge_consistent_counterexample": {
+       "order": [
+        "P1",
+        "R1",
+        "P2"
+       ],
+       "P1": {
+        "unpaid": "4"
+       },
+       "P2": {
+        "paid": "6",
+        "unpaid": "0"
+       },
+       "end_cash": "4"
+      },
+      "P2_state": "order-dependent (never a universal shortfall)",
+      "P1_state": "short in every edge-consistent order of this day"
+     }
+    },
+    "fee_post_disbursement": {
+     "plan": {
+      "schema": "yuclaw.funding-plan/1",
+      "semantics": "yuclaw.fplan-semantics/2",
+      "fictional": true,
+      "label": "FICTIONAL FIXTURE (R03-16): no real company, account or instrument — F01 post fee",
+      "money_unit": "USD",
+      "currency": "USD",
+      "share_unit": "shares",
+      "share_class": "common",
+      "entity": "ZZ Fixture Co",
+      "opening_shares": "1000",
+      "horizon_end": "2027-02-28",
+      "next_obligation_beyond_horizon": {
+       "state": "NONE_LISTED",
+       "checked": true
+      },
+      "operating_uses": {
+       "included": [],
+       "omitted": []
+      },
+      "opening": {
+       "as_of": "2027-01-01",
+       "pools": [
+        {
+         "key": "ops",
+         "label": "Operating account",
+         "amount": "0",
+         "entity": "ZZ Fixture Co",
+         "permitted_uses": "ANY",
+         "origin": "ASSUMPTION"
+        }
+       ]
+      },
+      "obligations": [],
+      "receipts": [],
+      "facilities": [
+       {
+        "id": "F",
+        "kind": "NON_REVOLVING",
+        "capacity": "100",
+        "outstanding": "0",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "instruments": [],
+      "actions": [
+       {
+        "id": "D",
+        "kind": "DRAW",
+        "facility": "F",
+        "gross": "10",
+        "fee": {
+         "amount": "2",
+         "timing": "POST_DISBURSEMENT"
+        },
+        "date": "2027-01-03",
+        "timing": "CONFIRMED",
+        "pool": "ops",
+        "entity": "ZZ Fixture Co",
+        "permitted_uses": "ANY",
+        "label": "Draw 10",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "ordering": {
+       "same_day": "UNKNOWN"
+      },
+      "information_cutoff": "2027-01-01T23:59:59Z"
+     },
+     "expect": {
+      "every_named_scenario": {
+       "end_cash": "8",
+       "fee_paid": "2"
+      }
+     }
+    },
+    "fee_withheld": {
+     "plan": {
+      "schema": "yuclaw.funding-plan/1",
+      "semantics": "yuclaw.fplan-semantics/2",
+      "fictional": true,
+      "label": "FICTIONAL FIXTURE (R03-16): no real company, account or instrument — F01 withheld fee",
+      "money_unit": "USD",
+      "currency": "USD",
+      "share_unit": "shares",
+      "share_class": "common",
+      "entity": "ZZ Fixture Co",
+      "opening_shares": "1000",
+      "horizon_end": "2027-02-28",
+      "next_obligation_beyond_horizon": {
+       "state": "NONE_LISTED",
+       "checked": true
+      },
+      "operating_uses": {
+       "included": [],
+       "omitted": []
+      },
+      "opening": {
+       "as_of": "2027-01-01",
+       "pools": [
+        {
+         "key": "ops",
+         "label": "Operating account",
+         "amount": "0",
+         "entity": "ZZ Fixture Co",
+         "permitted_uses": "ANY",
+         "origin": "ASSUMPTION"
+        }
+       ]
+      },
+      "obligations": [],
+      "receipts": [],
+      "facilities": [
+       {
+        "id": "F",
+        "kind": "NON_REVOLVING",
+        "capacity": "100",
+        "outstanding": "0",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "instruments": [],
+      "actions": [
+       {
+        "id": "D",
+        "kind": "DRAW",
+        "facility": "F",
+        "gross": "10",
+        "fee": {
+         "amount": "2",
+         "timing": "WITHHELD"
+        },
+        "date": "2027-01-03",
+        "timing": "CONFIRMED",
+        "pool": "ops",
+        "entity": "ZZ Fixture Co",
+        "permitted_uses": "ANY",
+        "label": "Draw 10",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "ordering": {
+       "same_day": "UNKNOWN"
+      },
+      "information_cutoff": "2027-01-01T23:59:59Z"
+     },
+     "expect": {
+      "net_receipt": "8",
+      "end_cash": "8",
+      "no_separate_fee_outflow": true
+     }
+    },
+    "fee_pre_disbursement": {
+     "plan": {
+      "schema": "yuclaw.funding-plan/1",
+      "semantics": "yuclaw.fplan-semantics/2",
+      "fictional": true,
+      "label": "FICTIONAL FIXTURE (R03-16): no real company, account or instrument — F01 pre fee",
+      "money_unit": "USD",
+      "currency": "USD",
+      "share_unit": "shares",
+      "share_class": "common",
+      "entity": "ZZ Fixture Co",
+      "opening_shares": "1000",
+      "horizon_end": "2027-02-28",
+      "next_obligation_beyond_horizon": {
+       "state": "NONE_LISTED",
+       "checked": true
+      },
+      "operating_uses": {
+       "included": [],
+       "omitted": []
+      },
+      "opening": {
+       "as_of": "2027-01-01",
+       "pools": [
+        {
+         "key": "ops",
+         "label": "Operating account",
+         "amount": "0",
+         "entity": "ZZ Fixture Co",
+         "permitted_uses": "ANY",
+         "origin": "ASSUMPTION"
+        }
+       ]
+      },
+      "obligations": [],
+      "receipts": [],
+      "facilities": [
+       {
+        "id": "F",
+        "kind": "NON_REVOLVING",
+        "capacity": "100",
+        "outstanding": "0",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "instruments": [],
+      "actions": [
+       {
+        "id": "D",
+        "kind": "DRAW",
+        "facility": "F",
+        "gross": "10",
+        "fee": {
+         "amount": "2",
+         "timing": "PRE_DISBURSEMENT"
+        },
+        "date": "2027-01-03",
+        "timing": "CONFIRMED",
+        "pool": "ops",
+        "entity": "ZZ Fixture Co",
+        "permitted_uses": "ANY",
+        "label": "Draw 10",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "ordering": {
+       "same_day": "UNKNOWN"
+      },
+      "information_cutoff": "2027-01-01T23:59:59Z"
+     },
+     "expect": {
+      "every_named_scenario": {
+       "fee_unpaid": "2",
+       "end_cash": "10"
+      },
+      "no_late_cure": true
+     }
+    },
+    "fee_timing_unknown": {
+     "plan": {
+      "schema": "yuclaw.funding-plan/1",
+      "semantics": "yuclaw.fplan-semantics/2",
+      "fictional": true,
+      "label": "FICTIONAL FIXTURE (R03-16): no real company, account or instrument — F01 unknown fee",
+      "money_unit": "USD",
+      "currency": "USD",
+      "share_unit": "shares",
+      "share_class": "common",
+      "entity": "ZZ Fixture Co",
+      "opening_shares": "1000",
+      "horizon_end": "2027-02-28",
+      "next_obligation_beyond_horizon": {
+       "state": "NONE_LISTED",
+       "checked": true
+      },
+      "operating_uses": {
+       "included": [],
+       "omitted": []
+      },
+      "opening": {
+       "as_of": "2027-01-01",
+       "pools": [
+        {
+         "key": "ops",
+         "label": "Operating account",
+         "amount": "0",
+         "entity": "ZZ Fixture Co",
+         "permitted_uses": "ANY",
+         "origin": "ASSUMPTION"
+        }
+       ]
+      },
+      "obligations": [],
+      "receipts": [],
+      "facilities": [
+       {
+        "id": "F",
+        "kind": "NON_REVOLVING",
+        "capacity": "100",
+        "outstanding": "0",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "instruments": [],
+      "actions": [
+       {
+        "id": "D",
+        "kind": "DRAW",
+        "facility": "F",
+        "gross": "10",
+        "fee": {
+         "amount": "2",
+         "timing": "UNKNOWN"
+        },
+        "date": "2027-01-03",
+        "timing": "CONFIRMED",
+        "pool": "ops",
+        "entity": "ZZ Fixture Co",
+        "permitted_uses": "ANY",
+        "label": "Draw 10",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "ordering": {
+       "same_day": "UNKNOWN"
+      },
+      "information_cutoff": "2027-01-01T23:59:59Z"
+     },
+     "expect": {
+      "fee_state": "order-dependent / unresolved",
+      "claim": "NOT_SHOWN"
+     }
+    }
+   }
+  },
+  "F02": {
+   "title": "INTEREST SCOPE",
+   "stage": "A",
+   "ids": [
+    "R16-R02"
+   ],
+   "reference_arithmetic_only": "principal 100 at 10% with half-year factors 1/2 and 1/2 and retirement 40 between periods: 5 + 3 = 8 versus 10 without retirement; NOT implemented, never output as verified",
+   "cases": {
+    "principal_dependent_after_decrease": {
+     "plan": {
+      "schema": "yuclaw.funding-plan/1",
+      "semantics": "yuclaw.fplan-semantics/2",
+      "fictional": true,
+      "label": "FICTIONAL FIXTURE (R03-16): no real company, account or instrument — F02 decrease",
+      "money_unit": "USD",
+      "currency": "USD",
+      "share_unit": "shares",
+      "share_class": "common",
+      "entity": "ZZ Fixture Co",
+      "opening_shares": "1000",
+      "horizon_end": "2027-02-28",
+      "next_obligation_beyond_horizon": {
+       "state": "NONE_LISTED",
+       "checked": true
+      },
+      "operating_uses": {
+       "included": [],
+       "omitted": []
+      },
+      "opening": {
+       "as_of": "2027-01-01",
+       "pools": [
+        {
+         "key": "ops",
+         "label": "Operating account",
+         "amount": "200",
+         "entity": "ZZ Fixture Co",
+         "permitted_uses": "ANY",
+         "origin": "ASSUMPTION"
+        }
+       ]
+      },
+      "obligations": [
+       {
+        "id": "I1",
+        "date": "2027-01-30",
+        "amount": "5",
+        "use": "debt",
+        "entity": "ZZ Fixture Co",
+        "label": "Payment I1",
+        "origin": "ASSUMPTION",
+        "instrument": "N",
+        "instrument_role": "INTEREST",
+        "interest_basis": {
+         "kind": "PRINCIPAL_DEPENDENT_NOT_MODELLED",
+         "origin": "ASSUMPTION"
+        }
+       },
+       {
+        "id": "I2",
+        "date": "2027-02-28",
+        "amount": "5",
+        "use": "debt",
+        "entity": "ZZ Fixture Co",
+        "label": "Payment I2",
+        "origin": "ASSUMPTION",
+        "instrument": "N",
+        "instrument_role": "INTEREST",
+        "interest_basis": {
+         "kind": "PRINCIPAL_DEPENDENT_NOT_MODELLED",
+         "origin": "ASSUMPTION"
+        }
+       }
+      ],
+      "receipts": [],
+      "facilities": [],
+      "instruments": [
+       {
+        "id": "N",
+        "label": "Fictional note N",
+        "principal": "100",
+        "conversion": {
+         "form": "PRICE",
+         "value": "1",
+         "origin": "ASSUMPTION"
+        },
+        "share_policy": "FLOOR_NO_CASH",
+        "features": [],
+        "partial_settlement": {
+         "permitted": true,
+         "origin": "ASSUMPTION",
+         "text": "fictional"
+        },
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "actions": [
+       {
+        "id": "CV40",
+        "kind": "CONVERT",
+        "instrument": "N",
+        "principal": "40",
+        "date": "2027-01-31",
+        "entity": "ZZ Fixture Co",
+        "label": "Convert 40 (principal decrease)",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "ordering": {
+       "same_day": "UNKNOWN"
+      },
+      "information_cutoff": "2027-01-01T23:59:59Z"
+     },
+     "expect": {
+      "I1": {
+       "amount": "5",
+       "state": "PAID"
+      },
+      "I2": {
+       "amount": null,
+       "amount_state": "UNRESOLVED_PRINCIPAL_CHANGED",
+       "not": [
+        "8",
+        "10",
+        "5"
+       ]
+      },
+      "claim": "NOT_SHOWN"
+     }
+    },
+    "unknown_basis_after_decrease": {
+     "plan": {
+      "schema": "yuclaw.funding-plan/1",
+      "semantics": "yuclaw.fplan-semantics/2",
+      "fictional": true,
+      "label": "FICTIONAL FIXTURE (R03-16): no real company, account or instrument — F02 unknown basis",
+      "money_unit": "USD",
+      "currency": "USD",
+      "share_unit": "shares",
+      "share_class": "common",
+      "entity": "ZZ Fixture Co",
+      "opening_shares": "1000",
+      "horizon_end": "2027-02-28",
+      "next_obligation_beyond_horizon": {
+       "state": "NONE_LISTED",
+       "checked": true
+      },
+      "operating_uses": {
+       "included": [],
+       "omitted": []
+      },
+      "opening": {
+       "as_of": "2027-01-01",
+       "pools": [
+        {
+         "key": "ops",
+         "label": "Operating account",
+         "amount": "200",
+         "entity": "ZZ Fixture Co",
+         "permitted_uses": "ANY",
+         "origin": "ASSUMPTION"
+        }
+       ]
+      },
+      "obligations": [
+       {
+        "id": "I2",
+        "date": "2027-02-28",
+        "amount": "5",
+        "use": "debt",
+        "entity": "ZZ Fixture Co",
+        "label": "Payment I2",
+        "origin": "ASSUMPTION",
+        "instrument": "N",
+        "instrument_role": "INTEREST",
+        "interest_basis": {
+         "kind": "UNKNOWN",
+         "origin": "ASSUMPTION"
+        }
+       }
+      ],
+      "receipts": [],
+      "facilities": [],
+      "instruments": [
+       {
+        "id": "N",
+        "label": "Fictional note N",
+        "principal": "100",
+        "conversion": {
+         "form": "PRICE",
+         "value": "1",
+         "origin": "ASSUMPTION"
+        },
+        "share_policy": "FLOOR_NO_CASH",
+        "features": [],
+        "partial_settlement": {
+         "permitted": true,
+         "origin": "ASSUMPTION",
+         "text": "fictional"
+        },
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "actions": [
+       {
+        "id": "CV40",
+        "kind": "CONVERT",
+        "instrument": "N",
+        "principal": "40",
+        "date": "2027-01-31",
+        "entity": "ZZ Fixture Co",
+        "label": "Convert 40 (principal decrease)",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "ordering": {
+       "same_day": "UNKNOWN"
+      },
+      "information_cutoff": "2027-01-01T23:59:59Z"
+     },
+     "expect": {
+      "I2": {
+       "amount": null,
+       "amount_state": "UNRESOLVED_PRINCIPAL_CHANGED"
+      }
+     }
+    },
+    "missing_basis_is_unknown": {
+     "plan": {
+      "schema": "yuclaw.funding-plan/1",
+      "semantics": "yuclaw.fplan-semantics/2",
+      "fictional": true,
+      "label": "FICTIONAL FIXTURE (R03-16): no real company, account or instrument — F02 missing basis",
+      "money_unit": "USD",
+      "currency": "USD",
+      "share_unit": "shares",
+      "share_class": "common",
+      "entity": "ZZ Fixture Co",
+      "opening_shares": "1000",
+      "horizon_end": "2027-02-28",
+      "next_obligation_beyond_horizon": {
+       "state": "NONE_LISTED",
+       "checked": true
+      },
+      "operating_uses": {
+       "included": [],
+       "omitted": []
+      },
+      "opening": {
+       "as_of": "2027-01-01",
+       "pools": [
+        {
+         "key": "ops",
+         "label": "Operating account",
+         "amount": "200",
+         "entity": "ZZ Fixture Co",
+         "permitted_uses": "ANY",
+         "origin": "ASSUMPTION"
+        }
+       ]
+      },
+      "obligations": [
+       {
+        "id": "I2",
+        "date": "2027-02-28",
+        "amount": "5",
+        "use": "debt",
+        "entity": "ZZ Fixture Co",
+        "label": "Payment I2",
+        "origin": "ASSUMPTION",
+        "instrument": "N",
+        "instrument_role": "INTEREST"
+       }
+      ],
+      "receipts": [],
+      "facilities": [],
+      "instruments": [
+       {
+        "id": "N",
+        "label": "Fictional note N",
+        "principal": "100",
+        "conversion": {
+         "form": "PRICE",
+         "value": "1",
+         "origin": "ASSUMPTION"
+        },
+        "share_policy": "FLOOR_NO_CASH",
+        "features": [],
+        "partial_settlement": {
+         "permitted": true,
+         "origin": "ASSUMPTION",
+         "text": "fictional"
+        },
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "actions": [
+       {
+        "id": "CV40",
+        "kind": "CONVERT",
+        "instrument": "N",
+        "principal": "40",
+        "date": "2027-01-31",
+        "entity": "ZZ Fixture Co",
+        "label": "Convert 40 (principal decrease)",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "ordering": {
+       "same_day": "UNKNOWN"
+      },
+      "information_cutoff": "2027-01-01T23:59:59Z"
+     },
+     "expect": {
+      "I2": {
+       "amount": null,
+       "basis_recorded": "UNKNOWN (missing input; never defaulted to fixed cash)"
+      }
+     }
+    },
+    "fixed_stated_cash": {
+     "plan": {
+      "schema": "yuclaw.funding-plan/1",
+      "semantics": "yuclaw.fplan-semantics/2",
+      "fictional": true,
+      "label": "FICTIONAL FIXTURE (R03-16): no real company, account or instrument — F02 fixed",
+      "money_unit": "USD",
+      "currency": "USD",
+      "share_unit": "shares",
+      "share_class": "common",
+      "entity": "ZZ Fixture Co",
+      "opening_shares": "1000",
+      "horizon_end": "2027-02-28",
+      "next_obligation_beyond_horizon": {
+       "state": "NONE_LISTED",
+       "checked": true
+      },
+      "operating_uses": {
+       "included": [],
+       "omitted": []
+      },
+      "opening": {
+       "as_of": "2027-01-01",
+       "pools": [
+        {
+         "key": "ops",
+         "label": "Operating account",
+         "amount": "200",
+         "entity": "ZZ Fixture Co",
+         "permitted_uses": "ANY",
+         "origin": "ASSUMPTION"
+        }
+       ]
+      },
+      "obligations": [
+       {
+        "id": "I2",
+        "date": "2027-02-28",
+        "amount": "10",
+        "use": "debt",
+        "entity": "ZZ Fixture Co",
+        "label": "Payment I2",
+        "origin": "ASSUMPTION",
+        "instrument": "N",
+        "instrument_role": "INTEREST",
+        "interest_basis": {
+         "kind": "FIXED_STATED_CASH",
+         "origin": "ASSUMPTION",
+         "text": "FICTIONAL: a fixed cash amount stated independently of the remaining principal"
+        }
+       }
+      ],
+      "receipts": [],
+      "facilities": [],
+      "instruments": [
+       {
+        "id": "N",
+        "label": "Fictional note N",
+        "principal": "100",
+        "conversion": {
+         "form": "PRICE",
+         "value": "1",
+         "origin": "ASSUMPTION"
+        },
+        "share_policy": "FLOOR_NO_CASH",
+        "features": [],
+        "partial_settlement": {
+         "permitted": true,
+         "origin": "ASSUMPTION",
+         "text": "fictional"
+        },
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "actions": [
+       {
+        "id": "CV40",
+        "kind": "CONVERT",
+        "instrument": "N",
+        "principal": "40",
+        "date": "2027-01-31",
+        "entity": "ZZ Fixture Co",
+        "label": "Convert 40 (principal decrease)",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "ordering": {
+       "same_day": "UNKNOWN"
+      },
+      "information_cutoff": "2027-01-01T23:59:59Z"
+     },
+     "expect": {
+      "I2": {
+       "amount": "10",
+       "state": "PAID",
+       "basis": "FIXED_STATED_CASH",
+       "origin": "ASSUMPTION"
+      }
+     }
+    },
+    "same_day_change": {
+     "plan": {
+      "schema": "yuclaw.funding-plan/1",
+      "semantics": "yuclaw.fplan-semantics/2",
+      "fictional": true,
+      "label": "FICTIONAL FIXTURE (R03-16): no real company, account or instrument — F02 same day",
+      "money_unit": "USD",
+      "currency": "USD",
+      "share_unit": "shares",
+      "share_class": "common",
+      "entity": "ZZ Fixture Co",
+      "opening_shares": "1000",
+      "horizon_end": "2027-02-28",
+      "next_obligation_beyond_horizon": {
+       "state": "NONE_LISTED",
+       "checked": true
+      },
+      "operating_uses": {
+       "included": [],
+       "omitted": []
+      },
+      "opening": {
+       "as_of": "2027-01-01",
+       "pools": [
+        {
+         "key": "ops",
+         "label": "Operating account",
+         "amount": "200",
+         "entity": "ZZ Fixture Co",
+         "permitted_uses": "ANY",
+         "origin": "ASSUMPTION"
+        }
+       ]
+      },
+      "obligations": [
+       {
+        "id": "I2",
+        "date": "2027-02-28",
+        "amount": "5",
+        "use": "debt",
+        "entity": "ZZ Fixture Co",
+        "label": "Payment I2",
+        "origin": "ASSUMPTION",
+        "instrument": "N",
+        "instrument_role": "INTEREST",
+        "interest_basis": {
+         "kind": "PRINCIPAL_DEPENDENT_NOT_MODELLED",
+         "origin": "ASSUMPTION"
+        }
+       }
+      ],
+      "receipts": [],
+      "facilities": [],
+      "instruments": [
+       {
+        "id": "N",
+        "label": "Fictional note N",
+        "principal": "100",
+        "conversion": {
+         "form": "PRICE",
+         "value": "1",
+         "origin": "ASSUMPTION"
+        },
+        "share_policy": "FLOOR_NO_CASH",
+        "features": [],
+        "partial_settlement": {
+         "permitted": true,
+         "origin": "ASSUMPTION",
+         "text": "fictional"
+        },
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "actions": [
+       {
+        "id": "CV40",
+        "kind": "CONVERT",
+        "instrument": "N",
+        "principal": "40",
+        "date": "2027-02-28",
+        "entity": "ZZ Fixture Co",
+        "label": "Convert 40 (principal decrease)",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "ordering": {
+       "same_day": "UNKNOWN"
+      },
+      "information_cutoff": "2027-01-01T23:59:59Z"
+     },
+     "expect": {
+      "I2": {
+       "amount": null,
+       "amount_state": "UNRESOLVED_SAME_DAY_PRINCIPAL_CHANGE"
+      }
+     }
+    },
+    "principal_increase": {
+     "plan": {
+      "schema": "yuclaw.funding-plan/1",
+      "semantics": "yuclaw.fplan-semantics/2",
+      "fictional": true,
+      "label": "FICTIONAL FIXTURE (R03-16): no real company, account or instrument — F02 increase",
+      "money_unit": "USD",
+      "currency": "USD",
+      "share_unit": "shares",
+      "share_class": "common",
+      "entity": "ZZ Fixture Co",
+      "opening_shares": "1000",
+      "horizon_end": "2027-02-28",
+      "next_obligation_beyond_horizon": {
+       "state": "NONE_LISTED",
+       "checked": true
+      },
+      "operating_uses": {
+       "included": [],
+       "omitted": []
+      },
+      "opening": {
+       "as_of": "2027-01-01",
+       "pools": [
+        {
+         "key": "ops",
+         "label": "Operating account",
+         "amount": "50",
+         "entity": "ZZ Fixture Co",
+         "permitted_uses": "ANY",
+         "origin": "ASSUMPTION"
+        }
+       ]
+      },
+      "obligations": [
+       {
+        "id": "IF",
+        "date": "2027-02-28",
+        "amount": "1",
+        "use": "debt",
+        "entity": "ZZ Fixture Co",
+        "label": "Payment IF",
+        "origin": "ASSUMPTION",
+        "instrument": "F",
+        "instrument_role": "INTEREST",
+        "interest_basis": {
+         "kind": "PRINCIPAL_DEPENDENT_NOT_MODELLED",
+         "origin": "ASSUMPTION"
+        }
+       }
+      ],
+      "receipts": [],
+      "facilities": [
+       {
+        "id": "F",
+        "kind": "NON_REVOLVING",
+        "capacity": "100",
+        "outstanding": "0",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "instruments": [],
+      "actions": [
+       {
+        "id": "D30",
+        "kind": "DRAW",
+        "facility": "F",
+        "gross": "30",
+        "fee": {
+         "amount": "0"
+        },
+        "date": "2027-01-05",
+        "timing": "CONFIRMED",
+        "pool": "ops",
+        "entity": "ZZ Fixture Co",
+        "permitted_uses": "ANY",
+        "label": "Draw 30",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "ordering": {
+       "same_day": "UNKNOWN"
+      },
+      "information_cutoff": "2027-01-01T23:59:59Z"
+     },
+     "expect": {
+      "IF": {
+       "amount": null,
+       "amount_state": "UNRESOLVED_PRINCIPAL_CHANGED"
+      }
+     }
+    },
+    "full_retirement": {
+     "plan": {
+      "schema": "yuclaw.funding-plan/1",
+      "semantics": "yuclaw.fplan-semantics/2",
+      "fictional": true,
+      "label": "FICTIONAL FIXTURE (R03-16): no real company, account or instrument — F02 full retirement",
+      "money_unit": "USD",
+      "currency": "USD",
+      "share_unit": "shares",
+      "share_class": "common",
+      "entity": "ZZ Fixture Co",
+      "opening_shares": "1000",
+      "horizon_end": "2027-02-28",
+      "next_obligation_beyond_horizon": {
+       "state": "NONE_LISTED",
+       "checked": true
+      },
+      "operating_uses": {
+       "included": [],
+       "omitted": []
+      },
+      "opening": {
+       "as_of": "2027-01-01",
+       "pools": [
+        {
+         "key": "ops",
+         "label": "Operating account",
+         "amount": "200",
+         "entity": "ZZ Fixture Co",
+         "permitted_uses": "ANY",
+         "origin": "ASSUMPTION"
+        }
+       ]
+      },
+      "obligations": [
+       {
+        "id": "I2",
+        "date": "2027-02-28",
+        "amount": "5",
+        "use": "debt",
+        "entity": "ZZ Fixture Co",
+        "label": "Payment I2",
+        "origin": "ASSUMPTION",
+        "instrument": "N",
+        "instrument_role": "INTEREST",
+        "interest_basis": {
+         "kind": "PRINCIPAL_DEPENDENT_NOT_MODELLED",
+         "origin": "ASSUMPTION"
+        }
+       }
+      ],
+      "receipts": [],
+      "facilities": [],
+      "instruments": [
+       {
+        "id": "N",
+        "label": "Fictional note N",
+        "principal": "100",
+        "conversion": {
+         "form": "PRICE",
+         "value": "1",
+         "origin": "ASSUMPTION"
+        },
+        "share_policy": "FLOOR_NO_CASH",
+        "features": [],
+        "partial_settlement": {
+         "permitted": true,
+         "origin": "ASSUMPTION",
+         "text": "fictional"
+        },
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "actions": [
+       {
+        "id": "CV100",
+        "kind": "CONVERT",
+        "instrument": "N",
+        "principal": "100",
+        "date": "2027-01-31",
+        "entity": "ZZ Fixture Co",
+        "label": "Convert 40 (principal decrease)",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "ordering": {
+       "same_day": "UNKNOWN"
+      },
+      "information_cutoff": "2027-01-01T23:59:59Z"
+     },
+     "expect": {
+      "I2": {
+       "state": "MODEL_INPUT_CONFLICT_AFTER_FULL_RETIREMENT",
+       "paid": null,
+       "dropped": false
+      },
+      "claim": "NOT_SHOWN"
+     }
+    },
+    "full_retirement_fixed": {
+     "plan": {
+      "schema": "yuclaw.funding-plan/1",
+      "semantics": "yuclaw.fplan-semantics/2",
+      "fictional": true,
+      "label": "FICTIONAL FIXTURE (R03-16): no real company, account or instrument — F02 full retirement fixed",
+      "money_unit": "USD",
+      "currency": "USD",
+      "share_unit": "shares",
+      "share_class": "common",
+      "entity": "ZZ Fixture Co",
+      "opening_shares": "1000",
+      "horizon_end": "2027-02-28",
+      "next_obligation_beyond_horizon": {
+       "state": "NONE_LISTED",
+       "checked": true
+      },
+      "operating_uses": {
+       "included": [],
+       "omitted": []
+      },
+      "opening": {
+       "as_of": "2027-01-01",
+       "pools": [
+        {
+         "key": "ops",
+         "label": "Operating account",
+         "amount": "200",
+         "entity": "ZZ Fixture Co",
+         "permitted_uses": "ANY",
+         "origin": "ASSUMPTION"
+        }
+       ]
+      },
+      "obligations": [
+       {
+        "id": "I2",
+        "date": "2027-02-28",
+        "amount": "5",
+        "use": "debt",
+        "entity": "ZZ Fixture Co",
+        "label": "Payment I2",
+        "origin": "ASSUMPTION",
+        "instrument": "N",
+        "instrument_role": "INTEREST",
+        "interest_basis": {
+         "kind": "FIXED_STATED_CASH",
+         "origin": "ASSUMPTION",
+         "text": "FICTIONAL: a fixed cash amount stated independently of the remaining principal"
+        }
+       }
+      ],
+      "receipts": [],
+      "facilities": [],
+      "instruments": [
+       {
+        "id": "N",
+        "label": "Fictional note N",
+        "principal": "100",
+        "conversion": {
+         "form": "PRICE",
+         "value": "1",
+         "origin": "ASSUMPTION"
+        },
+        "share_policy": "FLOOR_NO_CASH",
+        "features": [],
+        "partial_settlement": {
+         "permitted": true,
+         "origin": "ASSUMPTION",
+         "text": "fictional"
+        },
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "actions": [
+       {
+        "id": "CV100",
+        "kind": "CONVERT",
+        "instrument": "N",
+        "principal": "100",
+        "date": "2027-01-31",
+        "entity": "ZZ Fixture Co",
+        "label": "Convert 40 (principal decrease)",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "ordering": {
+       "same_day": "UNKNOWN"
+      },
+      "information_cutoff": "2027-01-01T23:59:59Z"
+     },
+     "expect": {
+      "I2": {
+       "amount": "5",
+       "state": "PAID",
+       "flag": "FIXED_STATED_CASH_AFTER_FULL_RETIREMENT"
+      }
+     }
+    },
+    "shared_cash": {
+     "plan": {
+      "schema": "yuclaw.funding-plan/1",
+      "semantics": "yuclaw.fplan-semantics/2",
+      "fictional": true,
+      "label": "FICTIONAL FIXTURE (R03-16): no real company, account or instrument — F02 shared cash",
+      "money_unit": "USD",
+      "currency": "USD",
+      "share_unit": "shares",
+      "share_class": "common",
+      "entity": "ZZ Fixture Co",
+      "opening_shares": "1000",
+      "horizon_end": "2027-02-28",
+      "next_obligation_beyond_horizon": {
+       "state": "NONE_LISTED",
+       "checked": true
+      },
+      "operating_uses": {
+       "included": [],
+       "omitted": []
+      },
+      "opening": {
+       "as_of": "2027-01-01",
+       "pools": [
+        {
+         "key": "ops",
+         "label": "Operating account",
+         "amount": "20",
+         "entity": "ZZ Fixture Co",
+         "permitted_uses": "ANY",
+         "origin": "ASSUMPTION"
+        }
+       ]
+      },
+      "obligations": [
+       {
+        "id": "A",
+        "date": "2027-01-03",
+        "amount": "10",
+        "use": "debt",
+        "entity": "ZZ Fixture Co",
+        "label": "Payment A",
+        "origin": "ASSUMPTION",
+        "instrument": "NA",
+        "instrument_role": "INTEREST",
+        "interest_basis": {
+         "kind": "PRINCIPAL_DEPENDENT_NOT_MODELLED",
+         "origin": "ASSUMPTION"
+        }
+       },
+       {
+        "id": "B",
+        "date": "2027-01-04",
+        "amount": "15",
+        "use": "coupon",
+        "entity": "ZZ Fixture Co",
+        "label": "Payment B",
+        "origin": "ASSUMPTION",
+        "instrument": "NB",
+        "instrument_role": "COUPON_KNOWN"
+       }
+      ],
+      "receipts": [],
+      "facilities": [],
+      "instruments": [
+       {
+        "id": "NA",
+        "label": "Fictional note NA",
+        "principal": "100",
+        "conversion": {
+         "form": "PRICE",
+         "value": "1",
+         "origin": "ASSUMPTION"
+        },
+        "share_policy": "FLOOR_NO_CASH",
+        "features": [],
+        "partial_settlement": {
+         "permitted": true,
+         "origin": "ASSUMPTION",
+         "text": "fictional"
+        },
+        "origin": "ASSUMPTION"
+       },
+       {
+        "id": "NB",
+        "label": "Fictional note NB",
+        "principal": "100",
+        "conversion": {
+         "form": "PRICE",
+         "value": "1",
+         "origin": "ASSUMPTION"
+        },
+        "share_policy": "FLOOR_NO_CASH",
+        "features": [],
+        "partial_settlement": {
+         "permitted": true,
+         "origin": "ASSUMPTION",
+         "text": "fictional"
+        },
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "actions": [
+       {
+        "id": "CVA",
+        "kind": "CONVERT",
+        "instrument": "NA",
+        "principal": "40",
+        "date": "2027-01-02",
+        "entity": "ZZ Fixture Co",
+        "label": "Convert 40 (principal decrease)",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "ordering": {
+       "same_day": "UNKNOWN"
+      },
+      "information_cutoff": "2027-01-01T23:59:59Z"
+     },
+     "expect": {
+      "A": {
+       "amount": null
+      },
+      "B": {
+       "due": "15",
+       "state": "UNRESOLVED_FUNDING_DEPENDS_ON_UNKNOWN_AMOUNT",
+       "paid": null
+      },
+      "end_cash": null,
+      "trace_through": "A (first unresolved outflow)",
+      "conditional": {
+       "A=10": {
+        "B": {
+         "paid": "10",
+         "unpaid": "5"
+        }
+       },
+       "A=6": {
+        "B": {
+         "paid": "14",
+         "unpaid": "1"
+        }
+       },
+       "A=0": {
+        "B": {
+         "paid": "15",
+         "unpaid": "0"
+        },
+        "end_cash": "5"
+       }
+      },
+      "conditional_is_complete_claim": false
+     }
+    },
+    "shared_cash_through_transfer": {
+     "plan": {
+      "schema": "yuclaw.funding-plan/1",
+      "semantics": "yuclaw.fplan-semantics/2",
+      "fictional": true,
+      "label": "FICTIONAL FIXTURE (R03-16): no real company, account or instrument — F02 shared cash via transfer",
+      "money_unit": "USD",
+      "currency": "USD",
+      "share_unit": "shares",
+      "share_class": "common",
+      "entity": "ZZ Fixture Co",
+      "opening_shares": "1000",
+      "horizon_end": "2027-02-28",
+      "next_obligation_beyond_horizon": {
+       "state": "NONE_LISTED",
+       "checked": true
+      },
+      "operating_uses": {
+       "included": [],
+       "omitted": []
+      },
+      "opening": {
+       "as_of": "2027-01-01",
+       "pools": [
+        {
+         "key": "a",
+         "label": "Debt account",
+         "amount": "20",
+         "entity": "ZZ Fixture Co",
+         "permitted_uses": [
+          "debt"
+         ],
+         "origin": "ASSUMPTION"
+        },
+        {
+         "key": "z",
+         "label": "Equipment account",
+         "amount": "10",
+         "entity": "ZZ Fixture Co",
+         "permitted_uses": [
+          "equipment"
+         ],
+         "origin": "ASSUMPTION"
+        }
+       ]
+      },
+      "obligations": [
+       {
+        "id": "A",
+        "date": "2027-01-03",
+        "amount": "10",
+        "use": "debt",
+        "entity": "ZZ Fixture Co",
+        "label": "Payment A",
+        "origin": "ASSUMPTION",
+        "instrument": "NA",
+        "instrument_role": "INTEREST",
+        "interest_basis": {
+         "kind": "PRINCIPAL_DEPENDENT_NOT_MODELLED",
+         "origin": "ASSUMPTION"
+        }
+       },
+       {
+        "id": "B",
+        "date": "2027-01-05",
+        "amount": "15",
+        "use": "coupon",
+        "entity": "ZZ Fixture Co",
+        "label": "Payment B",
+        "origin": "ASSUMPTION"
+       },
+       {
+        "id": "C",
+        "date": "2027-01-05",
+        "amount": "10",
+        "use": "equipment",
+        "entity": "ZZ Fixture Co",
+        "label": "Payment C",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "receipts": [],
+      "facilities": [],
+      "instruments": [
+       {
+        "id": "NA",
+        "label": "Fictional note NA",
+        "principal": "100",
+        "conversion": {
+         "form": "PRICE",
+         "value": "1",
+         "origin": "ASSUMPTION"
+        },
+        "share_policy": "FLOOR_NO_CASH",
+        "features": [],
+        "partial_settlement": {
+         "permitted": true,
+         "origin": "ASSUMPTION",
+         "text": "fictional"
+        },
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "actions": [
+       {
+        "id": "CVA",
+        "kind": "CONVERT",
+        "instrument": "NA",
+        "principal": "40",
+        "date": "2027-01-02",
+        "entity": "ZZ Fixture Co",
+        "label": "Convert 40 (principal decrease)",
+        "origin": "ASSUMPTION"
+       },
+       {
+        "id": "T",
+        "kind": "TRANSFER",
+        "date": "2027-01-04",
+        "amount": "20",
+        "from_pool": "a",
+        "from_entity": "ZZ Fixture Co",
+        "from_uses": [
+         "debt"
+        ],
+        "to_pool": "b",
+        "to_entity": "ZZ Fixture Co",
+        "currency": "USD",
+        "restriction_rule": {
+         "kind": "RELEASE",
+         "basis": "HYPOTHETICAL",
+         "new_uses": [
+          "coupon"
+         ],
+         "text": "FICTIONAL release"
+        },
+        "label": "Transfer T",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "ordering": {
+       "same_day": "UNKNOWN"
+      },
+      "information_cutoff": "2027-01-01T23:59:59Z"
+     },
+     "expect": {
+      "B": {
+       "due": "15",
+       "state": "UNRESOLVED_FUNDING_DEPENDS_ON_UNKNOWN_AMOUNT"
+      },
+      "T": {
+       "moved": null
+      },
+      "C": {
+       "state": "PAID",
+       "paid": "10",
+       "disjoint_proof": "lot z is not eligible for A and received no transfer from a lot that funded A"
+      },
+      "conditional": {
+       "A=10": {
+        "B": {
+         "paid": "10",
+         "unpaid": "5"
+        }
+       },
+       "A=0": {
+        "B": {
+         "paid": "15",
+         "unpaid": "0"
+        }
+       }
+      }
+     }
+    },
+    "legacy_v1_replay": {
+     "expect": "an R03-15 record saved under yuclaw.fplan-semantics/1 replays to its saved result digest with the known-limit wording; it is never reclassified"
+    }
+   }
+  },
+  "F03": {
+   "title": "RESTRICTIONS",
+   "stage": "A",
+   "ids": [
+    "R16-E01",
+    "R16-R01"
+   ],
+   "cases": {
+    "retain_label_change": {
+     "plan": {
+      "schema": "yuclaw.funding-plan/1",
+      "semantics": "yuclaw.fplan-semantics/2",
+      "fictional": true,
+      "label": "FICTIONAL FIXTURE (R03-16): no real company, account or instrument — F03 retain",
+      "money_unit": "USD",
+      "currency": "USD",
+      "share_unit": "shares",
+      "share_class": "common",
+      "entity": "ZZ Fixture Co",
+      "opening_shares": "1000",
+      "horizon_end": "2027-02-28",
+      "next_obligation_beyond_horizon": {
+       "state": "NONE_LISTED",
+       "checked": true
+      },
+      "operating_uses": {
+       "included": [],
+       "omitted": []
+      },
+      "opening": {
+       "as_of": "2027-01-01",
+       "pools": [
+        {
+         "key": "eq",
+         "label": "Equipment account",
+         "amount": "20",
+         "entity": "ZZ Fixture Co",
+         "permitted_uses": [
+          "equipment"
+         ],
+         "origin": "ASSUMPTION"
+        }
+       ]
+      },
+      "obligations": [
+       {
+        "id": "C",
+        "date": "2027-01-03",
+        "amount": "10",
+        "use": "coupon",
+        "entity": "ZZ Fixture Co",
+        "label": "Payment C",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "receipts": [],
+      "facilities": [],
+      "instruments": [],
+      "actions": [
+       {
+        "id": "T",
+        "kind": "TRANSFER",
+        "date": "2027-01-02",
+        "amount": "20",
+        "from_pool": "eq",
+        "from_entity": "ZZ Fixture Co",
+        "from_uses": [
+         "equipment"
+        ],
+        "to_pool": "reserve",
+        "to_entity": "ZZ Fixture Co",
+        "currency": "USD",
+        "restriction_rule": {
+         "kind": "RETAIN"
+        },
+        "label": "Transfer T",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "ordering": {
+       "same_day": "UNKNOWN"
+      },
+      "information_cutoff": "2027-01-01T23:59:59Z"
+     },
+     "expect": {
+      "C": {
+       "paid": "0",
+       "unpaid": "10"
+      },
+      "equipment_cash": "20"
+     }
+    },
+    "explicit_release": {
+     "plan": {
+      "schema": "yuclaw.funding-plan/1",
+      "semantics": "yuclaw.fplan-semantics/2",
+      "fictional": true,
+      "label": "FICTIONAL FIXTURE (R03-16): no real company, account or instrument — F03 release",
+      "money_unit": "USD",
+      "currency": "USD",
+      "share_unit": "shares",
+      "share_class": "common",
+      "entity": "ZZ Fixture Co",
+      "opening_shares": "1000",
+      "horizon_end": "2027-02-28",
+      "next_obligation_beyond_horizon": {
+       "state": "NONE_LISTED",
+       "checked": true
+      },
+      "operating_uses": {
+       "included": [],
+       "omitted": []
+      },
+      "opening": {
+       "as_of": "2027-01-01",
+       "pools": [
+        {
+         "key": "eq",
+         "label": "Equipment account",
+         "amount": "20",
+         "entity": "ZZ Fixture Co",
+         "permitted_uses": [
+          "equipment"
+         ],
+         "origin": "ASSUMPTION"
+        }
+       ]
+      },
+      "obligations": [
+       {
+        "id": "C",
+        "date": "2027-01-03",
+        "amount": "10",
+        "use": "coupon",
+        "entity": "ZZ Fixture Co",
+        "label": "Payment C",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "receipts": [],
+      "facilities": [],
+      "instruments": [],
+      "actions": [
+       {
+        "id": "T5",
+        "kind": "TRANSFER",
+        "date": "2027-01-02",
+        "amount": "5",
+        "from_pool": "eq",
+        "from_entity": "ZZ Fixture Co",
+        "from_uses": [
+         "equipment"
+        ],
+        "to_pool": "cpn",
+        "to_entity": "ZZ Fixture Co",
+        "currency": "USD",
+        "restriction_rule": {
+         "kind": "RELEASE",
+         "basis": "HYPOTHETICAL",
+         "new_uses": [
+          "coupon"
+         ],
+         "text": "FICTIONAL release of 5"
+        },
+        "label": "Transfer T5",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "ordering": {
+       "same_day": "UNKNOWN"
+      },
+      "information_cutoff": "2027-01-01T23:59:59Z"
+     },
+     "expect": {
+      "C": {
+       "paid": "5",
+       "unpaid": "5"
+      },
+      "equipment_cash": "15",
+      "unrestricted_cash": "0",
+      "release_basis_shown": "HYPOTHETICAL (not a source fact)"
+     }
+    },
+    "unknown_release_authority": {
+     "plan": {
+      "schema": "yuclaw.funding-plan/1",
+      "semantics": "yuclaw.fplan-semantics/2",
+      "fictional": true,
+      "label": "FICTIONAL FIXTURE (R03-16): no real company, account or instrument — F03 unknown authority",
+      "money_unit": "USD",
+      "currency": "USD",
+      "share_unit": "shares",
+      "share_class": "common",
+      "entity": "ZZ Fixture Co",
+      "opening_shares": "1000",
+      "horizon_end": "2027-02-28",
+      "next_obligation_beyond_horizon": {
+       "state": "NONE_LISTED",
+       "checked": true
+      },
+      "operating_uses": {
+       "included": [],
+       "omitted": []
+      },
+      "opening": {
+       "as_of": "2027-01-01",
+       "pools": [
+        {
+         "key": "eq",
+         "label": "Equipment account",
+         "amount": "20",
+         "entity": "ZZ Fixture Co",
+         "permitted_uses": [
+          "equipment"
+         ],
+         "origin": "ASSUMPTION"
+        }
+       ]
+      },
+      "obligations": [
+       {
+        "id": "C",
+        "date": "2027-01-03",
+        "amount": "10",
+        "use": "coupon",
+        "entity": "ZZ Fixture Co",
+        "label": "Payment C",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "receipts": [],
+      "facilities": [],
+      "instruments": [],
+      "actions": [
+       {
+        "id": "T5",
+        "kind": "TRANSFER",
+        "date": "2027-01-02",
+        "amount": "5",
+        "from_pool": "eq",
+        "from_entity": "ZZ Fixture Co",
+        "from_uses": [
+         "equipment"
+        ],
+        "to_pool": "cpn",
+        "to_entity": "ZZ Fixture Co",
+        "currency": "USD",
+        "restriction_rule": {
+         "kind": "RELEASE",
+         "basis": "UNKNOWN",
+         "new_uses": [
+          "coupon"
+         ]
+        },
+        "label": "Transfer T5",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "ordering": {
+       "same_day": "UNKNOWN"
+      },
+      "information_cutoff": "2027-01-01T23:59:59Z"
+     },
+     "expect": {
+      "C": {
+       "state": "not PAID 5/unpaid 5; release not computed",
+       "claim": "NOT_SHOWN"
+      }
+     }
+    },
+    "unknown_entity": {
+     "plan": {
+      "schema": "yuclaw.funding-plan/1",
+      "semantics": "yuclaw.fplan-semantics/2",
+      "fictional": true,
+      "label": "FICTIONAL FIXTURE (R03-16): no real company, account or instrument — F03 unknown entity",
+      "money_unit": "USD",
+      "currency": "USD",
+      "share_unit": "shares",
+      "share_class": "common",
+      "entity": "ZZ Fixture Co",
+      "opening_shares": "1000",
+      "horizon_end": "2027-02-28",
+      "next_obligation_beyond_horizon": {
+       "state": "NONE_LISTED",
+       "checked": true
+      },
+      "operating_uses": {
+       "included": [],
+       "omitted": []
+      },
+      "opening": {
+       "as_of": "2027-01-01",
+       "pools": [
+        {
+         "key": "eq",
+         "label": "Equipment account",
+         "amount": "20",
+         "entity": "ZZ Fixture Co",
+         "permitted_uses": [
+          "equipment"
+         ],
+         "origin": "ASSUMPTION"
+        }
+       ]
+      },
+      "obligations": [
+       {
+        "id": "C",
+        "date": "2027-01-03",
+        "amount": "10",
+        "use": "coupon",
+        "entity": "ZZ Fixture Co",
+        "label": "Payment C",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "receipts": [],
+      "facilities": [],
+      "instruments": [],
+      "actions": [
+       {
+        "id": "T5",
+        "kind": "TRANSFER",
+        "date": "2027-01-02",
+        "amount": "5",
+        "from_pool": "eq",
+        "from_entity": "ZZ Fixture Co",
+        "from_uses": [
+         "equipment"
+        ],
+        "to_pool": "cpn",
+        "to_entity": null,
+        "currency": "USD",
+        "restriction_rule": {
+         "kind": "RELEASE",
+         "basis": "HYPOTHETICAL",
+         "new_uses": [
+          "coupon"
+         ]
+        },
+        "label": "Transfer T5",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "ordering": {
+       "same_day": "UNKNOWN"
+      },
+      "information_cutoff": "2027-01-01T23:59:59Z"
+     },
+     "expect": {
+      "C": {
+       "state": "not PAID 5/unpaid 5; entity compatibility uncomputed"
+      }
+     }
+    },
+    "cross_currency": {
+     "plan": {
+      "schema": "yuclaw.funding-plan/1",
+      "semantics": "yuclaw.fplan-semantics/2",
+      "fictional": true,
+      "label": "FICTIONAL FIXTURE (R03-16): no real company, account or instrument — F03 cross currency",
+      "money_unit": "USD",
+      "currency": "USD",
+      "share_unit": "shares",
+      "share_class": "common",
+      "entity": "ZZ Fixture Co",
+      "opening_shares": "1000",
+      "horizon_end": "2027-02-28",
+      "next_obligation_beyond_horizon": {
+       "state": "NONE_LISTED",
+       "checked": true
+      },
+      "operating_uses": {
+       "included": [],
+       "omitted": []
+      },
+      "opening": {
+       "as_of": "2027-01-01",
+       "pools": [
+        {
+         "key": "eq",
+         "label": "Equipment account",
+         "amount": "20",
+         "entity": "ZZ Fixture Co",
+         "permitted_uses": [
+          "equipment"
+         ],
+         "origin": "ASSUMPTION"
+        }
+       ]
+      },
+      "obligations": [],
+      "receipts": [],
+      "facilities": [],
+      "instruments": [],
+      "actions": [
+       {
+        "id": "T5",
+        "kind": "TRANSFER",
+        "date": "2027-01-02",
+        "amount": "5",
+        "from_pool": "eq",
+        "from_entity": "ZZ Fixture Co",
+        "from_uses": [
+         "equipment"
+        ],
+        "to_pool": "cpn",
+        "to_entity": "ZZ Fixture Co",
+        "currency": "CAD",
+        "restriction_rule": {
+         "kind": "RETAIN"
+        },
+        "label": "Transfer T5",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "ordering": {
+       "same_day": "UNKNOWN"
+      },
+      "information_cutoff": "2027-01-01T23:59:59Z"
+     },
+     "expect": {
+      "refused_or_blocked": "FX: no conversion"
+     }
+    },
+    "same_day_release_before": {
+     "plan": {
+      "schema": "yuclaw.funding-plan/1",
+      "semantics": "yuclaw.fplan-semantics/2",
+      "fictional": true,
+      "label": "FICTIONAL FIXTURE (R03-16): no real company, account or instrument — F03 same day before",
+      "money_unit": "USD",
+      "currency": "USD",
+      "share_unit": "shares",
+      "share_class": "common",
+      "entity": "ZZ Fixture Co",
+      "opening_shares": "1000",
+      "horizon_end": "2027-02-28",
+      "next_obligation_beyond_horizon": {
+       "state": "NONE_LISTED",
+       "checked": true
+      },
+      "operating_uses": {
+       "included": [],
+       "omitted": []
+      },
+      "opening": {
+       "as_of": "2027-01-01",
+       "pools": [
+        {
+         "key": "eq",
+         "label": "Equipment account",
+         "amount": "20",
+         "entity": "ZZ Fixture Co",
+         "permitted_uses": [
+          "equipment"
+         ],
+         "origin": "ASSUMPTION"
+        }
+       ]
+      },
+      "obligations": [
+       {
+        "id": "C",
+        "date": "2027-01-03",
+        "amount": "5",
+        "use": "coupon",
+        "entity": "ZZ Fixture Co",
+        "label": "Payment C",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "receipts": [],
+      "facilities": [],
+      "instruments": [],
+      "actions": [
+       {
+        "id": "T5",
+        "kind": "TRANSFER",
+        "date": "2027-01-03",
+        "amount": "5",
+        "from_pool": "eq",
+        "from_entity": "ZZ Fixture Co",
+        "from_uses": [
+         "equipment"
+        ],
+        "to_pool": "cpn",
+        "to_entity": "ZZ Fixture Co",
+        "currency": "USD",
+        "restriction_rule": {
+         "kind": "RELEASE",
+         "basis": "HYPOTHETICAL",
+         "new_uses": [
+          "coupon"
+         ]
+        },
+        "label": "Transfer T5",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "ordering": {
+       "same_day": "UNKNOWN",
+       "precedence": [
+        [
+         "C",
+         "T5"
+        ]
+       ]
+      },
+      "information_cutoff": "2027-01-01T23:59:59Z"
+     },
+     "expect": {
+      "C": {
+       "paid": "5"
+      },
+      "coupon_eligible_end": "0"
+     }
+    },
+    "same_day_release_after": {
+     "plan": {
+      "schema": "yuclaw.funding-plan/1",
+      "semantics": "yuclaw.fplan-semantics/2",
+      "fictional": true,
+      "label": "FICTIONAL FIXTURE (R03-16): no real company, account or instrument — F03 same day after",
+      "money_unit": "USD",
+      "currency": "USD",
+      "share_unit": "shares",
+      "share_class": "common",
+      "entity": "ZZ Fixture Co",
+      "opening_shares": "1000",
+      "horizon_end": "2027-02-28",
+      "next_obligation_beyond_horizon": {
+       "state": "NONE_LISTED",
+       "checked": true
+      },
+      "operating_uses": {
+       "included": [],
+       "omitted": []
+      },
+      "opening": {
+       "as_of": "2027-01-01",
+       "pools": [
+        {
+         "key": "eq",
+         "label": "Equipment account",
+         "amount": "20",
+         "entity": "ZZ Fixture Co",
+         "permitted_uses": [
+          "equipment"
+         ],
+         "origin": "ASSUMPTION"
+        }
+       ]
+      },
+      "obligations": [
+       {
+        "id": "C",
+        "date": "2027-01-03",
+        "amount": "5",
+        "use": "coupon",
+        "entity": "ZZ Fixture Co",
+        "label": "Payment C",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "receipts": [],
+      "facilities": [],
+      "instruments": [],
+      "actions": [
+       {
+        "id": "T5",
+        "kind": "TRANSFER",
+        "date": "2027-01-03",
+        "amount": "5",
+        "from_pool": "eq",
+        "from_entity": "ZZ Fixture Co",
+        "from_uses": [
+         "equipment"
+        ],
+        "to_pool": "cpn",
+        "to_entity": "ZZ Fixture Co",
+        "currency": "USD",
+        "restriction_rule": {
+         "kind": "RELEASE",
+         "basis": "HYPOTHETICAL",
+         "new_uses": [
+          "coupon"
+         ]
+        },
+        "label": "Transfer T5",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "ordering": {
+       "same_day": "UNKNOWN",
+       "precedence": [
+        [
+         "T5",
+         "C"
+        ]
+       ]
+      },
+      "information_cutoff": "2027-01-01T23:59:59Z"
+     },
+     "expect": {
+      "C": {
+       "unpaid": "5"
+      },
+      "coupon_eligible_end": "5"
+     }
+    },
+    "same_day_release_unordered": {
+     "plan": {
+      "schema": "yuclaw.funding-plan/1",
+      "semantics": "yuclaw.fplan-semantics/2",
+      "fictional": true,
+      "label": "FICTIONAL FIXTURE (R03-16): no real company, account or instrument — F03 same day unordered",
+      "money_unit": "USD",
+      "currency": "USD",
+      "share_unit": "shares",
+      "share_class": "common",
+      "entity": "ZZ Fixture Co",
+      "opening_shares": "1000",
+      "horizon_end": "2027-02-28",
+      "next_obligation_beyond_horizon": {
+       "state": "NONE_LISTED",
+       "checked": true
+      },
+      "operating_uses": {
+       "included": [],
+       "omitted": []
+      },
+      "opening": {
+       "as_of": "2027-01-01",
+       "pools": [
+        {
+         "key": "eq",
+         "label": "Equipment account",
+         "amount": "20",
+         "entity": "ZZ Fixture Co",
+         "permitted_uses": [
+          "equipment"
+         ],
+         "origin": "ASSUMPTION"
+        }
+       ]
+      },
+      "obligations": [
+       {
+        "id": "C",
+        "date": "2027-01-03",
+        "amount": "5",
+        "use": "coupon",
+        "entity": "ZZ Fixture Co",
+        "label": "Payment C",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "receipts": [],
+      "facilities": [],
+      "instruments": [],
+      "actions": [
+       {
+        "id": "T5",
+        "kind": "TRANSFER",
+        "date": "2027-01-03",
+        "amount": "5",
+        "from_pool": "eq",
+        "from_entity": "ZZ Fixture Co",
+        "from_uses": [
+         "equipment"
+        ],
+        "to_pool": "cpn",
+        "to_entity": "ZZ Fixture Co",
+        "currency": "USD",
+        "restriction_rule": {
+         "kind": "RELEASE",
+         "basis": "HYPOTHETICAL",
+         "new_uses": [
+          "coupon"
+         ]
+        },
+        "label": "Transfer T5",
+        "origin": "ASSUMPTION"
+       }
+      ],
+      "ordering": {
+       "same_day": "UNKNOWN"
+      },
+      "information_cutoff": "2027-01-01T23:59:59Z"
+     },
+     "expect": {
+      "C": {
+       "state": "ORDER_DEPENDENT"
+      },
+      "claim": "NOT_SHOWN"
+     }
+    }
+   }
+  },
+  "F04": {
+   "title": "EQUAL NUMBER, DIFFERENT CONTEXT",
+   "stage": "B",
+   "ids": [
+    "R16-U03",
+    "R16-U01"
+   ],
+   "spec": {
+    "existing": {
+     "plan_currency": "USD",
+     "cited_value": "30",
+     "source": "S0"
+    },
+    "replacements": {
+     "S1_cad": {
+      "value": "30",
+      "currency": "CAD"
+     },
+     "S1_entity": {
+      "value": "30",
+      "entity": "a different entity"
+     },
+     "S1_measure": {
+      "value": "30",
+      "measure": "a different measure"
+     }
+    },
+    "expect": {
+     "status_never": [
+      "NO_CHANGE",
+      "SUPPORTED"
+     ],
+     "proposal": "shows the typed conflict; dependent claim BLOCKED",
+     "old_pinned": "still replays"
+    },
+    "rehash_case": {
+     "same_financial_content": true,
+     "new_document_hash": true,
+     "expect": {
+      "arithmetic": "UNCHANGED",
+      "provenance": "CHANGED_REQUIRES_NEW_CHECK"
+     }
+    }
+   }
+  },
+  "F05": {
+   "title": "INCOMPLETE GRAPH",
+   "stage": "B",
+   "ids": [
+    "R16-U02"
+   ],
+   "spec": {
+    "graph_edges": [
+     [
+      "S0",
+      "C1"
+     ],
+     [
+      "C1",
+      "P1"
+     ],
+     [
+      "P1",
+      "B1"
+     ],
+     [
+      "P1",
+      "X1"
+     ]
+    ],
+    "serialized_refs": {
+     "H1": [
+      "S0"
+     ],
+     "H2": [
+      "C1"
+     ],
+     "H3": [
+      "H2"
+     ],
+     "P2": [],
+     "X1": [
+      "S0"
+     ]
+    },
+    "unreadable": [
+     "H4"
+    ],
+    "expect": {
+     "graph_dependents": [
+      "B1",
+      "C1",
+      "P1",
+      "X1"
+     ],
+     "impact_unknown": [
+      "H1",
+      "H2",
+      "H3"
+     ],
+     "not_scannable": [
+      "H4"
+     ],
+     "unaffected": [
+      "P2"
+     ],
+     "all_updated_claim": false
+    },
+    "variant_remove_P1_X1": {
+     "expect": {
+      "graph_dependents": [
+       "B1",
+       "C1",
+       "P1"
+      ],
+      "impact_unknown_includes": "X1"
+     }
+    },
+    "fixed_point": "repeat until no new identity; a cycle terminates by record identity"
+   }
+  },
+  "F06": {
+   "title": "REVISION DOES NOT CURE HISTORY",
+   "stage": "B",
+   "ids": [
+    "R16-U01",
+    "R16-U04"
+   ],
+   "spec": {
+    "plan": {
+     "schema": "yuclaw.funding-plan/1",
+     "semantics": "yuclaw.fplan-semantics/2",
+     "fictional": true,
+     "label": "FICTIONAL FIXTURE (R03-16): no real company, account or instrument — F06",
+     "money_unit": "USD",
+     "currency": "USD",
+     "share_unit": "shares",
+     "share_class": "common",
+     "entity": "ZZ Fixture Co",
+     "opening_shares": "1000",
+     "horizon_end": "2027-02-28",
+     "next_obligation_beyond_horizon": {
+      "state": "NONE_LISTED",
+      "checked": true
+     },
+     "operating_uses": {
+      "included": [],
+      "omitted": []
+     },
+     "opening": {
+      "as_of": "2027-01-01",
+      "pools": [
+       {
+        "key": "ops",
+        "label": "Operating account",
+        "amount": "15",
+        "entity": "ZZ Fixture Co",
+        "permitted_uses": "ANY",
+        "origin": "ASSUMPTION"
+       }
+      ]
+     },
+     "obligations": [
+      {
+       "id": "D20",
+       "date": "2027-01-03",
+       "amount": "20",
+       "use": "debt",
+       "entity": "ZZ Fixture Co",
+       "label": "Payment D20",
+       "origin": "ASSUMPTION"
+      },
+      {
+       "id": "D4",
+       "date": "2027-01-05",
+       "amount": "4",
+       "use": "debt",
+       "entity": "ZZ Fixture Co",
+       "label": "Payment D4",
+       "origin": "ASSUMPTION"
+      }
+     ],
+     "receipts": [
+      {
+       "id": "R5",
+       "date": "2027-01-04",
+       "amount": "5",
+       "pool": "ops",
+       "entity": "ZZ Fixture Co",
+       "permitted_uses": "ANY",
+       "label": "Receipt R5",
+       "origin": "ASSUMPTION",
+       "timing": "CONFIRMED"
+      }
+     ],
+     "facilities": [],
+     "instruments": [],
+     "actions": [],
+     "ordering": {
+      "same_day": "UNKNOWN"
+     },
+     "information_cutoff": "2027-01-01T23:59:59Z"
+    },
+    "expect": {
+     "D20": {
+      "paid": "15",
+      "unpaid": "5"
+     },
+     "D4": {
+      "paid": "4"
+     },
+     "end_cash": "1",
+     "arithmetic_balance": "-4"
+    },
+    "revision_R5_to_8": {
+     "expect": {
+      "end_cash": "4",
+      "arithmetic_balance": "-1",
+      "D20": {
+       "unpaid": "5",
+       "label_never": "cured"
+      }
+     }
+    },
+    "stale": "changing a dependent context between preview and save makes the preview stale"
+   }
+  },
+  "F07": {
+   "title": "JOINT SENSITIVITY",
+   "stage": "B",
+   "ids": [
+    "R16-U05"
+   ],
+   "spec": {
+    "plan": "opening 0; due 30 on 2027-01-05; receipt 35 on 2027-01-04 only when A AND B; fee 0 or 6 withheld only when the receipt occurs",
+    "axes": [
+     [
+      "A",
+      [
+       false,
+       true
+      ]
+     ],
+     [
+      "B",
+      [
+       false,
+       true
+      ]
+     ],
+     [
+      "fee",
+      [
+       "0",
+       "6"
+      ]
+     ]
+    ],
+    "order": "lexicographic, last axis fastest",
+    "expect": {
+     "combinations": 8,
+     "both_true_fee0": {
+      "paid": "30",
+      "unpaid": "0",
+      "cash": "5"
+     },
+     "both_true_fee6": {
+      "paid": "29",
+      "unpaid": "1",
+      "cash": "0"
+     },
+     "other_six": {
+      "paid": "0",
+      "unpaid": "30",
+      "cash": "0"
+     },
+     "fee_matters_in": "A=true,B=true",
+     "cap6": {
+      "untested": [
+       [
+        true,
+        true,
+        "0"
+       ],
+       [
+        true,
+        true,
+        "6"
+       ]
+      ],
+      "general_conclusion": "UNKNOWN"
+     },
+     "restart": "same tested prefix and cursor"
+    }
+   }
+  },
+  "F08": {
+   "title": "INFORMATION TIME",
+   "stage": "B",
+   "ids": [
+    "R16-U01"
+   ],
+   "spec": {
+    "S0": {
+     "measures": "2026-12-31",
+     "published": "2027-01-05"
+    },
+    "S1": {
+     "measures": "2027-01-31",
+     "published": "2027-02-05"
+    },
+    "S2_restatement_of_Dec31": {
+     "published": "2027-02-08"
+    },
+    "calendar": "stated common UTC calendar, end of day",
+    "cutoffs": {
+     "Jan15": "2027-01-15T23:59:59Z",
+     "Feb6": "2027-02-06T23:59:59Z"
+    },
+    "expect": {
+     "Jan15": {
+      "S0": "AVAILABLE",
+      "S1": "UNAVAILABLE",
+      "S2": "UNAVAILABLE"
+     },
+     "Feb6": {
+      "S1": "AVAILABLE_SEPARATELY_DATED",
+      "S2": "UNAVAILABLE"
+     },
+     "same_or_adjacent_day_unknown_zone": "UNKNOWN",
+     "no_mtime_or_host_tz": true,
+     "instants_replay_identically_under_other_host_tz": true,
+     "calendar_dates_stay_dates": true
+    }
+   }
+  },
+  "F09": {
+   "title": "VALID WORKBOOK",
+   "stage": "B",
+   "ids": [
+    "R16-X01",
+    "R16-X03"
+   ],
+   "spec": {
+    "plan": {
+     "schema": "yuclaw.funding-plan/1",
+     "semantics": "yuclaw.fplan-semantics/2",
+     "fictional": true,
+     "label": "FICTIONAL FIXTURE (R03-16): no real company, account or instrument — F09 workbook",
+     "money_unit": "USD",
+     "currency": "USD",
+     "share_unit": "shares",
+     "share_class": "common",
+     "entity": "ZZ Fixture Co",
+     "opening_shares": "1000",
+     "horizon_end": "2027-02-28",
+     "next_obligation_beyond_horizon": {
+      "state": "NONE_LISTED",
+      "checked": true
+     },
+     "operating_uses": {
+      "included": [],
+      "omitted": []
+     },
+     "opening": {
+      "as_of": "2027-01-01",
+      "pools": [
+       {
+        "key": "ops",
+        "label": "Operating account",
+        "amount": "15",
+        "entity": "ZZ Fixture Co",
+        "permitted_uses": "ANY",
+        "origin": "ASSUMPTION"
+       }
+      ]
+     },
+     "obligations": [
+      {
+       "id": "DUE20",
+       "date": "2027-01-03",
+       "amount": "20",
+       "use": "debt",
+       "entity": "ZZ Fixture Co",
+       "label": "Payment DUE20",
+       "origin": "ASSUMPTION"
+      }
+     ],
+     "receipts": [],
+     "facilities": [],
+     "instruments": [],
+     "actions": [
+      {
+       "id": "EQ10",
+       "kind": "EQUITY",
+       "gross": "10",
+       "fee": {
+        "amount": "0"
+       },
+       "price": "1",
+       "date": "2027-01-03",
+       "timing": "CONFIRMED",
+       "pool": "ops",
+       "entity": "ZZ Fixture Co",
+       "permitted_uses": "ANY",
+       "share_class": "common",
+       "label": "Equity receipt 10 (editable)",
+       "origin": "ASSUMPTION"
+      }
+     ],
+     "ordering": {
+      "same_day": "RECEIPTS_FIRST",
+      "basis": "ASSUMPTION"
+     },
+     "information_cutoff": "2027-01-01T23:59:59Z"
+    },
+    "editable": {
+     "action": "EQ10",
+     "field": "gross",
+     "type": "decimal",
+     "unit": "USD",
+     "scale": 1,
+     "precision": "0.01"
+    },
+    "expect": {
+     "baseline_end_cash": "5",
+     "edit_12": {
+      "end_cash": "7",
+      "unpaid": "0",
+      "new_drafts": 1,
+      "original_end_cash_kept": "5"
+     },
+     "no_draft": [
+      "wrong fork",
+      "unknown export",
+      "protected formula change",
+      "protected currency change",
+      "protected date change"
+     ]
+    }
+   }
+  },
+  "F10": {
+   "title": "NUMERIC AND CACHE BOUNDARY",
+   "stage": "B",
+   "ids": [
+    "R16-X02",
+    "R16-X03"
+   ],
+   "spec": {
+    "text_inputs": {
+     "fr:1 234,50": "1234.50",
+     "en:1,234.50": "1234.50",
+     "fr:1,234.50": "REFUSED"
+    },
+    "numeric_ooxml": {
+     "1234.5": "1234.5",
+     "1.2345E3": "1234.5"
+    },
+    "cent_precision": {
+     "1.234": "REFUSED",
+     "12.100000000000001": "REFUSED",
+     "12.10": "12.10",
+     "1.21E1": "12.10"
+    },
+    "editable_formula": {
+     "=10+2 cache 12": "REFUSED"
+    },
+    "forged_cache": {
+     "F09 formula cache 999": "ignored/untrusted; recomputed end cash 7; no process spawned"
+    },
+    "rational": {
+     "1/3": {
+      "record": "1/3",
+      "display_2dp": "0.33"
+     }
+    },
+    "half_even": {
+     "0.125": "0.12",
+     "-0.125": "-0.12"
+    }
+   }
+  },
+  "F11": {
+   "title": "RETURN IDENTITY/SAFETY",
+   "stage": "B",
+   "ids": [
+    "R16-X02",
+    "R16-X03",
+    "R16-L02"
+   ],
+   "spec": {
+    "no_edit_excel_return": {
+     "accepted": true,
+     "financial_drafts": 0,
+     "export": "UNCONSUMED"
+    },
+    "first_changed_return": {
+     "children": 1,
+     "export": "CONSUMED"
+    },
+    "same_edit_retry_or_benign_zip_change": {
+     "same_child": true,
+     "input_digests_recorded": "distinct"
+    },
+    "different_edit_after_consumption": "EXPORT_ALREADY_CONSUMED",
+    "fresh_export": "permits a new edit",
+    "changed_dependency": "STALE (separate refusal)",
+    "refused": [
+     "1904 date system flag",
+     "protected formula",
+     "external relationship",
+     "connection",
+     "macro",
+     "OLE",
+     "traversal entry"
+    ],
+    "intake": {
+     "external_processes": 0,
+     "outside_root_reads": 0
+    },
+    "never_travels": [
+     "raw returned xlsx",
+     "app-written account/path metadata"
+    ]
+   }
+  },
+  "F12": {
+   "title": "HELD FUND",
+   "stage": "B",
+   "ids": [
+    "R16-H01",
+    "R16-H02",
+    "R16-H03"
+   ],
+   "spec": {
+    "parent": {
+     "basis": "NAV",
+     "positions": {
+      "Q": {
+       "type": "DIRECT_EQUITY",
+       "weight": "0.10"
+      },
+      "F": {
+       "type": "HELD_FUND",
+       "weight": "0.40"
+      },
+      "cash": {
+       "type": "CASH",
+       "weight": "0.50"
+      }
+     }
+    },
+    "child_F": {
+     "same_date": true,
+     "basis": "NAV",
+     "positions": {
+      "Q": {
+       "type": "DIRECT_EQUITY",
+       "weight": "0.25"
+      },
+      "other": {
+       "type": "UNKNOWN",
+       "weight": "0.75"
+      }
+     },
+     "available_by_cutoff": true
+    },
+    "expect": {
+     "Q_direct": "0.10",
+     "Q_indirect": "0.10",
+     "Q_gross_long": "0.20",
+     "unresolved_parent_nav": "0.30",
+     "never": [
+      "F 0.40 added again",
+      "child 0.25 normalised to 1"
+     ]
+    },
+    "written_option_overlay": {
+     "market_value": "-0.02",
+     "expect": "no net Q 0.18"
+    },
+    "wrong_child_date_or_late_publication": {
+     "expect": {
+      "Q_direct": "0.10",
+      "indirect": "NOT_COMPUTED (unknown layer)"
+     }
+    },
+    "swap_child": {
+     "parent_holds_G": "0.40",
+     "G": {
+      "swap": "0.9986",
+      "index_Q": "0.25"
+     },
+     "forbidden_output": "0.09986",
+     "expect": "structural gap, no company exposure"
+    },
+    "identity": "aggregate identity never stronger than its weakest contributing mapping"
+   }
+  },
+  "F13": {
+   "title": "SWAP",
+   "stage": "B",
+   "ids": [
+    "R16-H01",
+    "R16-H03"
+   ],
+   "spec": {
+    "statement": {
+     "direct_stocks": 0,
+     "swap_exposure": "0.9986",
+     "index_constituent_Q": "0.25"
+    },
+    "expect": {
+     "Q": "REFERENCE_CONSTITUENT",
+     "direct_holding": false,
+     "numeric_company_exposure": null,
+     "structural_gap": true,
+     "source_question": true
+    },
+    "company_shortfall": {
+     "amount": "5",
+     "currency": "USD",
+     "expect": "never converted into an ETF loss percentage"
+    }
+   }
+  },
+  "F14": {
+   "title": "PACKAGE/FORK",
+   "stage": "B",
+   "ids": [
+    "R16-L01",
+    "R16-L02"
+   ],
+   "spec": {
+    "expect": {
+     "new_record_types": "survive with rewritten references",
+     "raw_xlsx_travels": false,
+     "labels_without_bytes": "author assertions even with recomputed outer hashes",
+     "with_exact_fictional_bytes": "contexts/results recomputed",
+     "sealed_R03_14_and_R03_15_readers": "refuse via a marker they already check; no import crash",
+     "tampered_results_with_recomputed_fingerprints": "cannot replace independent recomputation"
+    }
+   }
+  },
+  "F15": {
+   "title": "ATOMICITY",
+   "stage": "B",
+   "ids": [
+    "R16-U04"
+   ],
+   "spec": {
+    "eligible_children": [
+     "C1",
+     "P1",
+     "B1"
+    ],
+    "unknown_impact": [
+     "H1"
+    ],
+    "identity": "digest of canonical proposed content + target versions + dependency/source hashes + semantic contract; never a session token",
+    "expect": {
+     "interrupt_before_commit": "readers see the old complete set; staging invisible; recovered or quarantined",
+     "interrupt_after_commit": "readers see the new declared complete eligible set",
+     "retry_new_session": "one proposal, one child per version; H1 gap retained; old records kept",
+     "different_content": "different identity"
+    }
+   }
+  }
+ }
+}

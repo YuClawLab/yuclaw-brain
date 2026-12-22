@@ -12,7 +12,8 @@ from v8.workbench.modules.core import ModuleError                               
 
 FUTURE = (core.now() + timedelta(days=5)).strftime("%Y-%m-%dT%H:%M:%SZ")
 CAP = sandbox.capability()
-FIX = pathlib.Path(__file__).resolve().parents[1] / "v8" / "workbench" / "resources" / "fixtures"
+import v8.workbench as _wb                                                             # noqa: E402
+FIX = pathlib.Path(_wb.__file__).resolve().parent / "resources" / "fixtures"   # R03-52 xv: packaged fixtures of the imported product
 
 
 def code(fn, *a, **k):

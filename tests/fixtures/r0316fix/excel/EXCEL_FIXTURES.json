@@ -1,0 +1,401 @@
+{
+ "schema": "yuclaw.r03-16b-fix.excel-fixtures/1",
+ "note": "copied unmodified from the quarantined app inboxes; the raw Excel originals never left the owner Mac",
+ "exports": {
+  "fb56d9f775bbd3b6": {
+   "export_record": {
+    "body": {
+     "allowlist": [
+      {
+       "cell": "Inputs!E3",
+       "field": "gross",
+       "item": "EQ10",
+       "kind": "EQUITY",
+       "locale": "en",
+       "name": "AMT_EQU_EQ10",
+       "negative_ok": false,
+       "precision": "0.01",
+       "scale": 1,
+       "type": "decimal",
+       "unit": "USD"
+      }
+     ],
+     "base_values": {
+      "Inputs!E2": "15",
+      "Inputs!E3": "10",
+      "Inputs!E4": "20"
+     },
+     "dependencies": {
+      "contexts": [],
+      "plan": {
+       "digest": "6c24db4eb1673a06c47d55546c80bf93cdd69bc9efad2cff8003cdd840105da1",
+       "fin_digest": "7cf5cb1a6b9e53579a403d987de21a6dc46a45a87daf6394eb77318f8aefb238",
+       "id": "FP-20",
+       "revision": 1
+      }
+     },
+     "export_id": "fb56d9f775bbd3b6",
+     "file": "funding_export_fb56d9f775bbd3b6.xlsx",
+     "fork_lineage": null,
+     "formulas": {
+      "Result!B1": "AMT_POO_OPS+AMT_EQU_EQ10-AMT_OBL_DUE20"
+     },
+     "lang": "en",
+     "names": {
+      "AMT_EQU_EQ10": "Inputs!$E$3",
+      "AMT_OBL_DUE20": "Inputs!$E$4",
+      "AMT_POO_OPS": "Inputs!$E$2",
+      "ARITH_END": "Result!$B$1"
+     },
+     "plan": {
+      "digest": "6c24db4eb1673a06c47d55546c80bf93cdd69bc9efad2cff8003cdd840105da1",
+      "fin_digest": "7cf5cb1a6b9e53579a403d987de21a6dc46a45a87daf6394eb77318f8aefb238",
+      "id": "FP-20",
+      "revision": 1
+     },
+     "project": "PJ-6",
+     "protected_values": {
+      "Inputs!E2": "15",
+      "Inputs!E4": "20"
+     },
+     "schema": "yuclaw.funding-export/1",
+     "semantics": "yuclaw.fplan-semantics/2",
+     "sha256": "e46a233cf8651832a97bd602352614d1544797ecb69445af7a866f74af69371d",
+     "state": "OPEN",
+     "structure": {
+      "date1904": false,
+      "names": {
+       "AMT_EQU_EQ10": "Inputs!$E$3",
+       "AMT_OBL_DUE20": "Inputs!$E$4",
+       "AMT_POO_OPS": "Inputs!$E$2",
+       "ARITH_END": "Result!$B$1"
+      },
+      "sheets": [
+       "Inputs",
+       "Result",
+       "_template"
+      ],
+      "states": {
+       "Inputs": "visible",
+       "Result": "visible",
+       "_template": "hidden"
+      }
+     },
+     "template": "yuclaw.funding-plan-workbook/1",
+     "trust": "this local record is the trust anchor; workbook-supplied ids and hashes are lookup keys only"
+    },
+    "created_at": "2026-11-12T03:48:09Z",
+    "id": "FE-1",
+    "is_owner_decision": false,
+    "kind": "FUNDING_EXPORT",
+    "name": "Funding workbook export fb56d9f775bbd3b6",
+    "parent_revision": null,
+    "record_digest": "94d20970a6978656de483a8fadc565784fce8545dd5d4206ebf4f2bdbb48199f",
+    "revision": 1,
+    "schema": "yuclaw.research-record/1",
+    "supersedes": null
+   },
+   "plan_record": {
+    "body": {
+     "actions": [
+      {
+       "date": "2027-01-03",
+       "entity": "ZZ Fixture Co",
+       "fee": {
+        "amount": "0"
+       },
+       "gross": "10",
+       "id": "EQ10",
+       "kind": "EQUITY",
+       "label": "Equity receipt 10 (editable)",
+       "origin": "ASSUMPTION",
+       "permitted_uses": "ANY",
+       "pool": "ops",
+       "price": "1",
+       "share_class": "common",
+       "timing": "CONFIRMED"
+      }
+     ],
+     "currency": "USD",
+     "entity": "ZZ Fixture Co",
+     "facilities": [],
+     "fictional": true,
+     "horizon_end": "2027-02-28",
+     "instruments": [],
+     "label": "FICTIONAL PRACTICE (R03-16) \u2014 equity receipt and a same-day payment (F09)",
+     "money_unit": "USD",
+     "next_obligation_beyond_horizon": {
+      "checked": true,
+      "state": "NONE_LISTED"
+     },
+     "obligations": [
+      {
+       "amount": "20",
+       "date": "2027-01-03",
+       "entity": "ZZ Fixture Co",
+       "id": "DUE20",
+       "label": "Payment 20",
+       "origin": "ASSUMPTION",
+       "use": "debt"
+      }
+     ],
+     "opening": {
+      "as_of": "2027-01-01",
+      "pools": [
+       {
+        "amount": "15",
+        "entity": "ZZ Fixture Co",
+        "key": "ops",
+        "label": "Operating account",
+        "origin": "ASSUMPTION",
+        "permitted_uses": "ANY"
+       }
+      ]
+     },
+     "opening_shares": "1000",
+     "operating_uses": {
+      "included": [],
+      "omitted": []
+     },
+     "ordering": {
+      "basis": "ASSUMPTION",
+      "same_day": "RECEIPTS_FIRST"
+     },
+     "project": "PJ-6",
+     "receipts": [],
+     "schema": "yuclaw.funding-plan/1",
+     "semantics": "yuclaw.fplan-semantics/2",
+     "share_class": "common",
+     "share_unit": "shares"
+    },
+    "created_at": "2026-11-12T03:48:08Z",
+    "id": "FP-20",
+    "is_owner_decision": false,
+    "kind": "FUNDING_PLAN",
+    "name": "FICTIONAL PRACTICE (R03-16) \u2014 equity receipt and a same-day payment (F09)",
+    "parent_revision": null,
+    "record_digest": "a0a080301d3974b10582050237da8e1c09ec12b11ffbd08868da22ea1a3d04e6",
+    "revision": 1,
+    "schema": "yuclaw.research-record/1",
+    "supersedes": null
+   },
+   "export_file": "funding_export_fb56d9f775bbd3b6.xlsx",
+   "export_sha256": "e46a233cf8651832a97bd602352614d1544797ecb69445af7a866f74af69371d"
+  },
+  "9d0fa8023884842c": {
+   "export_record": {
+    "body": {
+     "allowlist": [
+      {
+       "cell": "Inputs!E3",
+       "field": "gross",
+       "item": "EQ10",
+       "kind": "EQUITY",
+       "locale": "en",
+       "name": "AMT_EQU_EQ10",
+       "negative_ok": false,
+       "precision": "0.01",
+       "scale": 1,
+       "type": "decimal",
+       "unit": "USD"
+      }
+     ],
+     "base_values": {
+      "Inputs!E2": "15",
+      "Inputs!E3": "10",
+      "Inputs!E4": "20"
+     },
+     "dependencies": {
+      "contexts": [],
+      "plan": {
+       "digest": "6c24db4eb1673a06c47d55546c80bf93cdd69bc9efad2cff8003cdd840105da1",
+       "fin_digest": "7cf5cb1a6b9e53579a403d987de21a6dc46a45a87daf6394eb77318f8aefb238",
+       "id": "FP-20",
+       "revision": 1
+      }
+     },
+     "export_id": "9d0fa8023884842c",
+     "file": "funding_export_9d0fa8023884842c.xlsx",
+     "fork_lineage": null,
+     "formulas": {
+      "Result!B1": "AMT_POO_OPS+AMT_EQU_EQ10-AMT_OBL_DUE20"
+     },
+     "lang": "en",
+     "names": {
+      "AMT_EQU_EQ10": "Inputs!$E$3",
+      "AMT_OBL_DUE20": "Inputs!$E$4",
+      "AMT_POO_OPS": "Inputs!$E$2",
+      "ARITH_END": "Result!$B$1"
+     },
+     "plan": {
+      "digest": "6c24db4eb1673a06c47d55546c80bf93cdd69bc9efad2cff8003cdd840105da1",
+      "fin_digest": "7cf5cb1a6b9e53579a403d987de21a6dc46a45a87daf6394eb77318f8aefb238",
+      "id": "FP-20",
+      "revision": 1
+     },
+     "project": "PJ-6",
+     "protected_values": {
+      "Inputs!E2": "15",
+      "Inputs!E4": "20"
+     },
+     "schema": "yuclaw.funding-export/1",
+     "semantics": "yuclaw.fplan-semantics/2",
+     "sha256": "92314018fd6cec16fc487dfe9140410c3264a2b85eadc5cce442ca9088f89d62",
+     "state": "OPEN",
+     "structure": {
+      "date1904": false,
+      "names": {
+       "AMT_EQU_EQ10": "Inputs!$E$3",
+       "AMT_OBL_DUE20": "Inputs!$E$4",
+       "AMT_POO_OPS": "Inputs!$E$2",
+       "ARITH_END": "Result!$B$1"
+      },
+      "sheets": [
+       "Inputs",
+       "Result",
+       "_template"
+      ],
+      "states": {
+       "Inputs": "visible",
+       "Result": "visible",
+       "_template": "hidden"
+      }
+     },
+     "template": "yuclaw.funding-plan-workbook/1",
+     "trust": "this local record is the trust anchor; workbook-supplied ids and hashes are lookup keys only"
+    },
+    "created_at": "2026-11-12T07:29:38Z",
+    "id": "FE-2",
+    "is_owner_decision": false,
+    "kind": "FUNDING_EXPORT",
+    "name": "Funding workbook export 9d0fa8023884842c",
+    "parent_revision": null,
+    "record_digest": "724961f663e5fd007fc632d928125d6a075e3633bc98b7fa082e859c0111f57e",
+    "revision": 1,
+    "schema": "yuclaw.research-record/1",
+    "supersedes": null
+   },
+   "plan_record": {
+    "body": {
+     "actions": [
+      {
+       "date": "2027-01-03",
+       "entity": "ZZ Fixture Co",
+       "fee": {
+        "amount": "0"
+       },
+       "gross": "10",
+       "id": "EQ10",
+       "kind": "EQUITY",
+       "label": "Equity receipt 10 (editable)",
+       "origin": "ASSUMPTION",
+       "permitted_uses": "ANY",
+       "pool": "ops",
+       "price": "1",
+       "share_class": "common",
+       "timing": "CONFIRMED"
+      }
+     ],
+     "currency": "USD",
+     "entity": "ZZ Fixture Co",
+     "facilities": [],
+     "fictional": true,
+     "horizon_end": "2027-02-28",
+     "instruments": [],
+     "label": "FICTIONAL PRACTICE (R03-16) \u2014 equity receipt and a same-day payment (F09)",
+     "money_unit": "USD",
+     "next_obligation_beyond_horizon": {
+      "checked": true,
+      "state": "NONE_LISTED"
+     },
+     "obligations": [
+      {
+       "amount": "20",
+       "date": "2027-01-03",
+       "entity": "ZZ Fixture Co",
+       "id": "DUE20",
+       "label": "Payment 20",
+       "origin": "ASSUMPTION",
+       "use": "debt"
+      }
+     ],
+     "opening": {
+      "as_of": "2027-01-01",
+      "pools": [
+       {
+        "amount": "15",
+        "entity": "ZZ Fixture Co",
+        "key": "ops",
+        "label": "Operating account",
+        "origin": "ASSUMPTION",
+        "permitted_uses": "ANY"
+       }
+      ]
+     },
+     "opening_shares": "1000",
+     "operating_uses": {
+      "included": [],
+      "omitted": []
+     },
+     "ordering": {
+      "basis": "ASSUMPTION",
+      "same_day": "RECEIPTS_FIRST"
+     },
+     "project": "PJ-6",
+     "receipts": [],
+     "schema": "yuclaw.funding-plan/1",
+     "semantics": "yuclaw.fplan-semantics/2",
+     "share_class": "common",
+     "share_unit": "shares"
+    },
+    "created_at": "2026-11-12T03:48:08Z",
+    "id": "FP-20",
+    "is_owner_decision": false,
+    "kind": "FUNDING_PLAN",
+    "name": "FICTIONAL PRACTICE (R03-16) \u2014 equity receipt and a same-day payment (F09)",
+    "parent_revision": null,
+    "record_digest": "a0a080301d3974b10582050237da8e1c09ec12b11ffbd08868da22ea1a3d04e6",
+    "revision": 1,
+    "schema": "yuclaw.research-record/1",
+    "supersedes": null
+   },
+   "export_file": "funding_export_9d0fa8023884842c.xlsx",
+   "export_sha256": "92314018fd6cec16fc487dfe9140410c3264a2b85eadc5cce442ca9088f89d62"
+  }
+ },
+ "specimens": [
+  {
+   "export_id": "fb56d9f775bbd3b6",
+   "source": "v10/evidence_r0316/app_inbox/fb56d9f775bbd3b6/f09_noedit.xlsx",
+   "fixture": "f09_noedit_excel_mac_16.114.3_cleaned.xlsx",
+   "sha256": "9b0d3f2fd5eb9b5c2f8f482b744eb12b286c5b5a6fa47ba1dc6d5faf34a073c2",
+   "raw_excel_sha256": "823e549fd3182b9962efeb2398f196b4443da191e02440150f35bd10866b1fc1",
+   "observed_result_B1": 5,
+   "input_E3": 10,
+   "application": "Microsoft Excel for Mac 16.114.3 (build 16.114.26102720), macOS 26.5.1 arm64",
+   "kind": "METADATA_CLEANED_DERIVATIVE of an observed Excel save (core lastModifiedBy and workbook absPath removed by Codex; all other members byte-identical per Codex receipt). NOT a raw save."
+  },
+  {
+   "export_id": "fb56d9f775bbd3b6",
+   "source": "v10/evidence_r0316/app_inbox/fb56d9f775bbd3b6/f09_edit12.xlsx",
+   "fixture": "f09_edit12_excel_mac_16.114.3_cleaned.xlsx",
+   "sha256": "8909229a1d6475ab150b227c50933c9f05da5ad00ac9214ee3bd57309a2292d1",
+   "raw_excel_sha256": "13f5b5d1d9460b54cde1a15b4f1ddbfbd495248cd426ddf94eba873066a0862f",
+   "observed_result_B1": 7,
+   "input_E3": 12,
+   "application": "Microsoft Excel for Mac 16.114.3 (build 16.114.26102720), macOS 26.5.1 arm64",
+   "kind": "METADATA_CLEANED_DERIVATIVE of an observed Excel save (core lastModifiedBy and workbook absPath removed by Codex; all other members byte-identical per Codex receipt). NOT a raw save."
+  },
+  {
+   "export_id": "9d0fa8023884842c",
+   "source": "v10/evidence_r0316/app_inbox/9d0fa8023884842c/app01_edit12_metadata_cleaned.xlsx",
+   "fixture": "app01_edit12_excel_mac_16.114.3_cleaned.xlsx",
+   "sha256": "ce4f1b2e76b7e6124bfc6a49ec281e633f77221281b28fefcffbc34de5960318",
+   "raw_excel_sha256": "851d95f35796316a8f8c6f95536d6e01e8e72116fcffdf45455236a8682a6a1e",
+   "observed_result_B1": 7,
+   "input_E3": 12,
+   "application": "Microsoft Excel for Mac 16.114.3 (build 16.114.26102720), macOS 26.5.1 arm64",
+   "kind": "METADATA_CLEANED_DERIVATIVE of an observed Excel save (core lastModifiedBy and workbook absPath removed by Codex; all other members byte-identical per Codex receipt). NOT a raw save."
+  }
+ ]
+}

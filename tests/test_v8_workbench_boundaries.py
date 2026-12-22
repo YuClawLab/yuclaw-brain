@@ -207,7 +207,8 @@ class TestIngestBoundaries(unittest.TestCase):
             h.redirect_request(req, None, 302, "Found", {}, "https://evil.example/b")
 
     def test_server_module_has_no_network_client(self):
-        src = (pathlib.Path(__file__).resolve().parents[1] / "v8" / "workbench" / "server.py").read_text()
+        from v8.workbench import server as _srv
+        src = pathlib.Path(_srv.__file__).read_text()                                      # R03-52 xv: the imported (shipped) server module
         for needle in ("urllib.request", "http.client", "socket.create_connection", "import requests", "urlopen("):
             self.assertNotIn(needle, src)
         # the ingestion tool is never imported by the server (the page text may describe it; V8-010 registers the record it

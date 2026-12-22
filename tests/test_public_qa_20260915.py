@@ -9,8 +9,8 @@ from v3.evidence import history as H  # noqa: E402
 from v3.bench import evidencebench as B  # noqa: E402
 from v3.extract import excerpt_quality as Q  # noqa: E402
 from v3.web import useful_blocks as UB  # noqa: E402
-import check_coverage_consistency as CC  # noqa: E402
-import check_language as CL  # noqa: E402
+from xv_paths import checkout_tool  # noqa: E402
+CC = checkout_tool("check_coverage_consistency"); CL = checkout_tool("check_language")   # R03-52 xv: checkout tools, used only by developer-only nodes
 
 
 def obj(t, avail, acc, h):

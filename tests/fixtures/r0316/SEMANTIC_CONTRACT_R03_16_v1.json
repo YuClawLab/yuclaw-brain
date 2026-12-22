@@ -1,0 +1,117 @@
+{
+ "schema": "yuclaw.r03-16.semantic-contract/1",
+ "version": 1,
+ "frozen_before_product_edits": true,
+ "semantic_versions": {
+  "yuclaw.fplan-semantics/1": {
+   "status": "LEGACY (R03-15)",
+   "replay": "unchanged code path; saved results reproduce their result_digest",
+   "known_limits": [
+    "a stated same-day order contradicting an explicit precedence edge is not detected (the edge silently reorders the scenario)",
+    "precedence edges to unknown ids or across dates are ignored",
+    "separately stated interest keeps its amount after a partial principal retirement and is dropped after a full retirement",
+    "transfers and item-level source-context links are not exposed in the plan editor"
+   ]
+  },
+  "yuclaw.fplan-semantics/2": {
+   "status": "NEW (R03-16)",
+   "applies_to": "new plans and explicit opt-in migration of a v1 draft (a new version; old versions and results unchanged)",
+   "ordering": {
+    "references": "obligation id | receipt id | action id (its principal component only) | explicit component id <action>:<component>",
+    "components": {
+     "DRAW/EQUITY": [
+      "receipt",
+      "fee"
+     ],
+     "REPAY": [
+      "repay"
+     ],
+     "REDEEM/MIXED": [
+      "cash",
+      "interest"
+     ],
+     "CONVERT": [
+      "interest"
+     ],
+     "TRANSFER": [
+      "(the transfer itself)"
+     ]
+    },
+    "refused": [
+     "FPLAN_ORDER_UNKNOWN_REF",
+     "FPLAN_ORDER_AMBIGUOUS_REF",
+     "FPLAN_ORDER_SELF_EDGE",
+     "FPLAN_ORDER_CYCLE",
+     "FPLAN_ORDER_CROSS_DATE",
+     "FPLAN_ORDER_CONTRADICTION"
+    ],
+    "selected_order": "hard constraint (SOURCE or ASSUMPTION); a contradicting edge refuses before calculation and save",
+    "unknown_order": "only compatible named scenarios run; excluded ones are listed with the reason; none compatible → ORDERING_UNRESOLVED",
+    "verification": "the compiled effective sequence of every run is checked against every resolved edge",
+    "named_scenarios_are_not_all_orders": "a payment whose outcome differs in a bounded set of edge-consistent orders of its day is ORDER_DEPENDENT; aggregates are named-scenario results",
+    "transfers": "a transfer that could fund a same-day payment without an explicit edge to it makes that payment's coverage order-dependent (both placements tested)",
+    "fees": {
+     "WITHHELD": "net receipt",
+     "POST_DISBURSEMENT": "separate payment after its receipt in every scenario",
+     "PRE_DISBURSEMENT": "separate payment before its receipt",
+     "UNKNOWN": "separate payment; order-dependent",
+     "missing": "WITHHELD (the R03-15 meaning)"
+    }
+   },
+   "interest": {
+    "basis": [
+     "FIXED_STATED_CASH",
+     "PRINCIPAL_DEPENDENT_NOT_MODELLED",
+     "UNKNOWN"
+    ],
+    "missing": "UNKNOWN (never fixed cash)",
+    "principal_changes": "facility draws and repayments; instrument redemptions, conversions and mixed settlements (increases and decreases)",
+    "affected": "interest on an instrument/facility dated on or after a principal change of that instrument/facility",
+    "same_day": "unresolved unless FIXED_STATED_CASH",
+    "after_full_retirement": "MODEL_INPUT_CONFLICT unless FIXED_STATED_CASH; never dropped or paid",
+    "unknown_amount": "exact trace through the first unresolved outflow; lots that could fund it become unresolved; carried through transfers; later known receipts do not erase it; provably disjoint lots keep computed results with the proof shown",
+    "conditional": "explicitly labelled examples; never a complete coverage statement",
+    "not_an_accrual_engine": [
+     "PIK",
+     "day count",
+     "proration",
+     "cure",
+     "default",
+     "arrears"
+    ]
+   },
+   "transfers": {
+    "rules": {
+     "RETAIN": "restrictions kept; a label change is not a release",
+     "RELEASE": "new permitted uses under a SOURCE (with reference), HYPOTHETICAL or UNKNOWN basis; UNKNOWN or unknown entity is not computed"
+    },
+    "currency": "same currency only; no FX"
+   },
+   "context_binding": {
+    "field": "context_ref {id, rev, recorded_state}",
+    "items": "pools, obligations, receipts, actions",
+    "selection": "an exact saved association version, never by ticker or name",
+    "detach": "explicit; records the detached association and its state; the item becomes an unsupported assumption; the claim names it and is never the plain covered statement",
+    "stale_or_conflict": "blocks the coverage claim; the same state reaches trace, brief, JSON and package"
+   }
+  }
+ },
+ "financial_equality_excludes": [
+  "record ids",
+  "audit timestamps",
+  "display labels (label, name, note)"
+ ],
+ "financial_equality_includes": [
+  "semantic version",
+  "source hashes and locators",
+  "financial dates",
+  "currency/scale",
+  "entity",
+  "share class",
+  "ordering constraints",
+  "restrictions and release bases",
+  "interest bases",
+  "context references",
+  "outcomes and unknowns"
+ ]
+}
