@@ -63,7 +63,7 @@ packages = ["v3", "v4", "v8", "v9"]
 # until the V8-010 probe build found it.
 # v9/policy holds the owner's 9.x release-policy decision record, read by the release tools from the repository, never
 # runtime code: excluded like v8/policy (the 9.0.0 preparation's package inspection found it in the first frozen pair).
-exclude = ["v8/V8-*", "v8/scope", "v8/policy", "v9/V9-*", "v9/policy"]
+exclude = ["v8/V8-*", "v8/scope", "v8/policy", "v9/V9-*", "v9/policy", "v9/scope"]
 
 [tool.hatch.build.targets.wheel.force-include]
 "sdk/yuclaw_py" = "yuclaw_py"
@@ -85,4 +85,4 @@ include = ["v3", "v4", "v8/__init__.py", "v8/workbench", "v9/__init__.py", "v9/b
 # or the legacy clawhub stub in the published sdist. `exclude` wins over `include`.
 # v8 order records, scope package and journey evidence are repository documents, never
 # distribution content (the sdist builder would otherwise pick up their README files).
-exclude = ["archive", "clawhub", "**/__pycache__", "**/*.pyc", "v8/V8-*", "v8/scope", "v8/policy", "v9/V9-*", "v9/policy"]
+exclude = ["archive", "clawhub", "**/__pycache__", "**/*.pyc", "v8/V8-*", "v8/scope", "v8/policy", "v9/V9-*", "v9/policy", "v9/scope"]
