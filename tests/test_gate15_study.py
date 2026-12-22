@@ -3,7 +3,8 @@ finite times, synthetic provenance end to end, trusted-record prerequisites — 
 import contextlib, io, json, pathlib, sys, tempfile, unittest
 REPO = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(REPO)); sys.path.insert(0, str(REPO / "tools"))
 from v3.study import gate15_schema as S, evaluate as E  # noqa: E402
-import yuclaw_gate15_study as tool  # noqa: E402
+from xv_paths import checkout_tool  # noqa: E402
+tool = checkout_tool("yuclaw_gate15_study")   # R03-52 xv: checkout tool, used only by the developer-only CLI test
 
 W = {"label": "REHEARSAL", "artifact_type": "wheel", "sha256": "a" * 64, "size_bytes": 690694}
 MAN = "b" * 64

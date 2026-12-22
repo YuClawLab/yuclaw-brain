@@ -1,0 +1,483 @@
+{
+ "schema": "yuclaw.r03-37.w01.expected/1",
+ "written_before_implementation": true,
+ "physical": "USD 1,000,000 cash; 3,000,000 shares; target USD 0.50 per share",
+ "rows": [
+  {
+   "unit": "USD units; shares",
+   "contract": "scenario/2",
+   "base": {
+    "inputs": {
+     "operating_cash": "1000000",
+     "shares": "3000000"
+    },
+    "per_share": "1/3",
+    "hurdle_operating_cash": "1500000",
+    "hurdle_gap": "500000"
+   },
+   "events": {
+    "inputs": {
+     "principal": "100000000",
+     "issuance": "600000",
+     "distribution": "100000"
+    },
+    "conversion_shares": "1000000",
+    "capped_call_offset": "500000/3",
+    "after_all_events": "13300000/3",
+    "per_share": "27/133",
+    "hurdle_operating_cash": "6950000/3",
+    "increase_over_old_count": "43/90",
+    "ownership_given_up": "43/133",
+    "settlement_cash_value": "120000000",
+    "settlement_combination_shares": "500000/3"
+   }
+  },
+  {
+   "unit": "USD units; thousand shares",
+   "contract": "scenario/3",
+   "base": {
+    "inputs": {
+     "operating_cash": "1000000",
+     "shares": "3000"
+    },
+    "per_share": "1/3",
+    "hurdle_operating_cash": "1500000",
+    "hurdle_gap": "500000"
+   },
+   "events": {
+    "inputs": {
+     "principal": "100000000",
+     "issuance": "600",
+     "distribution": "100000"
+    },
+    "conversion_shares": "1000",
+    "capped_call_offset": "500/3",
+    "after_all_events": "13300/3",
+    "per_share": "27/133",
+    "hurdle_operating_cash": "6950000/3",
+    "increase_over_old_count": "43/90",
+    "ownership_given_up": "43/133",
+    "settlement_cash_value": "120000000",
+    "settlement_combination_shares": "500/3"
+   }
+  },
+  {
+   "unit": "USD units; million shares",
+   "contract": "scenario/3",
+   "base": {
+    "inputs": {
+     "operating_cash": "1000000",
+     "shares": "3"
+    },
+    "per_share": "1/3",
+    "hurdle_operating_cash": "1500000",
+    "hurdle_gap": "500000"
+   },
+   "events": {
+    "inputs": {
+     "principal": "100000000",
+     "issuance": "0.6",
+     "distribution": "100000"
+    },
+    "conversion_shares": "1",
+    "capped_call_offset": "1/6",
+    "after_all_events": "133/30",
+    "per_share": "27/133",
+    "hurdle_operating_cash": "6950000/3",
+    "increase_over_old_count": "43/90",
+    "ownership_given_up": "43/133",
+    "settlement_cash_value": "120000000",
+    "settlement_combination_shares": "1/6"
+   }
+  },
+  {
+   "unit": "USD units; billion shares",
+   "contract": "scenario/3",
+   "base": {
+    "inputs": {
+     "operating_cash": "1000000",
+     "shares": "0.003"
+    },
+    "per_share": "1/3",
+    "hurdle_operating_cash": "1500000",
+    "hurdle_gap": "500000"
+   },
+   "events": {
+    "inputs": {
+     "principal": "100000000",
+     "issuance": "0.0006",
+     "distribution": "100000"
+    },
+    "conversion_shares": "0.001",
+    "capped_call_offset": "1/6000",
+    "after_all_events": "133/30000",
+    "per_share": "27/133",
+    "hurdle_operating_cash": "6950000/3",
+    "increase_over_old_count": "43/90",
+    "ownership_given_up": "43/133",
+    "settlement_cash_value": "120000000",
+    "settlement_combination_shares": "1/6000"
+   }
+  },
+  {
+   "unit": "USD thousands; shares",
+   "contract": "scenario/3",
+   "base": {
+    "inputs": {
+     "operating_cash": "1000",
+     "shares": "3000000"
+    },
+    "per_share": "1/3",
+    "hurdle_operating_cash": "1500",
+    "hurdle_gap": "500"
+   },
+   "events": {
+    "inputs": {
+     "principal": "100000",
+     "issuance": "600000",
+     "distribution": "100"
+    },
+    "conversion_shares": "1000000",
+    "capped_call_offset": "500000/3",
+    "after_all_events": "13300000/3",
+    "per_share": "27/133",
+    "hurdle_operating_cash": "6950/3",
+    "increase_over_old_count": "43/90",
+    "ownership_given_up": "43/133",
+    "settlement_cash_value": "120000",
+    "settlement_combination_shares": "500000/3"
+   }
+  },
+  {
+   "unit": "USD thousands; thousand shares",
+   "contract": "scenario/2",
+   "base": {
+    "inputs": {
+     "operating_cash": "1000",
+     "shares": "3000"
+    },
+    "per_share": "1/3",
+    "hurdle_operating_cash": "1500",
+    "hurdle_gap": "500"
+   },
+   "events": {
+    "inputs": {
+     "principal": "100000",
+     "issuance": "600",
+     "distribution": "100"
+    },
+    "conversion_shares": "1000",
+    "capped_call_offset": "500/3",
+    "after_all_events": "13300/3",
+    "per_share": "27/133",
+    "hurdle_operating_cash": "6950/3",
+    "increase_over_old_count": "43/90",
+    "ownership_given_up": "43/133",
+    "settlement_cash_value": "120000",
+    "settlement_combination_shares": "500/3"
+   }
+  },
+  {
+   "unit": "USD thousands; million shares",
+   "contract": "scenario/3",
+   "base": {
+    "inputs": {
+     "operating_cash": "1000",
+     "shares": "3"
+    },
+    "per_share": "1/3",
+    "hurdle_operating_cash": "1500",
+    "hurdle_gap": "500"
+   },
+   "events": {
+    "inputs": {
+     "principal": "100000",
+     "issuance": "0.6",
+     "distribution": "100"
+    },
+    "conversion_shares": "1",
+    "capped_call_offset": "1/6",
+    "after_all_events": "133/30",
+    "per_share": "27/133",
+    "hurdle_operating_cash": "6950/3",
+    "increase_over_old_count": "43/90",
+    "ownership_given_up": "43/133",
+    "settlement_cash_value": "120000",
+    "settlement_combination_shares": "1/6"
+   }
+  },
+  {
+   "unit": "USD thousands; billion shares",
+   "contract": "scenario/3",
+   "base": {
+    "inputs": {
+     "operating_cash": "1000",
+     "shares": "0.003"
+    },
+    "per_share": "1/3",
+    "hurdle_operating_cash": "1500",
+    "hurdle_gap": "500"
+   },
+   "events": {
+    "inputs": {
+     "principal": "100000",
+     "issuance": "0.0006",
+     "distribution": "100"
+    },
+    "conversion_shares": "0.001",
+    "capped_call_offset": "1/6000",
+    "after_all_events": "133/30000",
+    "per_share": "27/133",
+    "hurdle_operating_cash": "6950/3",
+    "increase_over_old_count": "43/90",
+    "ownership_given_up": "43/133",
+    "settlement_cash_value": "120000",
+    "settlement_combination_shares": "1/6000"
+   }
+  },
+  {
+   "unit": "USD millions; shares",
+   "contract": "scenario/3",
+   "base": {
+    "inputs": {
+     "operating_cash": "1",
+     "shares": "3000000"
+    },
+    "per_share": "1/3",
+    "hurdle_operating_cash": "1.5",
+    "hurdle_gap": "0.5"
+   },
+   "events": {
+    "inputs": {
+     "principal": "100",
+     "issuance": "600000",
+     "distribution": "0.1"
+    },
+    "conversion_shares": "1000000",
+    "capped_call_offset": "500000/3",
+    "after_all_events": "13300000/3",
+    "per_share": "27/133",
+    "hurdle_operating_cash": "139/60",
+    "increase_over_old_count": "43/90",
+    "ownership_given_up": "43/133",
+    "settlement_cash_value": "120",
+    "settlement_combination_shares": "500000/3"
+   }
+  },
+  {
+   "unit": "USD millions; thousand shares",
+   "contract": "scenario/3",
+   "base": {
+    "inputs": {
+     "operating_cash": "1",
+     "shares": "3000"
+    },
+    "per_share": "1/3",
+    "hurdle_operating_cash": "1.5",
+    "hurdle_gap": "0.5"
+   },
+   "events": {
+    "inputs": {
+     "principal": "100",
+     "issuance": "600",
+     "distribution": "0.1"
+    },
+    "conversion_shares": "1000",
+    "capped_call_offset": "500/3",
+    "after_all_events": "13300/3",
+    "per_share": "27/133",
+    "hurdle_operating_cash": "139/60",
+    "increase_over_old_count": "43/90",
+    "ownership_given_up": "43/133",
+    "settlement_cash_value": "120",
+    "settlement_combination_shares": "500/3"
+   }
+  },
+  {
+   "unit": "USD millions; million shares",
+   "contract": "scenario/2",
+   "base": {
+    "inputs": {
+     "operating_cash": "1",
+     "shares": "3"
+    },
+    "per_share": "1/3",
+    "hurdle_operating_cash": "1.5",
+    "hurdle_gap": "0.5"
+   },
+   "events": {
+    "inputs": {
+     "principal": "100",
+     "issuance": "0.6",
+     "distribution": "0.1"
+    },
+    "conversion_shares": "1",
+    "capped_call_offset": "1/6",
+    "after_all_events": "133/30",
+    "per_share": "27/133",
+    "hurdle_operating_cash": "139/60",
+    "increase_over_old_count": "43/90",
+    "ownership_given_up": "43/133",
+    "settlement_cash_value": "120",
+    "settlement_combination_shares": "1/6"
+   }
+  },
+  {
+   "unit": "USD millions; billion shares",
+   "contract": "scenario/3",
+   "base": {
+    "inputs": {
+     "operating_cash": "1",
+     "shares": "0.003"
+    },
+    "per_share": "1/3",
+    "hurdle_operating_cash": "1.5",
+    "hurdle_gap": "0.5"
+   },
+   "events": {
+    "inputs": {
+     "principal": "100",
+     "issuance": "0.0006",
+     "distribution": "0.1"
+    },
+    "conversion_shares": "0.001",
+    "capped_call_offset": "1/6000",
+    "after_all_events": "133/30000",
+    "per_share": "27/133",
+    "hurdle_operating_cash": "139/60",
+    "increase_over_old_count": "43/90",
+    "ownership_given_up": "43/133",
+    "settlement_cash_value": "120",
+    "settlement_combination_shares": "1/6000"
+   }
+  },
+  {
+   "unit": "USD billions; shares",
+   "contract": "scenario/3",
+   "base": {
+    "inputs": {
+     "operating_cash": "0.001",
+     "shares": "3000000"
+    },
+    "per_share": "1/3",
+    "hurdle_operating_cash": "0.0015",
+    "hurdle_gap": "0.0005"
+   },
+   "events": {
+    "inputs": {
+     "principal": "0.1",
+     "issuance": "600000",
+     "distribution": "0.0001"
+    },
+    "conversion_shares": "1000000",
+    "capped_call_offset": "500000/3",
+    "after_all_events": "13300000/3",
+    "per_share": "27/133",
+    "hurdle_operating_cash": "139/60000",
+    "increase_over_old_count": "43/90",
+    "ownership_given_up": "43/133",
+    "settlement_cash_value": "0.12",
+    "settlement_combination_shares": "500000/3"
+   }
+  },
+  {
+   "unit": "USD billions; thousand shares",
+   "contract": "scenario/3",
+   "base": {
+    "inputs": {
+     "operating_cash": "0.001",
+     "shares": "3000"
+    },
+    "per_share": "1/3",
+    "hurdle_operating_cash": "0.0015",
+    "hurdle_gap": "0.0005"
+   },
+   "events": {
+    "inputs": {
+     "principal": "0.1",
+     "issuance": "600",
+     "distribution": "0.0001"
+    },
+    "conversion_shares": "1000",
+    "capped_call_offset": "500/3",
+    "after_all_events": "13300/3",
+    "per_share": "27/133",
+    "hurdle_operating_cash": "139/60000",
+    "increase_over_old_count": "43/90",
+    "ownership_given_up": "43/133",
+    "settlement_cash_value": "0.12",
+    "settlement_combination_shares": "500/3"
+   }
+  },
+  {
+   "unit": "USD billions; million shares",
+   "contract": "scenario/3",
+   "base": {
+    "inputs": {
+     "operating_cash": "0.001",
+     "shares": "3"
+    },
+    "per_share": "1/3",
+    "hurdle_operating_cash": "0.0015",
+    "hurdle_gap": "0.0005"
+   },
+   "events": {
+    "inputs": {
+     "principal": "0.1",
+     "issuance": "0.6",
+     "distribution": "0.0001"
+    },
+    "conversion_shares": "1",
+    "capped_call_offset": "1/6",
+    "after_all_events": "133/30",
+    "per_share": "27/133",
+    "hurdle_operating_cash": "139/60000",
+    "increase_over_old_count": "43/90",
+    "ownership_given_up": "43/133",
+    "settlement_cash_value": "0.12",
+    "settlement_combination_shares": "1/6"
+   }
+  },
+  {
+   "unit": "USD billions; billion shares",
+   "contract": "scenario/2",
+   "base": {
+    "inputs": {
+     "operating_cash": "0.001",
+     "shares": "0.003"
+    },
+    "per_share": "1/3",
+    "hurdle_operating_cash": "0.0015",
+    "hurdle_gap": "0.0005"
+   },
+   "events": {
+    "inputs": {
+     "principal": "0.1",
+     "issuance": "0.0006",
+     "distribution": "0.0001"
+    },
+    "conversion_shares": "0.001",
+    "capped_call_offset": "1/6000",
+    "after_all_events": "133/30000",
+    "per_share": "27/133",
+    "hurdle_operating_cash": "139/60000",
+    "increase_over_old_count": "43/90",
+    "ownership_given_up": "43/133",
+    "settlement_cash_value": "0.12",
+    "settlement_combination_shares": "1/6000"
+   }
+  }
+ ],
+ "one_cent": {
+  "case": "USD thousands; million shares, opening 10, inflow 50, principal 60.00001 (thousand)",
+  "closing": "-0.00001",
+  "status": "a one-cent shortfall, never 0"
+ },
+ "zero_shares": "no per-share value; cash figures still answer",
+ "invalid_shares": "typed refusal",
+ "unknown_scale": "SCENARIO_UNITS, nothing calculated, saved or exported",
+ "unit_changed_record": "saved in USD thousands; thousand shares, case restated in USD millions; million shares: preview shows 1000 -> 1 and 600 -> 0.6; saved only on request; the same request again writes nothing",
+ "scenario1_unit_not_identified": "migration asks for the unit; nothing is inferred",
+ "older_builds": "never find a scenario/3 record (separate journal) and refuse its package by required semantics",
+ "workbook": "formula results agree with recorded values within 1e-9 relative; exact text kept; approximations labelled"
+}

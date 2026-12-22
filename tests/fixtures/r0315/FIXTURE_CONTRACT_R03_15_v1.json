@@ -1,0 +1,87 @@
+{
+ "schema": "yuclaw.r03-15.fixture-contract/1",
+ "contract_version": 1,
+ "frozen_before_implementation": true,
+ "source": "R03-15 FINAL EXECUTION ORDER — REVISION 2, section 12 (order sha256 7293854e45b44a3fa1ef7b6a1f82a1fece460d2028f5236c73c0f4e04cd1a6b0)",
+ "amendment_rule": "Expected values below are literal and may change only by a new contract version with an independent arithmetic reason recorded under amendments; never to fit code. Earlier versions are kept.",
+ "conventions": {
+  "fictional": true,
+  "money": "USD millions unless a fixture states otherwise",
+  "shares": "millions of shares unless a fixture states otherwise",
+  "day_N": "2026-12-0N (fictional December 2026 timeline); day 10+ is 2026-12-NN",
+  "arithmetic": "exact decimal inputs; rational intermediates where division does not terminate",
+  "draft_1_fixtures": "R03-14 F1-F7 stay as history in tests/test_v10_r0314_financing.py; these K fixtures supersede ambiguous conventions"
+ },
+ "fixtures": {
+  "K01": {
+   "title": "Partial application",
+   "inputs": {"opening_cash": "15", "events": [["payment", "2026-12-04", "20"], ["receipt", "2026-12-05", "5"], ["payment", "2026-12-06", "4"]]},
+   "expected": {"first_payment": {"paid": "15", "unpaid": "5", "cash_after": "0"}, "cash_after_receipt": "5", "second_payment": {"paid": "4", "unpaid": "0"}, "end_cash": "1", "unpaid_total_end": "5", "first_payment_state": "SHORT_WHEN_DUE (historical; not cured by the later receipt)", "arithmetic_balance": "-4", "inferred_cure_default_acceleration": false}
+  },
+  "K02": {
+   "title": "Staged non-revolving capacity",
+   "inputs": {"opening_cash": "10", "facility": {"kind": "NON_REVOLVING", "remaining_capacity": "30"}, "draw_1": "20", "payment_1": "25"},
+   "expected": {
+    "after_draw_20_and_payment_25": {"cash": "5", "capacity_remaining": "10"},
+    "second_draw_15": "INVALID (exceeds remaining capacity 10)",
+    "draw_10_plus_equity_net_5_before_payment_20": {"end_cash": "0", "unpaid": "0"},
+    "equity_after_payment_20": {"paid": "15", "unpaid": "5", "later_cash": "5", "historical_failure_remains": true},
+    "repayment_5_branch": {"capacity_remaining": "10", "replenished": false}
+   }
+  },
+  "K03": {
+   "title": "Gross/net fee",
+   "inputs": {"opening_cash": "10", "facility": {"kind": "NON_REVOLVING", "remaining_capacity": "30"}, "draw_gross": "20", "cash_fee_percent": "2", "payment": "25"},
+   "expected": {"fee_withheld": "0.4", "cash_receipt": "19.6", "end_cash": "4.6", "capacity_remaining": "10", "capacity_remaining_not": "10.4", "outstanding_principal": "20"}
+  },
+  "K04": {
+   "title": "Explicit revolver, expiry and expected close",
+   "inputs": {"facility": {"kind": "REVOLVING", "limit": "30", "reborrow_rule": "explicit: repayment restores availability"}, "draw": "20", "repay": "5", "draw_after": "16"},
+   "expected": {"outstanding": "15", "available": "15", "draw_16": "INVALID", "expired_facility_draw_below_capacity": "INVALID (expired availability supplies no cash)", "expected_close_receipt": "UNCONFIRMED unless an explicit scenario selects it"}
+  },
+  "K05": {
+   "title": "Restricted receipt",
+   "inputs": {"opening_unrestricted": "10", "receipt": {"amount": "20", "permitted_uses": ["equipment"]}, "coupon_due": "25"},
+   "expected": {"coupon_paid": "10", "coupon_unpaid": "15", "equipment_cash": "20", "unrestricted_cash": "0", "arithmetic_aggregate": "5", "aggregate_is_coverage": false, "same_broad_account_label_preserves_restriction": true, "unknown_permitted_uses_behave_as_unrestricted": false}
+  },
+  "K06": {
+   "title": "Same day",
+   "inputs": {"opening_cash": "10", "same_day": {"receipt": "15", "payment": "20"}, "two_payments": {"opening_cash": "10", "A": "8", "B": "6"}},
+   "expected": {"receipts_first": {"paid": "20", "end_cash": "5"}, "payments_first": {"paid": "10", "unpaid": "10", "end_cash": "15"}, "unknown_order": "ORDER_DEPENDENT (not automatically favorable)", "two_payments_daily_shortfall": "4", "two_payments_failing_payment": "DEPENDS_ON_PRIORITY (unresolved)", "heterogeneous_collapsed_to_common_pool": false, "ordering_cycle": "REJECTED", "eight_payment_permutations_total": 40320, "eight_payment_enumerated_before_cap": false}
+  },
+  "K07": {
+   "title": "Fixed mixed settlement",
+   "inputs": {"opening_cash": "25", "existing_shares": "100", "principal": "30", "settle_cash_principal": "12", "convert_principal": "18", "conversion_price": "3", "cash_interest": "2"},
+   "expected": {"end_cash": "11", "shares_issued": "6", "shares_after": "106", "retired_principal": "30", "conversion_cash_receipt": "0",
+    "dated_sequence": {"convert_18_day": "2026-12-02", "redeem_12_day": "2026-12-05", "retired_principal": "30", "accepted": true},
+    "extra_retirement_beyond_30": "REJECTED",
+    "unfunded_cash_leg": "cannot retire the full requested 12 and cannot erase subsequent obligations"}
+  },
+  "K08": {
+   "title": "Source form and rounding (single dollars, single shares)",
+   "inputs": {"principal_usd": "18000000", "conversion_price_usd": "3.70", "rate_per_1000": "333.3333"},
+   "expected": {"exact_shares": "180000000/37", "floor_shares_if_stated": "4864864", "fraction_remainder": "32/37", "no_policy": "UNRESOLVED", "rate_shares": "5999999.4", "rate_shares_not": "6000000", "price_3_shares": "6000000", "rate_and_price_equated": false}
+  },
+  "K09": {
+   "title": "Single currency and scope",
+   "inputs": {"plan_currency": "CAD", "cash_cad": "10", "draw_usd": "20", "obligation_cad": "25"},
+   "expected": {"usd_draw_pays_cad_obligation": false, "fx_inferred": false, "visible_limits": ["opening balance months before the first event (unmodeled interval)", "omitted operating use", "known maturity beyond horizon"], "bare_sufficient_or_funded_label": false}
+  },
+  "K10": {
+   "title": "Fork and version",
+   "inputs": {"checkpoint_fee": "2", "fork_fee": "3", "later_parent_fee": "4"},
+   "expected": {"pinned_old_parent_fee": "2", "fork_fee": "3", "new_parent_draft_fee_after_save": "4", "owner_acceptance": "PENDING", "older_preview_after_target_change": "INVALID (stale)", "projections_compared_before_and_after": true, "provenance_checked_independently": true}
+  },
+  "K11": {
+   "title": "Context",
+   "inputs": {"source": {"entity": "Subsidiary B", "currency": "USD", "period_kind": "DURATION"}, "request": {"entity": "Parent A", "currency": "CAD", "period_kind": "INSTANT"}},
+   "expected": {"validates": false, "missing_entity_mapping": "NOT_CHECKED", "principal_plus_undiscounted_interest_vs_principal_only": "CONFLICT", "fiscal_period_ending_stated_saturday_becomes_dec_31": false, "as_of_date_is_maturity_bucket": false, "untagged_dash_with_matching_row_total_is_zero": false}
+  },
+  "K12": {
+   "title": "Portability",
+   "inputs": {"package": "K11", "tamper": "change the serialized match label and recompute outer hashes"},
+   "expected": {"without_source_bytes": "AUTHOR_ASSERTED / NOT_CHECKED_HERE", "with_exact_fixture_bytes": "context CONFLICT reproduced", "authorship": "UNSIGNED in both cases", "refused_before_processing": ["unknown required type", "outside-root path", "case collision", "Unicode-normalization collision"], "approval_shaped_content": "inert or refused, never executable authority"}
+  }
+ },
+ "amendments": []
+}

@@ -1,0 +1,433 @@
+{
+ "schema": "yuclaw.r0352-xp-get-forms/1",
+ "by": "worker xp (Claude), developer classification by reading each form's fields; R03-52 xj converted the xj-listed sensitive forms and the proposal check (lead order), re-classified /review/scenarios",
+ "total_occurrences_at_e9ca795b": 69,
+ "classes": {
+  "SENSITIVE_TYPED": "a field the user types a value into (amount, quote, note, weight, search words, label, date of a record)",
+  "NAVIGATION": "only selections of existing ids, filters, public tickers, cell addresses or a view date"
+ },
+ "forms": [
+  {
+   "module": "allocation.py",
+   "route": null,
+   "class": "NAVIGATION",
+   "owner": "xp",
+   "disposition": "GET",
+   "why": "allocation policy select (alc/alb/alr): choice of a fixed rule"
+  },
+  {
+   "module": "board_view.py",
+   "route": "/review/board",
+   "class": "SENSITIVE_TYPED",
+   "owner": "xp",
+   "disposition": "POST_PRG",
+   "why": "new board column labels/notes typed (c{i}, c{i}n, c{i}r)"
+  },
+  {
+   "module": "canada_view.py",
+   "route": "/canada/compare",
+   "class": "NAVIGATION",
+   "owner": "xp",
+   "disposition": "GET",
+   "why": "public tickers to compare (t{i}); no private value"
+  },
+  {
+   "module": "cite_view.py",
+   "route": "/project/cite",
+   "class": "NAVIGATION",
+   "owner": "xp",
+   "disposition": "GET",
+   "why": "radio/select/checkbox of existing cells and facts; no typed value"
+  },
+  {
+   "module": "context_view.py",
+   "route": "/thesis/context",
+   "class": "SENSITIVE_TYPED",
+   "owner": "xp",
+   "disposition": "POST_PRG",
+   "why": "typed fact value, currency, measure, period dates, bucket, English name"
+  },
+  {
+   "module": "desk.py",
+   "route": "/desk",
+   "class": "SENSITIVE_TYPED",
+   "owner": "xp",
+   "disposition": "POST_PRG",
+   "why": "free-text search words (q)"
+  },
+  {
+   "module": "desk.py",
+   "route": "/workspace",
+   "class": "NAVIGATION",
+   "owner": "xp",
+   "disposition": "GET",
+   "why": "company/scenario/version/multiplier selections and axis choices"
+  },
+  {
+   "module": "etf_view.py",
+   "route": "/project/etf",
+   "class": "SENSITIVE_TYPED",
+   "owner": "xp",
+   "disposition": "POST_PRG",
+   "why": "typed quotation (cq), dates (cdate, cutoff); same route also has two selection-only forms (converted with it)"
+  },
+  {
+   "module": "etfcmp_view.py",
+   "route": "/project/etfcmp",
+   "class": "SENSITIVE_TYPED",
+   "owner": "xp",
+   "disposition": "POST_PRG",
+   "why": "typed per-side quantities/prices ({k}_{side}, sp_)"
+  },
+  {
+   "module": "events_view.py",
+   "route": "/project/events",
+   "class": "SENSITIVE_TYPED",
+   "owner": "xp",
+   "disposition": "POST_PRG",
+   "why": "typed subject, title, statements and dates ({k}_{i})"
+  },
+  {
+   "module": "financing_view.py",
+   "route": "/project/financing",
+   "class": "SENSITIVE_TYPED",
+   "owner": "xp",
+   "disposition": "POST_PRG",
+   "why": "typed financing terms (label, conditions, features); same route also has two selection-only forms (converted with it)"
+  },
+  {
+   "module": "financing_view.py",
+   "route": "/project/financing/compare",
+   "class": "NAVIGATION",
+   "owner": "xp",
+   "disposition": "GET",
+   "why": "alternatives and calendar selections"
+  },
+  {
+   "module": "financing_view.py",
+   "route": "/project/financing/recovery",
+   "class": "NAVIGATION",
+   "owner": "xp",
+   "disposition": "GET",
+   "why": "target/option selections"
+  },
+  {
+   "module": "financing_view.py",
+   "route": "/project/context",
+   "class": "SENSITIVE_TYPED",
+   "owner": "xp",
+   "disposition": "POST_PRG",
+   "why": "typed requested value, quote, unit, period (rq_*); the document-coordinates form on the same route is converted with it"
+  },
+  {
+   "module": "financing_view.py",
+   "route": "/project/support",
+   "class": "SENSITIVE_TYPED",
+   "owner": "xp",
+   "disposition": "POST_PRG",
+   "why": "typed quote and value"
+  },
+  {
+   "module": "financing_view.py",
+   "route": "/project/received",
+   "class": "NAVIGATION",
+   "owner": "xp",
+   "disposition": "GET",
+   "why": "received-event selection"
+  },
+  {
+   "module": "fterms_view.py",
+   "route": null,
+   "class": "NAVIGATION",
+   "owner": "xj",
+   "disposition": "GET",
+   "why": "plan selection (funding view) — R03-52 xj: navigation, kept GET"
+  },
+  {
+   "module": "fterms_view.py",
+   "route": "/project/funding/debt",
+   "class": "SENSITIVE_TYPED",
+   "owner": "xj",
+   "disposition": "POST_PRG",
+   "why": "typed debt terms (funding view: xj) — R03-52 xj (XJ-PRG-01): converted, POST /form/view then 303 to the page with an opaque id"
+  },
+  {
+   "module": "fterms_view.py",
+   "route": "/project/funding/search",
+   "class": "SENSITIVE_TYPED",
+   "owner": "xj",
+   "disposition": "POST_PRG",
+   "why": "typed search bounds (funding view: xj) — R03-52 xj (XJ-PRG-01): converted, POST /form/view then 303 to the page with an opaque id"
+  },
+  {
+   "module": "fterms_view.py",
+   "route": "/project/funding/undated",
+   "class": "SENSITIVE_TYPED",
+   "owner": "xj",
+   "disposition": "POST_PRG",
+   "why": "typed undated items (funding view: xj) — R03-52 xj (XJ-PRG-01): converted, POST /form/view then 303 to the page with an opaque id"
+  },
+  {
+   "module": "fterms_view.py",
+   "route": "/project/funding/dilution",
+   "class": "SENSITIVE_TYPED",
+   "owner": "xj",
+   "disposition": "POST_PRG",
+   "why": "typed share counts/prices (funding view: xj) — R03-52 xj (XJ-PRG-01): converted, POST /form/view then 303 to the page with an opaque id"
+  },
+  {
+   "module": "fterms_view.py",
+   "route": "/project/funding/stress",
+   "class": "SENSITIVE_TYPED",
+   "owner": "xj",
+   "disposition": "POST_PRG",
+   "why": "typed stress values (funding view: xj) — R03-52 xj (XJ-PRG-01): converted, POST /form/view then 303 to the page with an opaque id"
+  },
+  {
+   "module": "funding_view.py",
+   "route": "/project/funding",
+   "class": "NAVIGATION",
+   "owner": "xj",
+   "disposition": "GET",
+   "why": "template selection (funding view) — R03-52 xj: navigation, kept GET"
+  },
+  {
+   "module": "funding_view.py",
+   "route": "/project/funding/compare",
+   "class": "NAVIGATION",
+   "owner": "xj",
+   "disposition": "GET",
+   "why": "plan checkboxes — R03-52 xj: navigation, kept GET"
+  },
+  {
+   "module": "funding_view.py",
+   "route": "/project/funding/recovery",
+   "class": "NAVIGATION",
+   "owner": "xj",
+   "disposition": "GET",
+   "why": "plan/target selection — R03-52 xj: navigation, kept GET"
+  },
+  {
+   "module": "funding_view.py",
+   "route": "/project/funding/inverse",
+   "class": "NAVIGATION",
+   "owner": "xj",
+   "disposition": "GET",
+   "why": "R03-52 xj: the plan choice on the same route (pid + plan select): navigation, kept GET"
+  },
+  {
+   "module": "funding_view.py",
+   "route": "/project/funding/inverse",
+   "class": "SENSITIVE_TYPED",
+   "owner": "xj",
+   "disposition": "POST_PRG",
+   "why": "typed values (vals), cap, dv on the same route (funding view: xj) — R03-52 xj (XJ-PRG-01): converted, POST /form/view then 303 to the page with an opaque id (the receipt/target/lower/upper/cap form and the domain-search form)"
+  },
+  {
+   "module": "holdings_view.py",
+   "route": "/project/holdings",
+   "class": "SENSITIVE_TYPED",
+   "owner": "xp",
+   "disposition": "POST_PRG",
+   "why": "typed holdings lines; the coverage-selection form on the same route is converted with it"
+  },
+  {
+   "module": "mapping_view.py",
+   "route": "/workbook/map",
+   "class": "NAVIGATION",
+   "owner": "xp",
+   "disposition": "GET",
+   "why": "logical-to-cell mapping (cell addresses, no values)"
+  },
+  {
+   "module": "notebook_view.py",
+   "route": "/notebook",
+   "class": "SENSITIVE_TYPED",
+   "owner": "xp",
+   "disposition": "POST_PRG",
+   "why": "typed weights, total and cut-off"
+  },
+  {
+   "module": "project_view.py",
+   "route": "{action}",
+   "class": "NAVIGATION",
+   "owner": "xp",
+   "disposition": "GET",
+   "why": "the fm() helper itself (method parameter)"
+  },
+  {
+   "module": "project_view.py",
+   "route": "/project/doc",
+   "class": "NAVIGATION",
+   "owner": "xp",
+   "disposition": "GET",
+   "why": "document pin (sha256 of an archived document)"
+  },
+  {
+   "module": "project_view.py",
+   "route": "/project/recon",
+   "class": "SENSITIVE_TYPED",
+   "owner": "xp",
+   "disposition": "POST_PRG",
+   "why": "typed quote, explanation, scale; the selection form on the same route is converted with it"
+  },
+  {
+   "module": "project_view2.py",
+   "route": "/project/bridge",
+   "class": "NAVIGATION",
+   "owner": "xp",
+   "disposition": "GET",
+   "why": "selections"
+  },
+  {
+   "module": "project_view2.py",
+   "route": "/project/batch",
+   "class": "SENSITIVE_TYPED",
+   "owner": "xp",
+   "disposition": "POST_PRG",
+   "why": "typed new values per row"
+  },
+  {
+   "module": "project_view2.py",
+   "route": "/project/workbook",
+   "class": "NAVIGATION",
+   "owner": "xp",
+   "disposition": "GET",
+   "why": "name checkboxes"
+  },
+  {
+   "module": "project_view2.py",
+   "route": "/project/compare",
+   "class": "NAVIGATION",
+   "owner": "xp",
+   "disposition": "GET",
+   "why": "version selections"
+  },
+  {
+   "module": "project_view2.py",
+   "route": "/project/package",
+   "class": "NAVIGATION",
+   "owner": "xp",
+   "disposition": "GET",
+   "why": "exclusion checkboxes"
+  },
+  {
+   "module": "project_view2.py",
+   "route": "/project/sources",
+   "class": "SENSITIVE_TYPED",
+   "owner": "xp",
+   "disposition": "POST_PRG",
+   "why": "free-text search words (qs)"
+  },
+  {
+   "module": "qinverse_view.py",
+   "route": "/question/inverse",
+   "class": "SENSITIVE_TYPED",
+   "owner": "xj",
+   "disposition": "POST_PRG",
+   "why": "typed values (question view: xj) — R03-52 xj (XJ-PRG-01): converted, POST /form/view then 303 to the page with an opaque id"
+  },
+  {
+   "module": "quotecheck_view.py",
+   "route": "/review/proposal/check",
+   "class": "SENSITIVE_TYPED",
+   "owner": "xp",
+   "disposition": "POST_PRG",
+   "why": "typed proposed value and quotation; the reject form re-sends them. R03-52 xj (XJ-PRG-01; lead decision): converted, both forms post to /form/view; the three older tests that locked 'no POST form and no token' now assert the real invariant (no form posts to a saving route; /form/view refuses saving pages with 400)"
+  },
+  {
+   "module": "review_view.py",
+   "route": "/review/compare",
+   "class": "NAVIGATION",
+   "owner": "xp",
+   "disposition": "GET",
+   "why": "version selections"
+  },
+  {
+   "module": "review_view.py",
+   "route": "/review/scenarios",
+   "class": "NAVIGATION",
+   "owner": "xj",
+   "disposition": "GET",
+   "why": "R03-52 xj (re-classified after rendering the page and parsing its forms): the GET form to /review/scenarios carries only lang, a (this scenario's id@revision) and b (a chosen saved scenario) — no note, no token. The note field and the form token belong to the separate POST form /review/scenario/revise just above it in the source; xp's line classifier read both as one form. Navigation, kept GET."
+  },
+  {
+   "module": "revision_view.py",
+   "route": "/project/revisions",
+   "class": "NAVIGATION",
+   "owner": "xp",
+   "disposition": "GET",
+   "why": "version selections and a cut-off date"
+  },
+  {
+   "module": "revision_view.py",
+   "route": "/project/sensitivity",
+   "class": "SENSITIVE_TYPED",
+   "owner": "xp",
+   "disposition": "POST_PRG",
+   "why": "typed sensitivity axis values (ax{i}_values); the plan-selection forms on the same route are converted with it"
+  },
+  {
+   "module": "riskscan_view.py",
+   "route": "/project/risks",
+   "class": "NAVIGATION",
+   "owner": "xp",
+   "disposition": "GET",
+   "why": "severity filter"
+  },
+  {
+   "module": "source_view.py",
+   "route": "/source",
+   "class": "NAVIGATION",
+   "owner": "xp",
+   "disposition": "GET",
+   "why": "cut-off date of a source view"
+  },
+  {
+   "module": "stress_view.py",
+   "route": "{href_base}",
+   "class": "NAVIGATION",
+   "owner": "xp",
+   "disposition": "GET",
+   "why": "axis and grid choices"
+  },
+  {
+   "module": "thesis_view.py",
+   "route": "/project/funding",
+   "class": "SENSITIVE_TYPED",
+   "owner": "xj",
+   "disposition": "POST_PRG",
+   "why": "link-form into the funding plan editor with the thesis's values as hidden fields (funding view: xj) — R03-52 xj (XJ-PRG-01): converted, POST /form/view then 303 to the page with an opaque id"
+  },
+  {
+   "module": "thesis_view.py",
+   "route": "/thesis",
+   "class": "SENSITIVE_TYPED",
+   "owner": "xp",
+   "disposition": "POST_PRG",
+   "why": "typed thesis edits"
+  },
+  {
+   "module": "wbfund_view.py",
+   "route": "/project/wbfund",
+   "class": "NAVIGATION",
+   "owner": "xj",
+   "disposition": "GET",
+   "why": "plan selection (funding workbook) — R03-52 xj: navigation, kept GET"
+  },
+  {
+   "module": "web.py",
+   "route": "/scenario",
+   "class": "SENSITIVE_TYPED",
+   "owner": "xj",
+   "disposition": "POST_PRG",
+   "why": "typed scenario inputs (scenario view: xj) — R03-52 xj (XJ-PRG-01): converted, POST /form/view then 303 to the page with an opaque id"
+  }
+ ],
+ "dispositions": {
+  "POST_PRG": "converted: POST /form/view then 303 to the page with an opaque id",
+  "GET": "kept GET (navigation)",
+  "LIST_FOR_XJ": "xj's question/scenario/funding views; listed, not edited (none left after R03-52 xj)",
+  "OPEN_CONFLICT": "sensitive, still GET, not converted because an earlier locked test contract forbids a POST form on that page; open (none left after R03-52 xj)"
+ }
+}

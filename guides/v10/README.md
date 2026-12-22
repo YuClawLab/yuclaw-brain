@@ -30,4 +30,17 @@ A daily total hides the difference. A useful next step is to find the posting ti
 - **Recovery.** A refused start can write a diagnostic to the workspace. Keep a pre-upgrade backup and a separate practice copy. Earlier readers cannot open the newer research history format.
 - **Interpretation.** Date-only sources on the cutoff day, fractional shares and missing exchange rates require care. Check the stated assumptions. Holdings coverage can be incomplete. A saved correction history does not imply that a new challenge can be submitted in the browser.
 
-**Preview only.** Version 10 is in preparation. See GitHub Releases for the current downloads.
+## Install in a separate environment
+
+Use an empty directory and the 10.0.0 wheel. Check its SHA-256 against the release manifest first. These shell commands assume Python 3.12 and may download dependencies. The workbench keeps the module name `v9.delta` for compatibility. Use fictional data only. Stop if any step fails.
+
+```sh
+python3.12 -m venv .yuclaw-10
+. .yuclaw-10/bin/activate
+python -m pip install ./yuclaw-10.0.0-py3-none-any.whl
+python -I -m v9.delta installed --expect-wheel ./yuclaw-10.0.0-py3-none-any.whl
+python -I -m v9.delta practice-init ./yuclaw-practice --question-journey --action-sources --financing --funding
+python -I -m v9.delta start ./yuclaw-practice --port 0 --profile private
+```
+
+Open the local address printed in the terminal. Stop with Ctrl-C. If the protected reader or private profile cannot start, keep the protections enabled and review the diagnostic. Restore the matching earlier application and backup together if you need to go back. Retain newer edits separately.

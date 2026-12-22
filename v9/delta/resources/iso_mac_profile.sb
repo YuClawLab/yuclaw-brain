@@ -1,0 +1,40 @@
+;; YUCLAW protected document reader - macOS Seatbelt profile template (R03-49 wm).
+;; v9/delta/iso_mac.py fills each line that is exactly ";; @NAME@" with generated rules for one job and passes the
+;; result to /usr/bin/sandbox-exec -p (Apple marks sandbox-exec and its profile language as deprecated; they are
+;; still shipped with macOS and need no signing or entitlement). The last matching rule wins.
+(version 1)
+(deny default)
+;; processes: no new process; only the listed programs may be started (exec replaces this process);
+;; signals and process information only for this process itself
+(deny process-fork)
+(allow signal (target self))
+(allow process-info* (target self))
+;; read-only kernel and hardware facts the interpreter and the C library query at start-up
+(allow sysctl-read)
+;; dyld opens the root directory as a base on macOS 26. Do not grant descendant access.
+(allow file-read-data (literal "/"))
+;; devices
+(allow file-read* (literal "/dev/null") (literal "/dev/urandom") (literal "/dev/random"))
+(allow file-write-data (literal "/dev/null"))
+;; metadata (existence, size, dates) of any path, needed for path resolution; never contents or directory listings
+(allow file-read-metadata)
+;; programs this job may start
+;; @EXEC@
+;; read-only: system libraries, the interpreter and its standard library, the job's own input and request
+;; @READ@
+;; code that may be mapped executable
+;; @MAP@
+;; never readable, even inside the interpreter folders: installed third-party and product packages
+;; @DENY@
+;; the product modules and packages this job kind needs (listed one by one)
+;; @PACKAGES@
+;; the one private scratch folder of this job: read and write
+;; @WRITE@
+;; no network of any kind (IP, unix sockets, system sockets), no system services, no devices (also denied by default;
+;; stated again so a later edit of the rules above cannot open them by accident)
+;; Reject socket creation, including unconnected sockets and local socket pairs.
+(deny syscall-unix (syscall-number SYS_socket SYS_socketpair))
+(deny network*)
+(deny system-socket)
+(deny mach-lookup)
+(deny iokit-open)

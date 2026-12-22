@@ -35,7 +35,7 @@ def available() -> bool:
 
 def _need():
     if not available():
-        raise ModuleError("E_SIGNATURES_UNAVAILABLE", "the `cryptography` package is not installed in this environment, so signed records cannot be made or checked here (install yuclaw with its declared dependencies)")
+        raise ModuleError("E_SIGNATURES_UNAVAILABLE", "signed records (approvals, checkpoints, signed packets) cannot be made or checked here: they need the `cryptography` package and this installation does not include it. Nothing was signed; work that needs no signature is unaffected.")
 
 
 def _check_body(v, depth=0):

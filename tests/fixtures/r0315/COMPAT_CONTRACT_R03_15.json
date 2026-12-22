@@ -1,0 +1,43 @@
+{
+ "schema": "yuclaw.r03-15.compat-contract/1",
+ "frozen_before_implementation": true,
+ "semantic_versions": {
+  "legacy_r0314": {"engine": "yuclaw.financing/1", "records": ["yuclaw.financing-alternative/1", "yuclaw.financing-comparison/1", "yuclaw.financing-witness/1", "yuclaw.payment-calendar/1", "yuclaw.context-binding/1", "yuclaw.reference-package/2"],
+                   "replay": "unchanged code path (financing.compare / replay_comparison / replay_witness); saved R03-14 results must reproduce their saved result_digest",
+                   "known_limits_label": "R03-14 engine: exclusivity is by instrument label, not a dated principal ledger; no facility capacity across dates; opening cash has no as-of date; one receipt per alternative"},
+  "new_r0315": {"engine": "yuclaw.funding-plan/1", "semantics": "yuclaw.fplan-semantics/1", "records": ["yuclaw.funding-plan/1", "yuclaw.funding-plan-comparison/1", "yuclaw.citation-context/1", "yuclaw.fork-transaction/1", "yuclaw.reference-package/3"]},
+  "migration": "explicit opt-in only: a legacy calendar + alternatives become a NEW funding-plan draft (provenance kept); the legacy records and their saved results are never rewritten",
+  "status_corrections": "a safety/status correction in the new engine never rewrites a legacy result; legacy results are labelled with the known limits above, never shown as current verified behaviour"
+ },
+ "canonical_financial_projection": {
+  "version": "yuclaw.fplan-projection/1",
+  "includes": ["currency", "unit (money scale)", "share unit and share class", "entity basis", "opening as-of date and opening pools (amount, holding entity, currency, permitted uses, origin)", "obligations (id-independent key: date, amount, use, entity, currency, origin)", "facilities (kind, limit/remaining capacity, expiry, reborrow rule, confirmation)", "instruments (principal, conversion term in source form, rounding/cash-in-lieu policy, partial-retirement rule, features)", "actions (meaning, amounts, fees, dates, timing confirmation, receiving pool, permitted uses, entity, currency, origin, source identity)", "same-day ordering constraints and assumed orders", "horizon, next known obligation beyond it, included/omitted operating uses", "assumptions and unknowns", "semantic version", "source identities (document sha256 + locator) of SOURCE terms", "financial outcomes per tested scenario (paid/unpaid per obligation, cash by pool, capacity, outstanding principal, shares issued and after)"],
+  "excludes_only": ["generated record ids (replaced by content keys; the old-to-new map is checked separately)", "audit timestamps (created_at)", "display labels and free-text names", "language of display"],
+  "never_excludable": ["source sha256", "semantic version", "financial dates"],
+  "separately_verified": ["old-to-new id map is total and injective over copied records", "every REFERENCE resolves to the same id/revision/hash", "fork provenance names the checkpoint id/revision", "history integrity: parent_revision chains unbroken"]
+ },
+ "record_type_registry": "v9/delta/rtypes.py (yuclaw.record-type-registry/1); the set of existing types is discovered independently from stores and code (rtypes.discover)",
+ "reuse_map": {
+  "Projects application, routing, i18n": "v9/delta/project_view.py, project_view2.py, financing_view.py, desk.py routes, i18n_fr.py",
+  "cash engine": "cashtrace._simulate (dated ledger: partial application, eligible accounts, same-day orders, source-stated precedence) — compiled to, never copied",
+  "calendar validation": "paycal (dates, amounts)",
+  "debt coupons": "instruments.schedule via financing._debt (legacy alternatives); plan obligations are explicit dated items",
+  "gates": "gates.py (AND/OR prerequisites)",
+  "share arithmetic": "exact Fraction (financing.s, ownership)",
+  "versioned stores": "research.ResearchStore (append-only, dedup by record digest, interrupted-tail quarantine)",
+  "context checker": "ctxbind.propose/draft/check + evidence.entity_reading/quantity_check",
+  "briefs": "research_brief.py",
+  "packages": "ppackage.py (export2/open_package2/verify2 extended to /3)",
+  "browser tooling": "v10/tools/cdp_browser.py, journey_r0314.py patterns"
+ },
+ "baseline": {
+  "start_head": "49545b8ab60a17a3a5fecd3b2e920431d08866c0", "start_tree": "934f70e649b8396b1bc80b46edbbc3062a20d8b8",
+  "saved_suite": "v10/evidence_r0313/fullsuite/r0314_final_49545b8a.junit.xml sha256 c94d9c2ccb75c0b86600dc084b62e214b0eb23096434c6e4248e08a3610ac9b5 (1456 cases: 1455 passed, 1 skipped)",
+  "known_skip": "tests.test_explorer_accessibility.Browser::test_keyboard_only_filtering_and_sorting — no Playwright driver in this environment",
+  "reuse_rule": "start HEAD/tree equal the saved run's commit/tree and the junit hash verifies, so the saved baseline is reused (labelled SAVED); bounded probes cover changed semantics; the final settled suite runs once later (CURRENT)"
+ },
+ "r0314_gaps_carried": {
+  "A01.6": "real thesis citations are not bound to context bindings (R03-14 limitation) -> R15-E01..E07",
+  "R04.2": "PARTIAL: a project fork does not copy financing drafts (historical record preserved) -> R15-F01..F06"
+ }
+}

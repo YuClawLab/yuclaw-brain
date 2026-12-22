@@ -112,7 +112,7 @@ def stale_form(root, pid, cred, claim_id, captured, amended, q):
 def amend(root, claim_id, captured, amended):
     from v8.workbench import schema, store
     ws = store.Workspace(root); captured.wait(60)
-    rev = schema.from_fixture(json.loads((pathlib.Path(__file__).resolve().parents[1] / "v8/workbench/resources/fixtures/001_base.json").read_text()))["revisions"][0]
+    rev = schema.from_fixture(json.loads((pathlib.Path(store.__file__).resolve().parent / "resources/fixtures/001_base.json").read_text()))["revisions"][0]   # R03-52 xv: the imported product's packaged fixture
     ws.register_source(rev["source"], op_id="op:src-rev0001", observed_at=rev["source"]["available_as_of"])
     ws.amend_claim(claim_id, rev["type"], changes={"range": rev["claim"]["range"]}, reason="per fixture", source=rev["source"], op_id="op:amend-000001", observed_at=rev["source"]["available_as_of"]); amended.set()
 

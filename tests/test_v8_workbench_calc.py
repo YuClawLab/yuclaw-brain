@@ -57,7 +57,7 @@ class TestSchema(unittest.TestCase):
         s = dict(rec["claim"]["source"], rights="UNKNOWN"); _, r = schema.check_source(s); self.assertTrue(any("rights" in x for x in r))
 
     def test_schema_file_matches_validator(self):
-        js = json.loads((pathlib.Path(__file__).resolve().parents[1] / "schemas" / "CommitmentClaim.v1.json").read_text())
+        js = json.loads((pathlib.Path(schema.__file__).resolve().parent / "resources" / "CommitmentClaim.v1.json").read_text())   # R03-52 xv: the packaged schema customers get (test_v8_workbench_packaging keeps it byte-identical to schemas/)
         self.assertEqual(tuple(js["required"]), schema.REQUIRED_CLAIM); self.assertEqual(tuple(js["$defs"]["source"]["required"]), schema.REQUIRED_SOURCE)
         self.assertEqual(tuple(js["$defs"]["period"]["required"]), schema.REQUIRED_PERIOD)
 

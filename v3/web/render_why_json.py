@@ -19,8 +19,6 @@ _REPO = Path(__file__).resolve().parents[2]
 if str(_REPO) not in sys.path:
     sys.path.insert(0, str(_REPO))
 
-import jsonschema
-
 from v3.evidence import evidence_objects
 from v3.signal.base import SIGNAL_THRESHOLDS
 from v3.evidence.research_contract import AS_OF_RECIPE, EVENT_HASH_SCOPE
@@ -43,7 +41,26 @@ def _band(score: float, label: str) -> dict:
     return {"floor": None, "ceiling": None}
 
 
+class WhyJsonBuildUnavailable(RuntimeError):
+    """R03-52 xv: the schema-checked site build cannot run in this environment (typed, raised before anything is read or written)."""
+
+
+def _jsonschema():
+    # Site build tooling (cron refresh_v3_pages.sh -> <repo>/docs/why): the installed product does not promise it and does not declare
+    # jsonschema, so importing this module never needs it; only the schema-checked build does.
+    try:
+        import jsonschema
+    except ModuleNotFoundError as exc:
+        if (exc.name or "").split(".")[0] != "jsonschema":
+            raise
+        raise WhyJsonBuildUnavailable("render_why_json: the schema-checked why/*.json build needs the Python package 'jsonschema', which "
+                                      "this environment does not include (site build tooling, not part of the installed product); "
+                                      "nothing was written.") from None
+    return jsonschema
+
+
 def build_all() -> int:
+    jsonschema = _jsonschema()
     from v3.web.render_why_pages import _load_all
     snaps, hist, _events, ecs, _stories = _load_all()
     from v3.web import render_why_pages as _rwp
@@ -219,7 +236,11 @@ def write_ledger_days(ledger_src: Path, led_dir: Path) -> list[dict]:
 
 
 def main() -> int:
-    n = build_all()
+    try:
+        n = build_all()
+    except WhyJsonBuildUnavailable as exc:
+        print(exc, file=sys.stderr)
+        return 3
     build_endpoints()
     print(f"[why-json] {n} why/*.json schema-checked · capabilities + "
           f"verify + per-day ledger endpoints written")

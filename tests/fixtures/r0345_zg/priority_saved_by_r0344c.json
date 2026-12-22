@@ -1,0 +1,208 @@
+{
+ "_note": "FICTIONAL. Body of a PRIORITY draft saved by the installed R03-44C build (85da5e77, wheel 2ab41697...) for thesis FICT-P1 v1 (thesis_fixtures case, cutoff 2026-12-31, candidate r1 available 2027-01-01T01:00:00+05:00). Produced by evidence zg/scripts/priority_old_save.py; byte-for-byte the stored body.",
+ "body": {
+  "analysis_digest": "3f7dc5e0a1533b1020dccc2a06edf0732057148e0a7356340d3ada21c8bb6a5c",
+  "assignments_passing": 2,
+  "assignments_tested": 2,
+  "assignments_total": 2,
+  "base": {
+   "first_failure": null,
+   "margin": "30",
+   "status": "HOLDS",
+   "terminal": "30"
+  },
+  "complete": true,
+  "counts_not_probability": true,
+  "engine": {
+   "priority": "yuclaw.evidence-priority/1",
+   "result": "yuclaw.thesis.result/1",
+   "stress": "yuclaw.thesis.stress/1",
+   "thesis": "yuclaw.thesis.spec/1"
+  },
+  "excluded_alternatives": [],
+  "excluded_combinations": [],
+  "excluded_questions": [],
+  "limits": {
+   "max_assignments": 64,
+   "max_questions": 4
+  },
+  "ordering": "category order, then ties. No universal score across conditions or currencies.",
+  "questions": [
+   {
+    "blockers": [
+     {
+      "candidate": "r1",
+      "detail": "available 2027-01-01T01:00:00+05:00 is after the cutoff 2026-12-31T23:59:59Z",
+      "kind": "CHRONOLOGY"
+     }
+    ],
+    "candidates": [
+     {
+      "available_at": null,
+      "current": false,
+      "id": "r0",
+      "label": "release 0",
+      "sources": null,
+      "unit": null
+     },
+     {
+      "available_at": "2027-01-01T01:00:00+05:00",
+      "current": false,
+      "id": "r1",
+      "label": "release 180",
+      "sources": null,
+      "unit": null
+     }
+    ],
+    "category": "STRUCTURAL_BLOCKER",
+    "dependency": {
+     "affects": "usable cash P1",
+     "engine_inputs": [
+      "project_release.P1"
+     ]
+    },
+    "domain": [
+     "r0",
+     "r1"
+    ],
+    "id": "U-release",
+    "kind": "AMBIGUOUS_INTERPRETATION",
+    "kind_basis": "DERIVED_FROM_THE_RECORD",
+    "matter": {
+     "entity": "FICT",
+     "uid": "U-release"
+    },
+    "next_source": {
+     "entity": "FICT",
+     "metric": "usable cash P1",
+     "needed": "What project release is contractually eligible at the payment date?",
+     "period": [
+      "P1"
+     ],
+     "relevant_answer": "the clause and its satisfaction date are located",
+     "source_class": "project agreement: release clause and conditions"
+    },
+    "rank": 1,
+    "reason": "CHRONOLOGY (r1): available 2027-01-01T01:00:00+05:00 is after the cutoff 2026-12-31T23:59:59Z",
+    "text": "What project release is contractually eligible at the payment date?",
+    "tied_with": [],
+    "witness": null
+   },
+   {
+    "blockers": [],
+    "candidates": [
+     {
+      "available_at": null,
+      "current": true,
+      "id": "r0",
+      "label": "fee 0",
+      "sources": null,
+      "unit": null
+     },
+     {
+      "available_at": null,
+      "current": false,
+      "id": "r1",
+      "label": "fee 5",
+      "sources": null,
+      "unit": null
+     }
+    ],
+    "category": "MARGIN_ONLY",
+    "dependency": {
+     "affects": "usable cash P1",
+     "engine_inputs": [
+      "interest_override.P1"
+     ]
+    },
+    "domain": [
+     "r0",
+     "r1"
+    ],
+    "explanation": "MARGIN_ONLY",
+    "id": "U-fee",
+    "kind": "AMBIGUOUS_INTERPRETATION",
+    "kind_basis": "DERIVED_FROM_THE_RECORD",
+    "matter": {
+     "entity": "FICT",
+     "uid": "U-fee"
+    },
+    "next_source": {
+     "entity": "FICT",
+     "metric": "usable cash P1",
+     "needed": "Is the extra fee zero or five?",
+     "period": [
+      "P1"
+     ],
+     "relevant_answer": "fee schedule located",
+     "source_class": "fee letter"
+    },
+    "pairs_compared": 1,
+    "rank": 3,
+    "reason": "it moves a margin but not the status or the earliest failure",
+    "text": "Is the extra fee zero or five?",
+    "tied_with": [],
+    "witness": {
+     "a": {
+      "assignment": {
+       "U-fee": "r0"
+      },
+      "first_failure": null,
+      "margin": "30",
+      "status": "HOLDS"
+     },
+     "b": {
+      "assignment": {
+       "U-fee": "r1"
+      },
+      "first_failure": null,
+      "margin": "25",
+      "status": "HOLDS"
+     }
+    }
+   }
+  ],
+  "refused_assignments": [],
+  "rows": [
+   {
+    "assignment": {
+     "U-fee": "r0"
+    },
+    "excluded": false,
+    "first_failure": null,
+    "margin": "30",
+    "status": "HOLDS",
+    "terminal": "30"
+   },
+   {
+    "assignment": {
+     "U-fee": "r1"
+    },
+    "excluded": false,
+    "first_failure": null,
+    "margin": "25",
+    "status": "HOLDS",
+    "terminal": "25"
+   }
+  ],
+  "schema": "yuclaw.evidence-priority/1",
+  "scope": "exhaustive only over the tested assignments listed; nothing is claimed about any other value",
+  "statement": "2 of 2 tested assignments pass. A count over a finite list is not a probability.",
+  "thesis": {
+   "case_digest": "514eb63f7dda373ef6955cd722428d5f148c860b2fa3cffcdef991a7ce5b7b5d",
+   "condition": {
+    "from": "P1",
+    "operator": ">=",
+    "threshold": "0",
+    "through": "P1"
+   },
+   "entity": "FICT",
+   "id": "FICT-P1",
+   "spec_digest": "9a76045fc316d7e542e251129c3bb928669add3088039ef10e3c50d2712e8f65",
+   "unit": "USD millions",
+   "version": 1
+  },
+  "unavailable": []
+ },
+ "record_digest_when_saved": "37274d3896e59d04ddc3d38f2f83902789825b56a181e03c771aa38ff8129f09"
+}

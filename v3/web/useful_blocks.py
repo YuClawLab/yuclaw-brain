@@ -33,6 +33,8 @@ def _pkg_version() -> str:
     carry a hardcoded version string (display-defect order, 2026-08-06:
     the badge sat at a hand-typed v5.3.0 while PyPI served 5.3.3)."""
     pp = Path(__file__).resolve().parents[2] / "pyproject.toml"
+    if not pp.is_file():                                # R03-52 xv (XV-PKG-VERSION-01): an installed copy has no pyproject.toml
+        return _installed_version()
     try:
         import tomllib                                  # Python ≥ 3.11
     except ImportError:                                 # Python 3.10 (declared minimum): the version line is a plain TOML string
@@ -40,6 +42,23 @@ def _pkg_version() -> str:
         return re.search(r'^version = "([^"]+)"', pp.read_text(encoding="utf-8"), re.M).group(1)
     with open(pp, "rb") as f:
         return tomllib.load(f)["project"]["version"]
+
+
+def _installed_version() -> str:
+    """The version of the installed distribution that owns THIS file (its RECORD lists it); never another copy found on the path.
+    Without one the text says the version is unknown instead of raising at import (every page renderer, the evidence packet and the
+    memo import this module)."""
+    try:
+        import importlib.metadata as md
+        here = Path(__file__).resolve()
+        for d in md.distributions():
+            if str(d.metadata.get("Name") or "").lower() != "yuclaw":
+                continue
+            if any(Path(str(d.locate_file(f))).resolve() == here for f in (d.files or []) if str(f).endswith("useful_blocks.py")):
+                return d.version
+    except Exception:                                   # noqa: BLE001 - metadata unreadable: same honest answer as no metadata
+        pass
+    return "unknown (not installed as a distribution)"
 
 
 VERSION = f"v{_pkg_version()}"
@@ -146,31 +165,51 @@ def _data_through_date() -> str:
         return "unavailable"
 
 
-def _is_last_completed_session(data_through: str, generated_at) -> bool:
-    """True only when the artifact's data date IS the last completed U.S. session at generation time
-    (NYSE calendar incl. registered holidays/early closes). An old artifact rendered today never earns it."""
+def _session_status(data_through: str, generated_at) -> str:
+    """LAST_COMPLETED when the artifact's data date IS the last completed U.S. session at generation time (NYSE calendar incl.
+    registered holidays/early closes); NOT_LAST when it is not (an old artifact rendered today never earns the tag); NOT_APPLICABLE when
+    the data date itself is unknown; UNAVAILABLE when the calendar cannot answer for an expected reason (cannot be imported, time-zone
+    data missing, date outside the registered calendar). R03-52 xv (XV-OBS-SWALLOW-01): this used to be `except Exception: return
+    False`, which printed a silently different stamp; any other error now propagates."""
+    from datetime import date as _date
     try:
-        from datetime import date as _date
+        d = _date.fromisoformat(str(data_through)[:10])
+    except ValueError:
+        return "NOT_APPLICABLE"
+    import zoneinfo
+    try:
         from v3.u350.market_calendar import latest_completed_session
-        return _date.fromisoformat(data_through[:10]) == latest_completed_session(generated_at)
-    except Exception:                                 # noqa: BLE001
-        return False
+        last = latest_completed_session(generated_at)
+    except (ImportError, zoneinfo.ZoneInfoNotFoundError, ValueError):
+        return "UNAVAILABLE"
+    return "LAST_COMPLETED" if d == last else "NOT_LAST"
 
 
-def freshness_strip(data_through: str | None = None, generated_at=None) -> str:
+_STRIP_TEXT = {
+    "en": {"LAST_COMPLETED": " (last completed U.S. trading day)", "UNAVAILABLE": " (trading-day status unavailable)",
+           "form": "Data through {x}{tag}; generated at {d} {t} UTC."},
+    "fr": {"LAST_COMPLETED": " (dernière séance boursière américaine terminée)", "UNAVAILABLE": " (statut de la séance boursière indisponible)",
+           "form": "Données jusqu’au {x}{tag}\u00a0; générées le {d} à {t} UTC."},
+}
+
+
+def freshness_strip(data_through: str | None = None, generated_at=None, lang: str = "en") -> str:
     """The standard stamp for DATA-BEARING pages (2026-09-15 form, QA-G3): per-ARTIFACT inputs —
     'Data through X; generated at Y UTC.' The phrase '(last completed U.S. trading day)' is added ONLY
     when X is the last completed session at generation time under the NYSE calendar; an artifact whose
-    data lags is never described as current. data_through defaults to the signal-snapshot date (the
-    artifact of the signal pages); pages built from another artifact pass that artifact's own date.
-    generated_at is the render time (UTC) of THIS page."""
+    data lags is never described as current. When the calendar cannot answer, the stamp says
+    '(trading-day status unavailable)' instead of silently dropping the tag. data_through defaults to the
+    signal-snapshot date (the artifact of the signal pages); pages built from another artifact pass that
+    artifact's own date. generated_at is the render time (UTC) of THIS page. lang: 'en' (default) or 'fr'."""
     from datetime import datetime as _dt, timezone as _tz
+    T = _STRIP_TEXT[lang]
     gen = generated_at or _dt.now(_tz.utc)
     if gen.tzinfo is None:
         gen = gen.replace(tzinfo=_tz.utc)
     x = data_through or _data_through_date()
-    tag = " (last completed U.S. trading day)" if _is_last_completed_session(x, gen) else ""
-    return f"Data through {x}{tag}; generated at {gen.astimezone(_tz.utc).strftime('%Y-%m-%d %H:%M')} UTC."
+    tag = T.get(_session_status(x, gen), "")
+    g = gen.astimezone(_tz.utc)
+    return T["form"].format(x=x, tag=tag, d=g.strftime("%Y-%m-%d"), t=g.strftime("%H:%M"))
 
 
 def wrap_tables(html: str, label: str = "data table") -> str:

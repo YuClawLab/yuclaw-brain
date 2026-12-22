@@ -25,7 +25,7 @@ class Spec(unittest.TestCase):
             self.assertTrue(spec.validate_protocol(bad)["problems"])
         self.assertEqual(spec.validate_protocol({})["problems"][0], "missing protocol_id")
     def test_no_default_threshold_constant_in_runnable_code(self):
-        src = (REPO / "v3/phase_c/spec.py").read_text()
+        src = pathlib.Path(spec.__file__).read_text()                                     # R03-52 xv: the imported (shipped) module
         self.assertFalse(re.search(r"^[A-Z_]*THRESHOLD[A-Z_]* *= *\d", src, re.M)); self.assertNotIn("0.9", src); self.assertNotIn("90%", src)
 
 

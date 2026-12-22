@@ -36,8 +36,9 @@ def _open(path, create=True):
 def _out(obj, as_json: bool, text: str | None = None):
     if as_json or text is None:
         print(json.dumps(obj, indent=1, ensure_ascii=False, default=str))
-    else:
-        print(text)
+    else:                                                                       # R03-31 W02: human text mode reveals terminal/bidi controls
+        from v9.delta import textsafe as TS
+        print(TS.reveal(text.replace("\r\n", "\n")))
 
 
 def _read(path: str) -> bytes:

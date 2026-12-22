@@ -16,11 +16,42 @@ from v3.receipts.contracts import ContractError
 from v8.workbench import store
 from v8.workbench.modules import authz, web as modweb
 from v8.workbench.modules.core import ModuleError, actor_of
-from v8.workbench.modules.web import esc, field, form, select, table
+import html as _html
+
+from v8.workbench.modules.web import esc as _esc8, field, form, select, table
+from v9.delta import textsafe as TS
 from v8.workbench.store import StoreIntegrityError
 from v9.brief import compose, contracts, measure, packet, reducer, reports, templates
 from v9.brief.i18n import t
 from v9.brief.sidecar import Sidecar
+
+
+
+def display(v) -> str:
+    """R03-31 W02: the v10 display convention at the brief's rendering boundary. Bidi controls, zero-width characters, soft
+    hyphen, BOM, tag characters and C0/C1 controls become visible code points ([U+202E]); a CRLF line break and TAB/LF stay
+    ordinary layout; accents, NBSP and narrow NBSP are unchanged. Stored text, hashes and posted values are never changed."""
+    return TS.reveal(("" if v is None else str(v)).replace("\r\n", "\n"))
+
+
+def esc(v) -> str:
+    """Display text: revealed, then HTML-escaped once."""
+    return _html.escape(display(v), quote=True)
+
+
+def esc_exact(v) -> str:
+    """Values posted back and link targets: every character kept (HTML-escaped once, nothing revealed)."""
+    return _html.escape("" if v is None else str(v), quote=True)
+
+
+def _textarea(h, label: str, name: str, value: str, rows: int) -> str:
+    """An edit box that posts back the exact stored text (v8's field() reveals some controls INSIDE the value, so an unchanged save
+    would store the escape text); invisible characters are listed beside it instead."""
+    cur = (getattr(h, "_mod_form", None) or {}).get(name, value)
+    note = TS.disclose(cur)
+    hint = (f' <span class="muted" data-reveal-count="{note["suspicious_count"]}">' + _html.escape(f"{note['suspicious_count']} invisible or control character(s) kept exactly: " + ", ".join(f"{p['code_point']} at {p['index']}" for p in note["positions"][:12])) + "</span>") if note["suspicious_count"] else ""
+    return f'<p><label>{_esc8(label)}</label> <textarea name="{esc_exact(name)}" rows="{rows}" cols="90">{esc_exact(cur)}</textarea>{hint}</p>'
+
 
 PREFIXES = ("/brief",)
 _BID = r"(brf-[0-9a-f]{12})"
@@ -80,7 +111,7 @@ def _ql(lang: str, **kw) -> str:
 def _lang_switch(path: str, q: dict) -> str:
     keep = {k: v for k, v in q.items() if k != "lang"}
     en = path + "?" + urllib.parse.urlencode(dict(keep, lang="en")); fr = path + "?" + urllib.parse.urlencode(dict(keep, lang="fr"))
-    return f'<p class="muted" aria-label="Language / Langue"><a href="{esc(en)}" hreflang="en">English</a> · <a href="{esc(fr)}" hreflang="fr">Français</a> — {esc(t("brief.legacy_note", _lang(q)))}</p>'
+    return f'<p class="muted" aria-label="Language / Langue"><a href="{esc_exact(en)}" hreflang="en">English</a> · <a href="{esc_exact(fr)}" hreflang="fr">Français</a> — {esc(t("brief.legacy_note", _lang(q)))}</p>'
 
 
 def _chip(word: str, cls: str) -> str:
@@ -95,10 +126,10 @@ def _status_cls(s: str) -> str:
 def page_index(h, q: dict) -> str:
     lang = _lang(q); ws = h.server.ws; sc = _sc_read(h)
     briefs = reducer.list_briefs(ws, sc) if sc is not None else []
-    rows = [[f'<a href="/brief/{esc(b["brief_id"])}{_ql(lang)}">{esc(b["brief_id"])}</a>', esc(b["title"]), esc(b["latest"]), esc(", ".join(b["languages"])), esc(", ".join(b["claim_ids"])),
+    rows = [[f'<a href="/brief/{esc_exact(b["brief_id"])}{_ql(lang)}">{esc(b["brief_id"])}</a>', esc(b["title"]), esc(b["latest"]), esc(", ".join(b["languages"])), esc(", ".join(b["claim_ids"])),
              _chip("COMPLETE" if b["complete"] else "INCOMPLETE", "ok" if b["complete"] else "bad")] for b in briefs]
     claims = sorted(ws.claim_ids(ws.load()["events"]))
-    opts = [(c, c) for c in claims] or [("", "— no frozen claim yet: load a fixture on the Workspace page —")]
+    opts = [(c, display(c)) for c in claims] or [("", "— no frozen claim yet: load a fixture on the Workspace page —")]
     sections = "".join(f'<p><label><input type="checkbox" name="section_{esc(k)}" value="1" checked> {esc(k)}</label> <span class="muted">{esc(v[1 if lang == "fr" else 0])}</span></p>' for k, v in templates.TEMPLATE_HELP.items())
     create = form(h, "/brief/create", select(h, t("brief.claims", lang), "claim", opts) + sections + select(h, t("brief.language", lang), "lang", [("en", "English"), ("fr", "Français")], lang)
                   + f'<input type="hidden" name="ui_lang" value="{lang}">', t("form.create", lang))
@@ -162,7 +193,7 @@ def page_brief(h, bid: str, q: dict) -> str:
     if view["status"] != "COMPLETE":
         return head + f'<div class="err"><p>{esc(view["status_label"])}: {esc(view["missing_objects"])}</p></div>'
     vers = table([t("word.version", lang), "lang", "transform", t("word.parent", lang), t("word.created", lang), "status"],
-                 [[f'<a href="{base}{_ql(lang, version=v["version_id"])}">{esc(v["version_id"])}</a>', esc(v["language"]), esc(v["transform"]), esc(v["parent_version"] or "—"), esc(v["recorded_at"]), _chip("COMPLETE" if v["complete"] else "INCOMPLETE", "ok" if v["complete"] else "bad")] for v in view["versions"]])
+                 [[f'<a href="{esc_exact(base)}{_ql(lang, version=v["version_id"])}">{esc(v["version_id"])}</a>', esc(v["language"]), esc(v["transform"]), esc(v["parent_version"] or "—"), esc(v["recorded_at"]), _chip("COMPLETE" if v["complete"] else "INCOMPLETE", "ok" if v["complete"] else "bad")] for v in view["versions"]])
     sel = q.get("s")
     stmts = "".join(f'<li id="st{s["n"]}"{" class=sel" if sel == str(s["n"]) else ""}><a href="{base}{_ql(lang, version=view["version_id"], s=s["n"])}#inspector" aria-label="{esc(t("brief.inspect", lang))} {s["n"]}">[{s["n"]}]</a> {esc(s["text"])}<br>{_dims(s, lang)}</li>' for s in view["statements"])
     insp = ""
@@ -179,7 +210,7 @@ def page_brief(h, bid: str, q: dict) -> str:
     for it in view["review_items"]:
         act = ""
         if not it["resolved"]:
-            act = form(h, f"{base}/resolve", f'<input type="hidden" name="item_id" value="{esc(it["item_id"])}"><input type="hidden" name="ui_lang" value="{lang}">' + select(h, "disposition", "disposition", ["REVIEWED_NO_CHANGE", "REVISED", "WITHDRAWN_STATEMENT", "DISPUTED"]) + field(h, t("form.reason", lang), "note"), t("form.resolve", lang))
+            act = form(h, f"{base}/resolve", f'<input type="hidden" name="item_id" value="{esc_exact(it["item_id"])}"><input type="hidden" name="ui_lang" value="{lang}">' + select(h, "disposition", "disposition", ["REVIEWED_NO_CHANGE", "REVISED", "WITHDRAWN_STATEMENT", "DISPUTED"]) + field(h, t("form.reason", lang), "note"), t("form.resolve", lang))
         rev_rows.append([esc(it["item_id"][:12]), esc(it["reason"]), esc(it["dependency"] or view["version_id"]), esc(it["detail"]), (f"<b>{esc(it['resolved']['disposition'])}</b> {esc(it['resolved']['note'])}" if it["resolved"] else act)])
     body += f'<h2>{esc(t("brief.review", lang))} ({view["open_review_items"]} {esc("ouvert(s)" if lang == "fr" else "open")})</h2>' + table(["item", "reason", "dependency", "detail", "disposition"], rev_rows)
     # receipts and reports
@@ -189,20 +220,20 @@ def page_brief(h, bid: str, q: dict) -> str:
         + f'<h3>{esc(t("dim.detector", lang))}</h3>' + table(["record", "detector", "execution", "signal", "calibration", "span", "signature/trust/binding", "origin"], rp_rows) \
         + "<ul>" + "".join(f"<li class='muted'>{esc(x)}</li>" for x in view["never_claims"]) + "</ul>"
     # forms
-    hidden = f'<input type="hidden" name="version" value="{esc(view["version_id"])}"><input type="hidden" name="ui_lang" value="{lang}">'
-    edit = form(h, f"{base}/edit", hidden + field(h, t("form.text", lang), "text", default=view["text"], rows=14) + field(h, t("form.translation_of", lang).replace("Translation provenance", "Provenance").replace("Provenance de la traduction", "Provenance"), "provenance", default="edited by the operator"), t("form.save_version", lang))
+    hidden = f'<input type="hidden" name="version" value="{esc_exact(view["version_id"])}"><input type="hidden" name="ui_lang" value="{lang}">'
+    edit = form(h, f"{base}/edit", hidden + _textarea(h, t("form.text", lang), "text", view["text"], 14) + field(h, t("form.translation_of", lang).replace("Translation provenance", "Provenance").replace("Provenance de la traduction", "Provenance"), "provenance", default="edited by the operator"), t("form.save_version", lang))
     other = "fr" if view["language"] == "en" else "en"
     deterministic = bool(view["statements"]) and bool(view["statements"][0]["recorded_origin"]["deterministic"])
     tr_det = form(h, f"{base}/translate", hidden + f'<input type="hidden" name="to" value="{other}"><input type="hidden" name="mode" value="template">', f"{t('brief.translate', lang)} → {other} ({'modèle déterministe' if lang == 'fr' else 'deterministic template'})") if deterministic else ""
     tr_txt = form(h, f"{base}/translate", hidden + f'<input type="hidden" name="to" value="{other}"><input type="hidden" name="mode" value="text">' + field(h, f"{t('form.text', lang)} ({other})", "text", rows=10) + field(h, t("form.translation_of", lang), "provenance", default="translation entered by the operator; not certified"), f"{t('brief.translate', lang)} → {other} ({'texte saisi' if lang == 'fr' else 'entered text'})")
     roles = [(r, t(f"role.{r}", lang)) for r in contracts.ROLES]
-    claims = [("", "—")] + [(c, c) for c in view["claim_ids"]]
+    claims = [("", "—")] + [(c, display(c)) for c in view["claim_ids"]]
     link = form(h, f"{base}/link", hidden + field(h, t("form.start_byte", lang), "start", kind="number") + field(h, t("form.end_byte", lang), "end", kind="number") + select(h, t("form.role", lang), "role", roles)
                 + select(h, t("form.claim_ref", lang), "claim", claims) + field(h, "version (V1, R1, C1)", "claim_version", default="") + field(h, t("form.reason", lang), "note"), t("form.link", lang))
     rec = form(h, f"{base}/record", hidden + select(h, t("form.kind", lang), "kind", [("report", "DetectionReport/1"), ("receipt", "GenerationReceipt/1"), ("calibration", "CalibrationRecord/1")])
                + f'<p><label>{esc(t("form.file", lang))}</label> <input type="file" name="record" accept="application/json"></p><p><label>raw response (optional)</label> <input type="file" name="raw"></p>', t("form.submit", lang), multipart=True)
     exp = form(h, f"{base}/export", hidden, t("form.build_packet", lang))
-    pk_rows = [[f'<a href="/brief/exports/{esc(r["payload"]["packet_id"])}.zip">{esc(r["payload"]["packet_id"])}.zip</a>', esc(r["payload"]["version_id"]), esc(r["payload"]["language"]), esc(r["payload"]["zip_sha256"][:16]), esc(r["time"]["recorded_at"])] for r in sc.records("PACKET_BUILT", bid)]
+    pk_rows = [[f'<a href="/brief/exports/{esc_exact(r["payload"]["packet_id"])}.zip">{esc(r["payload"]["packet_id"])}.zip</a>', esc(r["payload"]["version_id"]), esc(r["payload"]["language"]), esc(r["payload"]["zip_sha256"][:16]), esc(r["time"]["recorded_at"])] for r in sc.records("PACKET_BUILT", bid)]
     body += (f'<h2>{esc(t("brief.versions", lang))}</h2>{vers}'
              f'<div class="row"><div class="card"><h2>{esc(t("brief.edit", lang))}</h2>{edit}</div><div class="card"><h2>{esc(t("brief.translate", lang))}</h2>{tr_det}{tr_txt}</div></div>'
              f'<div class="row"><div class="card"><h2>{esc(t("form.link", lang))}</h2><p class="muted">{esc("Décalages en octets UTF-8, demi-ouverts ; les décalages de caractères d’un éditeur doivent être convertis." if lang == "fr" else "Half-open UTF-8 byte offsets; an editor’s character offsets must be converted.")}</p>{link}</div>'
@@ -225,7 +256,7 @@ def page_verify(h, q: dict, result: dict | None) -> str:
 def page_trust(h, q: dict) -> str:
     lang = _lang(q); sc = _sc_read(h); roots = reports.trust_roots(sc) if sc is not None else {}
     rows = [[esc(k), esc(r["label"]), esc(r.get("issuer") or ""), _chip("REVOKED" if r["revoked"] else "ACTIVE", "bad" if r["revoked"] else "ok"), esc(r["enrolled_at"]),
-             "" if r["revoked"] else form(h, "/brief/trust/revoke", f'<input type="hidden" name="key_id" value="{esc(k)}"><input type="hidden" name="ui_lang" value="{lang}">' + field(h, t("form.reason", lang), "reason"), "Revoke")] for k, r in roots.items()]
+             "" if r["revoked"] else form(h, "/brief/trust/revoke", f'<input type="hidden" name="key_id" value="{esc_exact(k)}"><input type="hidden" name="ui_lang" value="{lang}">' + field(h, t("form.reason", lang), "reason"), "Revoke")] for k, r in roots.items()]
     enroll = form(h, "/brief/trust/enroll", f'<input type="hidden" name="ui_lang" value="{lang}">' + field(h, "public key (base64, raw Ed25519)", "public_key") + field(h, "label", "label") + field(h, "issuer", "issuer"), "Enroll")
     return (_lang_switch("/brief/trust", q) + modweb.err_box(h) + f'<p>{esc("Les racines de confiance de CET espace pour les enregistrements de provenance signés. Un paquet n’inscrit jamais son signataire." if lang == "fr" else "THIS workspace’s trust roots for signed provenance records. A packet never enrolls its own signer.")}</p>'
             + table(["key id", "label", "issuer", "status", "enrolled", ""], rows) + f"<h2>Enroll</h2>{modweb.need(h, 'admin') if h.server.principals.configured() and not modweb.can(h, 'admin') else enroll}")

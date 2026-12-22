@@ -29,7 +29,7 @@ class CalendarHorizon(unittest.TestCase):
         self.assertFalse(mc.is_early_close(date(2028, 7, 5))); self.assertIn("2025-12-23", mc.CALENDAR_SOURCES[2028]); self.assertIn("NYSE", mc.CALENDAR_SOURCES[2028])
         self.assertTrue(mc.is_session(date(2026, 1, 2)))                                      # historical results preserved
     def test_2028_dates_carry_provenance(self):
-        src = (REPO / "v3/u350/market_calendar.py").read_text()
+        src = pathlib.Path(mc.__file__).read_text()                                      # R03-52 xv: the imported (shipped) module
         self.assertIn("2025-12-23", src); self.assertIn("rechecked", src)                    # every 2028 date is attributed to the official announcement
 
 

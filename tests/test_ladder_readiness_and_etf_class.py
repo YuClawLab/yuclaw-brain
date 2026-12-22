@@ -1,6 +1,7 @@
 import json, pathlib, sys, unittest
 REPO = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(REPO)); sys.path.insert(0, str(REPO / "tools"))
-import yuclaw_ladder_readiness as lr  # noqa: E402
+from xv_paths import checkout_tool  # noqa: E402
+lr = checkout_tool("yuclaw_ladder_readiness")   # R03-52 xv: checkout tool, used only by the developer-only Ladder tests
 from v3.universe import etf_class_candidate as etf  # noqa: E402
 
 

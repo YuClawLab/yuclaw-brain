@@ -48,7 +48,7 @@ class Selftest(unittest.TestCase):
             self.assertIn(needle, names)
         self.assertIn("repository test suite", r["not_run"]); self.assertEqual([p for p in self.tmp.glob("yuclaw-selftest-*")], [])
         rc2, out2, _ = run(["-m", "v8.workbench", "selftest"], self.tmp); self.assertEqual(rc2, 0); self.assertIn("[selftest] PASS", out2)
-        src = (REPO / "v8" / "workbench" / "selftest.py").read_text(); self.assertNotIn("import pytest", src); self.assertNotIn('"tests/', src)
+        import v8.workbench.selftest as _st; src = pathlib.Path(_st.__file__).read_text()   # R03-52 xv: the imported product, not the checkout; self.assertNotIn("import pytest", src); self.assertNotIn('"tests/', src)
 
     def test_without_a_verified_isolation_backend_the_route_is_reported_closed_and_require_isolation_fails(self):
         pin = {"YUCLAW_SHD_BACKEND": "bwrap"}                                                                                           # pinning never skips the probe; bubblewrap is verified on no host

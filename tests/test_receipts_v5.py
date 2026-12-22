@@ -4,6 +4,7 @@ probes), shared storage boundary, shared safe reads (deterministic swaps, FIFO, 
 criterion-bound resolution, explain/history CLIs and receipt categories. Synthetic fixtures; the only real
 input is the frozen public Lab bundle (offline replay)."""
 import contextlib, hashlib, io, json, os, pathlib, sys, tempfile, unittest
+from unittest import mock
 from datetime import datetime, timedelta, timezone
 
 REPO = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(REPO))
@@ -14,6 +15,22 @@ from v3.receipts.challenge import ChallengeStore  # noqa: E402
 from v3.receipts.decision import DecisionStore  # noqa: E402
 from v3.cli import receipts as receipts_cli, challenge as challenge_cli, decision as decision_cli, packet as packet_cli  # noqa: E402
 from v3.lab import replay_check  # noqa: E402
+
+_POLICY = {}
+
+
+def setUpModule():
+    """Public boards and exports need a publication denylist. These tests never depend on the host's PRIVATE policy:
+    the existing seam (YUCLAW_PUBLICATION_DENYLIST) points at an explicitly SYNTHETIC temporary file for this module.
+    The fail-closed path is tested separately (test_publication_policy_fail_closed_and_public_identity)."""
+    _POLICY["dir"] = tempfile.TemporaryDirectory(); p = pathlib.Path(_POLICY["dir"].name) / "synthetic_denylist.txt"
+    p.write_text("# SYNTHETIC test fixture - not the private publication policy\nsynthetic-forbidden-term\n")
+    _POLICY["patch"] = mock.patch.dict(os.environ, {"YUCLAW_PUBLICATION_DENYLIST": str(p)}); _POLICY["patch"].start()
+
+
+def tearDownModule():
+    _POLICY["patch"].stop(); _POLICY["dir"].cleanup()
+
 
 T0 = datetime(2026, 9, 20, 12, 0, 0, 1, tzinfo=timezone.utc)
 WHEEL = b"SYNTHETIC wheel v5 bytes\n"; SDIST = b"SYNTHETIC sdist v5 bytes.tar\n"

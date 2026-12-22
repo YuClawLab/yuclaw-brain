@@ -2,6 +2,7 @@
 points (CLI mains and shared modules). Synthetic fixtures; the only 'real' inputs are the public
 frozen artifacts already on disk in this checkout (read-only). No DB, no network."""
 import contextlib, hashlib, io, json, os, pathlib, sys, tempfile, unittest
+from unittest import mock
 from datetime import datetime, timezone
 
 REPO = pathlib.Path(__file__).resolve().parents[1]
@@ -107,7 +108,12 @@ class ScoreboardAndParity(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             p = pathlib.Path(d) / "scoreboard.json"; p.write_text(json.dumps(scoreboard.build(pathlib.Path(d) / "s", synthetic=True)))
             self.assertIsNone(scoreboard.load_public(p))
-            p.write_text(json.dumps(scoreboard.build(pathlib.Path(d) / "s", synthetic=False))); self.assertIsNotNone(scoreboard.load_public(p))
+            syn_deny = pathlib.Path(d) / "synthetic_denylist.txt"; syn_deny.write_text("# SYNTHETIC test fixture - not the private publication policy\nsynthetic-forbidden-term\n")
+            with mock.patch.dict(os.environ, {"YUCLAW_PUBLICATION_DENYLIST": str(pathlib.Path(d) / "no-such-denylist.txt")}):
+                with self.assertRaises(ContractError): scoreboard.build(pathlib.Path(d) / "s", synthetic=False)                 # no public board without the policy material
+            with mock.patch.dict(os.environ, {"YUCLAW_PUBLICATION_DENYLIST": str(syn_deny)}):                                 # never the host's private policy
+                p.write_text(json.dumps(scoreboard.build(pathlib.Path(d) / "s", synthetic=False)))
+            self.assertIsNotNone(scoreboard.load_public(p))
         # API and MCP read through the same loader (source text check: no separate hard-coded examples)
         for f in ("v3/api/server.py", "v3/mcp/server.py"):
             t = (REPO / f).read_text(); self.assertIn("from v3.receipts.scoreboard import inspect_public", t); self.assertIn('"docs" / "receipts" / "scoreboard.json"', t)
@@ -126,9 +132,22 @@ class ScoreboardAndParity(unittest.TestCase):
             rc, out, err = run(receipts_cli.main, ["--store", st, "--synthetic", "review", dig, "QUALIFIED", "--role", "nobody", "--token", "x"]); self.assertEqual(rc, 1); self.assertIn("--token-file", err)   # V3: no process-argument token
             from v3.receipts.store import Store; Store(st).designate_reviewer("rev-syn", "T", designated=False); tok.write_text("T\n")
             rc, out, err = run(receipts_cli.main, ["--store", st, "--synthetic", "review", dig, "QUALIFIED", "--role", "rev-syn", "--token-file", str(tok)]); self.assertEqual(rc, 0, err)
-            rc, out, err = run(receipts_cli.main, ["--store", st, "--synthetic", "counts"]); c = json.loads(out); self.assertEqual((c["attempts"], c["qualified"], c["successful"]), (1, 1, 1))
-            rc, out, err = run(receipts_cli.main, ["--store", st, "export"]); self.assertEqual(json.loads(out), [])                # public export excludes synthetic
-            rc, out, err = run(receipts_cli.main, ["--store", st, "--synthetic", "export"]); ex = json.loads(out); self.assertEqual(len(ex), 1); self.assertNotIn("P-CLI", out); self.assertTrue(ex[0]["synthetic"])
+            rc, out, err = run(receipts_cli.main, ["--store", st, "--synthetic", "counts"]); self.assertEqual(rc, 0, err); c = json.loads(out); self.assertEqual((c["attempts"], c["qualified"], c["successful"]), (1, 1, 1))
+            # Public export depends on the private publication denylist. The test never relies on the host's private policy:
+            # it points the existing seam (YUCLAW_PUBLICATION_DENYLIST) at an explicitly SYNTHETIC temporary file, or at a missing path.
+            missing = str(pathlib.Path(d) / "no-such-denylist.txt")
+            syn_deny = pathlib.Path(d) / "synthetic_denylist.txt"; syn_deny.write_text("# SYNTHETIC test fixture - not the private publication policy\nsynthetic-forbidden-term\n")
+            with mock.patch.dict(os.environ, {"YUCLAW_PUBLICATION_DENYLIST": missing}):
+                rc, out, err = run(receipts_cli.main, ["--store", st, "export"])
+            self.assertEqual(rc, 1); self.assertEqual(out, ""); self.assertIn("E_POLICY_UNAVAILABLE", err)                       # a missing denylist is not an empty one: nothing exported
+            with mock.patch.dict(os.environ, {"YUCLAW_PUBLICATION_DENYLIST": str(syn_deny)}):
+                rc, out, err = run(receipts_cli.main, ["--store", st, "export"])
+            self.assertEqual(rc, 0, err); self.assertEqual(json.loads(out), [])                                                    # public export excludes synthetic receipts
+            for private in ("P-CLI", "G-CLI"): self.assertNotIn(private, out)
+            with mock.patch.dict(os.environ, {"YUCLAW_PUBLICATION_DENYLIST": missing}):
+                rc, out, err = run(receipts_cli.main, ["--store", st, "--synthetic", "export"])                                    # synthetic export is never public: no policy needed
+            self.assertEqual(rc, 0, err); ex = json.loads(out); self.assertEqual(len(ex), 1); self.assertTrue(ex[0]["synthetic"])
+            for private in ("P-CLI", "G-CLI"): self.assertNotIn(private, out)
 
 
 if __name__ == "__main__":

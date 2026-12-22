@@ -176,7 +176,7 @@ class Surface(Base):
         com.set_budget(other, oa, period_id="p1", review_minutes=60, practice_minutes=10, contributor_packet_cap=5, max_open_tasks=5, op_id="op:budget-001"); osrv = Server(other.root); self.addCleanup(osrv.close)
         oc = Client(osrv); oc.login("alice", oscred); shown = f"{ocid}|{core.claim_ref(other, ocid)['version_digest']}"; self.assertIn(shown, oc.get(f"/com?claim={ocid}")[1])
         from v8.workbench import schema as _schema; import json as _json, pathlib as _pl
-        rev = _schema.from_fixture(_json.loads((_pl.Path(__file__).resolve().parents[1] / "v8/workbench/resources/fixtures/001_base.json").read_text()))["revisions"][0]
+        rev = _schema.from_fixture(_json.loads((_pl.Path(_schema.__file__).resolve().parent / "resources/fixtures/001_base.json").read_text()))["revisions"][0]
         other.register_source(rev["source"], op_id="op:src-rev0001", observed_at=rev["source"]["available_as_of"]); other.amend_claim(ocid, rev["type"], changes={"range": rev["claim"]["range"]}, reason="per fixture", source=rev["source"], op_id="op:amend-000001", observed_at=rev["source"]["available_as_of"])
         st, body, _ = oc.post("/com/submit", {"claim_ref": shown, "kind": "SUMMARY", "ancestry": "KNOWN"}, page="/com"); self.assertEqual(st, 422); self.assertIn("E_STALE_SELECTION", body); self.assertEqual(com.state(other)["packets"], {})
         fresh_ref = f"{ocid}|{core.claim_ref(other, ocid)['version_digest']}"; self.assertNotEqual(fresh_ref, shown); self.assertEqual(oc.post("/com/submit", {"claim_ref": fresh_ref, "kind": "SUMMARY", "ancestry": "KNOWN"}, page="/com")[0], 200)

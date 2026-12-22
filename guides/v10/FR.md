@@ -30,4 +30,17 @@ Le total de la journée masque cette différence. Cherchez les heures de comptab
 - **Récupération.** Un démarrage refusé peut inscrire un diagnostic dans l’espace de travail. Conservez une sauvegarde antérieure à la mise à niveau et une copie d’essai. Les anciennes versions ne lisent pas le nouveau format de l’historique.
 - **Interprétation.** Examinez les hypothèses concernant les sources sans heure le jour de la date limite, les fractions d’actions et les taux de change manquants. Les relevés de positions peuvent être incomplets. L’historique des corrections ne garantit pas la possibilité de soumettre une nouvelle contestation dans le navigateur.
 
-**Aperçu.** La version 10 est en préparation. Les téléchargements actuels se trouvent dans la rubrique des versions sur GitHub.
+## Installation dans un environnement distinct
+
+Utilisez un dossier vide et le fichier wheel de la version 10.0.0. Comparez d’abord son empreinte SHA-256 au manifeste de la version. Ces commandes supposent Python 3.12 et peuvent télécharger des dépendances. Le module conserve le nom `v9.delta` pour assurer la compatibilité. Utilisez uniquement des données fictives. Arrêtez-vous en cas d’échec.
+
+```sh
+python3.12 -m venv .yuclaw-10
+. .yuclaw-10/bin/activate
+python -m pip install ./yuclaw-10.0.0-py3-none-any.whl
+python -I -m v9.delta installed --expect-wheel ./yuclaw-10.0.0-py3-none-any.whl
+python -I -m v9.delta practice-init ./yuclaw-practice --question-journey --action-sources --financing --funding
+python -I -m v9.delta start ./yuclaw-practice --port 0 --profile private
+```
+
+Ouvrez l’adresse locale indiquée dans le terminal. Pour quitter, appuyez sur Ctrl-C. Si le lecteur protégé ou le profil privé ne démarre pas, laissez les protections actives et consultez le diagnostic. Pour revenir en arrière, restaurez ensemble l’application précédente et la sauvegarde correspondante. Conservez séparément les modifications récentes.

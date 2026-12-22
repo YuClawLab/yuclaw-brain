@@ -9,7 +9,7 @@ if str(REPO) not in sys.path:
 from v8.workbench import schema, server as S, store          # noqa: E402
 from v8.workbench.modules import authz, core                 # noqa: E402
 
-FIX = REPO / "v8" / "workbench" / "resources" / "fixtures"
+FIX = pathlib.Path(S.__file__).resolve().parent / "resources" / "fixtures"     # R03-52 xv: the packaged fixtures of the IMPORTED product (checkout or installed)
 
 
 def workspace(name="ws"):

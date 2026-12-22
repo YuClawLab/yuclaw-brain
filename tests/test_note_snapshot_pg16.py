@@ -4,6 +4,10 @@ test is reported as SKIPPED with the observed reason (never mock-green)."""
 import os, pathlib, shutil, subprocess, sys, tempfile, unittest, uuid
 REPO = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(REPO))
 from v3.ops.note_snapshot import Coordinator, SnapshotError  # noqa: E402
+try:
+    import pg16_harness as PGH
+except ImportError:                                                     # imported as tests.<module> with only the repo root on sys.path
+    from tests import pg16_harness as PGH
 
 PGBIN = pathlib.Path("/usr/lib/postgresql/16/bin")
 
@@ -24,16 +28,17 @@ class DisposablePG16(unittest.TestCase):
         ok, why = pg_available()
         if not ok:
             raise unittest.SkipTest(f"disposable PostgreSQL 16 unavailable: {why}")
-        cls.tmp = tempfile.mkdtemp(prefix="yuclaw-pg16-"); cls.data = os.path.join(cls.tmp, "data"); cls.port = 54000 + (os.getpid() % 1000)
+        cls.tmp = tempfile.mkdtemp(prefix="yuclaw-pg16-"); cls.data = os.path.join(cls.tmp, "data"); cls.port = 54000 + (os.getpid() % 1000); cls.sock, cls.sock_own = PGH.socket_dir(cls.tmp, cls.port)   # R03-44: short socket folder when TMPDIR is long
         r = subprocess.run([str(PGBIN / "initdb"), "-D", cls.data, "-A", "trust", "-U", "t", "--no-instructions"], capture_output=True, text=True)
         if r.returncode != 0:
-            shutil.rmtree(cls.tmp, ignore_errors=True); raise unittest.SkipTest("initdb failed: " + r.stderr[-200:])
-        r = subprocess.run([str(PGBIN / "pg_ctl"), "-D", cls.data, "-o", f"-p {cls.port} -k {cls.tmp} -c listen_addresses=''", "-l", os.path.join(cls.tmp, "log"), "start", "-w"], capture_output=True, text=True)
+            PGH.cleanup(cls.sock, cls.sock_own); shutil.rmtree(cls.tmp, ignore_errors=True); raise unittest.SkipTest("initdb failed: " + r.stderr[-200:])
+        r = subprocess.run([str(PGBIN / "pg_ctl"), "-D", cls.data, "-o", f"-p {cls.port} -k {cls.sock} -c listen_addresses=''", "-l", os.path.join(cls.tmp, "log"), "start", "-w"], capture_output=True, text=True)
         if r.returncode != 0:
-            shutil.rmtree(cls.tmp, ignore_errors=True); raise unittest.SkipTest("pg_ctl start failed: " + r.stderr[-200:])
+            PGH.cleanup(cls.sock, cls.sock_own); shutil.rmtree(cls.tmp, ignore_errors=True); raise unittest.SkipTest("pg_ctl start failed: " + r.stderr[-200:])
+        PGH.stop_at_class_cleanup(cls, PGBIN, cls.data)                 # R03-51 xv (XV-LEFTOVER-PG-01): stopped even if setUpClass raises after the start
         import psycopg2
         def _connect():
-            cn = psycopg2.connect(host=cls.tmp, port=cls.port, user="t", dbname="postgres"); cn.set_client_encoding("UTF8"); return cn   # independent of the process locale (the generator runs with LC_ALL=C)
+            cn = psycopg2.connect(host=cls.sock, port=cls.port, user="t", dbname="postgres"); cn.set_client_encoding("UTF8"); return cn   # independent of the process locale (the generator runs with LC_ALL=C)
         cls.connect = staticmethod(_connect)
         cn = cls.connect(); cn.autocommit = True; cur = cn.cursor()
         cur.execute("CREATE TABLE events (id serial primary key, ticker text, event_status text, created_at timestamptz default now())")
@@ -41,7 +46,7 @@ class DisposablePG16(unittest.TestCase):
         cls.reg = pathlib.Path(cls.tmp) / "protocols.jsonl"; cls.reg.write_text('{"kind": "synthetic"}\n')
     @classmethod
     def tearDownClass(cls):
-        subprocess.run([str(PGBIN / "pg_ctl"), "-D", cls.data, "stop", "-m", "fast", "-w"], capture_output=True); shutil.rmtree(cls.tmp, ignore_errors=True)
+        subprocess.run([str(PGBIN / "pg_ctl"), "-D", cls.data, "stop", "-m", "fast", "-w"], capture_output=True); PGH.cleanup(cls.sock, cls.sock_own); shutil.rmtree(cls.tmp, ignore_errors=True)
     SQL = "SELECT ticker, count(*) FROM events WHERE event_status='accepted' GROUP BY ticker ORDER BY ticker"
 
     def test_concurrent_late_commit_is_invisible_and_paths_agree(self):

@@ -7,6 +7,10 @@ import os, pathlib, re, shutil, subprocess, sys, tempfile, unittest
 from datetime import date, datetime, timezone
 REPO = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(REPO))
 from v3.sources import form4_parser as f4  # noqa: E402
+try:
+    import pg16_harness as PGH
+except ImportError:                                                     # imported as tests.<module> with only the repo root on sys.path
+    from tests import pg16_harness as PGH
 
 PGBIN = pathlib.Path("/usr/lib/postgresql/16/bin")
 XML = """<?xml version="1.0"?><ownershipDocument><reportingOwner><reportingOwnerId><rptOwnerName>SYNTHETIC OWNER</rptOwnerName></reportingOwnerId></reportingOwner>
@@ -33,20 +37,23 @@ class Form4EndToEnd(unittest.TestCase):
             import psycopg2  # noqa: F401
         except ImportError:
             raise unittest.SkipTest("psycopg2 not importable")
-        cls.tmp = tempfile.mkdtemp(prefix="yuclaw-f4pg-"); cls.data = os.path.join(cls.tmp, "data"); cls.port = 55000 + (os.getpid() % 1000)
+        # R03-51 xv (XV-LEFTOVER-PG-01): the DDL is read BEFORE the node starts, from the imported v3 package (checkout or installed site),
+        # not from REPO/v3: in an installed-layout run the test root holds no v3/ and the FileNotFoundError after `pg_ctl start` leaked the node
+        ddl = (pathlib.Path(f4.__file__).resolve().parents[1] / "schema.sql").read_text(); m = re.search(r"CREATE TABLE events \(.*?\);\n(?:CREATE (?:UNIQUE )?INDEX idx_events[^\n]*\n)+", ddl, re.S)
+        cls.tmp = tempfile.mkdtemp(prefix="yuclaw-f4pg-"); cls.data = os.path.join(cls.tmp, "data"); cls.port = 55000 + (os.getpid() % 1000); cls.sock, cls.sock_own = PGH.socket_dir(cls.tmp, cls.port)   # R03-44: short socket folder when TMPDIR is long
         if subprocess.run([str(PGBIN / "initdb"), "-D", cls.data, "-A", "trust", "-U", "t", "--no-instructions"], capture_output=True).returncode != 0:
-            shutil.rmtree(cls.tmp, ignore_errors=True); raise unittest.SkipTest("initdb failed")
-        if subprocess.run([str(PGBIN / "pg_ctl"), "-D", cls.data, "-o", f"-p {cls.port} -k {cls.tmp} -c listen_addresses=''", "-l", os.path.join(cls.tmp, "log"), "start", "-w"], capture_output=True).returncode != 0:
-            shutil.rmtree(cls.tmp, ignore_errors=True); raise unittest.SkipTest("pg_ctl start failed")
+            PGH.cleanup(cls.sock, cls.sock_own); shutil.rmtree(cls.tmp, ignore_errors=True); raise unittest.SkipTest("initdb failed")
+        if subprocess.run([str(PGBIN / "pg_ctl"), "-D", cls.data, "-o", f"-p {cls.port} -k {cls.sock} -c listen_addresses=''", "-l", os.path.join(cls.tmp, "log"), "start", "-w"], capture_output=True).returncode != 0:
+            PGH.cleanup(cls.sock, cls.sock_own); shutil.rmtree(cls.tmp, ignore_errors=True); raise unittest.SkipTest("pg_ctl start failed")
+        PGH.stop_at_class_cleanup(cls, PGBIN, cls.data)                 # R03-51 xv: stopped even if anything below raises
         import psycopg2
         def _connect():
-            cn = psycopg2.connect(host=cls.tmp, port=cls.port, user="t", dbname="postgres"); cn.set_client_encoding("UTF8"); return cn   # independent of the process locale (the generator runs with LC_ALL=C)
+            cn = psycopg2.connect(host=cls.sock, port=cls.port, user="t", dbname="postgres"); cn.set_client_encoding("UTF8"); return cn   # independent of the process locale (the generator runs with LC_ALL=C)
         cls.connect = staticmethod(_connect)
-        ddl = (REPO / "v3/schema.sql").read_text(); m = re.search(r"CREATE TABLE events \(.*?\);\n(?:CREATE (?:UNIQUE )?INDEX idx_events[^\n]*\n)+", ddl, re.S)
         cn = cls.connect(); cn.autocommit = True; cn.cursor().execute(m.group(0)); cn.close()
     @classmethod
     def tearDownClass(cls):
-        subprocess.run([str(PGBIN / "pg_ctl"), "-D", cls.data, "stop", "-m", "fast", "-w"], capture_output=True); shutil.rmtree(cls.tmp, ignore_errors=True)
+        subprocess.run([str(PGBIN / "pg_ctl"), "-D", cls.data, "stop", "-m", "fast", "-w"], capture_output=True); PGH.cleanup(cls.sock, cls.sock_own); shutil.rmtree(cls.tmp, ignore_errors=True)
     def setUp(self):
         self.orig = (f4._fetch, f4._find_xml_url); self.calls = []
         f4._find_xml_url = lambda cik, acc, primary: f"https://synthetic.invalid/{acc}/{primary}"
