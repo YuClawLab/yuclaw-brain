@@ -451,6 +451,8 @@ def guide_links_html() -> str:
     (release-manifest rule B4) and are labelled as history with their real scope and length. Until 8.0.0 this line offered the
     version-5-era PDF as "the" guide and called its 12 pages six."""
     return _marked(GUIDE_MARK, '<p style="font-size:12px;color:#A0AEC0;margin:10px 0 0">'
+                   f'<a href="https://github.com/YuClawLab/yuclaw-brain/blob/{VERSION}/guides/v10/README.md">v10 English</a> · '
+                   f'<a href="https://github.com/YuClawLab/yuclaw-brain/blob/{VERSION}/guides/v10/FR.md" lang="fr">v10 Français</a><br>'
                    '<a href="https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/guide/v9/GUIDE_EN.md">v9 English</a> · <a href="https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/guide/v9/GUIDE_FR.md">v9 Français</a><br>'
                    f'\U0001F4D6 {USER_GUIDE_LABEL}: <a href="{USER_GUIDE_DIR}/YUCLAW-v8-User-Guide-EN.md">English</a> '
                    '(<a href="guide/v8/YUCLAW-v8-User-Guide-EN.pdf">PDF</a>) \u00b7 '
@@ -472,7 +474,8 @@ def footer_guide_links_html() -> str:
 
 def workbench_card_html() -> str:
     """What v8 added, where it runs, how to start it, and its actual status — in plain language."""
-    pre = ("pip install yuclaw\n"
+    pre = ("# Earlier workbench example using PyPI 9.1.0 in a separate environment\n"
+           "pip install yuclaw==9.1.0\n"
            "yuclaw workbench selftest                                  # checks this installation in a temporary fictional workspace\n"
            "yuclaw workbench principals init --workspace ~/yuclaw-ws   # optional: roles for the four modules; prints the first administrator's credential once\n"
            "yuclaw workbench serve --workspace ~/yuclaw-ws             # then open http://127.0.0.1:8765  (Ctrl-C stops it)\n"
@@ -517,7 +520,7 @@ def use_in_research_html(packet_href: str | None = None,
         <div style="flex:1;min-width:240px">
           <div style="font-size:12px;color:#E2E8F0;font-weight:700;margin-bottom:4px">1 · Verify the record</div>
           <p style="font-size:12px;color:#A0AEC0;line-height:1.6;margin:0">
-            <code>pip install yuclaw</code> then <code>yuclaw replay-lab</code> for the legacy published bundle. The current website bundle uses explicit timezone binding; use the standalone verifier below.<br>
+            <code>pip install yuclaw==9.1.0</code> then <code>yuclaw replay-lab</code> for the legacy published bundle. The current website bundle uses explicit timezone binding; use the standalone verifier below.<br>
             Current data: <a href="https://yuclaw.ca/replay/replay_lab.py">download the current standalone verifier</a>
             (stdlib only) against the published bundle.<br>
             Exit 0 = core tables reproduced and bundled ledger consistency checked; external provenance is separate. <a href="replication.html">How to report a replication →</a>

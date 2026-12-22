@@ -189,6 +189,10 @@ def render(rows: list[dict[str, Any]], as_of: datetime | None) -> str:
     .navlinks a:hover{{color:#00E676}}
     .hero-min{{padding:26px 24px;background:linear-gradient(135deg,#151A23,#1A2334);border:1px solid #1E232D;border-radius:12px;margin-bottom:16px}}
     .hero-min h1{{font-size:30px;font-weight:800;color:#FFF;margin-bottom:6px;letter-spacing:-1px}}
+    .hero-links{{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:16px}}
+    .hero-links a{{color:#E2E8F0;font-size:13px;text-underline-offset:4px}}
+    .hero-links .download{{background:#00E676;color:#0B0E14;padding:10px 16px;font-weight:700;border-radius:7px;text-decoration:none}}
+    .hero-links a:hover{{text-decoration:underline}}
     .tagline{{font-size:15px;color:#A0AEC0}}
     .disclaimer-line{{background:#1E232D;border-left:3px solid #FBA94B;border-radius:6px;padding:11px 16px;margin-bottom:22px;font-size:12px;line-height:1.55;color:#A0AEC0}}
     .disclaimer-line strong{{color:#FBA94B}}
@@ -263,8 +267,13 @@ def render(rows: list[dict[str, Any]], as_of: datetime | None) -> str:
     <div class="hero-min">
       <h1>Evidence-First Financial AI</h1>
       <p class="tagline">Accepted filing events link to SEC sources. Composite classifications also use market inputs; some names have no direct filing evidence in our corpus.</p>
-      <div class="features">Agent Research API <span>·</span> MCP <span>·</span> LangChain/LlamaIndex <span>·</span> pip install yuclaw</div>
-      <p class="hero-links" style="margin:14px 0 0"><a href="#about" style="color:#A0AEC0;text-decoration:none;font-size:12px;padding:4px 10px;border-radius:6px;background:#1E232D;white-space:nowrap">About YUCLAW</a></p>
+      <div class="features">AI Protection <span>·</span> Agent Research API <span>·</span> MCP <span>·</span> LangChain/LlamaIndex</div>
+      <p class="hero-links">
+        <a class="download" href="https://github.com/YuClawLab/yuclaw-brain/releases/tag/{VERSION}">Get YUCLAW {VERSION} on GitHub</a>
+        <a href="https://github.com/YuClawLab/yuclaw-brain/blob/{VERSION}/guides/v10/README.md">Installation guide</a>
+        <a href="https://github.com/YuClawLab/yuclaw-brain/blob/{VERSION}/guides/v10/FR.md" lang="fr">Guide en français</a>
+        <a href="#about">About YUCLAW</a>
+      </p>
     </div>
 
     <div class="disclaimer-line">
@@ -376,9 +385,13 @@ def render(rows: list[dict[str, Any]], as_of: datetime | None) -> str:
 
     <div class="card">
       <div class="card-title">Install + try it</div>
+      <p style="font-size:14px;margin-bottom:12px">Download the wheel and checksum manifest from the
+        <a href="https://github.com/YuClawLab/yuclaw-brain/releases/tag/{VERSION}" style="color:#00E676">{VERSION} release</a>.
+        Follow the <a href="https://github.com/YuClawLab/yuclaw-brain/blob/{VERSION}/guides/v10/README.md" style="color:#00E676">installation guide</a>
+        to verify the file and install it in a fresh Python 3.12 environment. PyPI still serves the earlier 9.1.0 release.</p>
       <pre style="background:#0B0E14;padding:14px;border-radius:8px;border:1px solid #1E232D;
                   font-family:JetBrains Mono,monospace;font-size:13px;color:#E2E8F0;overflow-x:auto">
-pip install yuclaw
+# After installing the GitHub wheel and activating the environment
 yuclaw demo                         # 3-minute guided "Why AMD?" journey
 yuclaw why AMD --as-of 2026-05-20   # bundled offline signal
 yuclaw verify AMD --date 2026-05-20 # check the ledger record

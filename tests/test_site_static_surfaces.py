@@ -33,6 +33,17 @@ class EntryPoints(unittest.TestCase):
             self.assertTrue((REPO / "docs" / fn).exists() or (REPO / fn).exists(), fn)                                     # advertised, versionless addresses still resolve; the current guide exists
         self.assertIsNone(re.search(r"Guide[_a-zA-Z]*_v\d", page)); self.assertIsNone(re.search(r"\bv5\.1\b", (REPO / "README.md").read_text()))   # the existing B4 rule still holds
 
+    def test_homepage_links_to_the_badged_release_and_its_guides(self):
+        page = (REPO / "docs" / "index.html").read_text(encoding="utf-8")
+        hero = page.split('<div class="hero-min">', 1)[1].split('<div class="disclaimer-line">', 1)[0]
+        repo = "https://github.com/YuClawLab/yuclaw-brain"
+        self.assertIn(f'href="{repo}/releases/tag/{U.VERSION}"', hero)
+        self.assertNotIn("pip install yuclaw", hero)
+        for guide in ("README.md", "FR.md"):
+            path = "guides/v10/" + guide
+            self.assertTrue((REPO / path).is_file())
+            self.assertIn(f'href="{repo}/blob/{U.VERSION}/{path}"', hero)
+
     def test_the_staged_homepage_carries_the_generators_static_fragments_and_the_package_version(self):
         import yuclaw_stage_static_surfaces as S
         page = (REPO / "docs" / "index.html").read_text(encoding="utf-8"); self.assertEqual(S.staged(page), page)
