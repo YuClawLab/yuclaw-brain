@@ -1,31 +1,31 @@
 {
  "ticker": "DELL",
- "generated": "2026-12-19T00:01:13.782723+00:00",
+ "generated": "2026-12-22T00:01:14.098127+00:00",
  "label": "NEUTRAL",
- "score": 0.2715,
+ "score": 0.2783,
  "threshold_band": {
   "floor": 0.2,
   "ceiling": 0.4
  },
  "components": {
-  "c1": 0.4875,
+  "c1": 0.68,
   "c2": 0.0,
-  "c3": 0.48011371,
+  "c3": 0.31966445,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": -0.010468912,
-  "c7": 0.088038824,
+  "c6": -0.0077785063,
+  "c7": 0.07454387,
   "c8": 0.0,
   "c9": -0.13333334
  },
  "evidence_coverage": {
-  "ecs": 91,
-  "events_90d": 161,
-  "recency_days": 4.1,
+  "ecs": 88,
+  "events_90d": 103,
+  "recency_days": 7.1,
   "substrate_active": 1,
   "type_diversity": 3,
-  "as_of": "2026-12-19T00:01:03.091617+00:00",
-  "source_sha256": "e210e5eea652134c379bcec333c33910b45bae6bdd432f7fbdba74079067671e",
+  "as_of": "2026-12-22T00:01:03.485417+00:00",
+  "source_sha256": "73e73a8471f266ce1f357c7bbcfddaba6f2d2202fa674183fd4493899bc5b8b8",
   "metric_id": "ecs"
  },
  "evidence_objects": [
@@ -1035,20 +1035,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.6345000000000001,
-  "reconstructed_score": 0.27146964425945597,
-  "stored_score": 0.2715,
+  "reconstructed_score": 0.27829066707520667,
+  "stored_score": 0.2783,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": 0.4875,
+    "score": 0.68,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.17021276595744678,
-    "contribution": 0.0829787234042553,
+    "contribution": 0.11574468085106382,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1065,14 +1065,14 @@
    },
    {
     "id": "c3",
-    "score": 0.48011370702133943,
+    "score": 0.3196644420847172,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
     "effective_weight": 0.15130023640661938,
-    "contribution": 0.07264131737438705,
+    "contribution": 0.048365305658207805,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1101,26 +1101,26 @@
    },
    {
     "id": "c6",
-    "score": -0.010468911988588387,
+    "score": -0.007778506143562674,
     "confidence": 0.6,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.17021276595744678,
-    "contribution": -0.001781942466142704,
+    "contribution": -0.0013240010457127953,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": 0.0880388257001045,
+    "score": 0.07454387149257233,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
     "effective_weight": 0.15760441292356187,
-    "contribution": 0.01387530743894476,
+    "contribution": 0.011748443103636302,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1151,17 +1151,17 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-19T17:01:14.025865-07:00",
-  "window_end_inclusive": "2026-12-18T17:01:14.025865-07:00",
-  "event_objects": 161,
-  "distinct_accessions": 22,
+  "window_start_exclusive": "2026-09-22T17:01:14.347789-07:00",
+  "window_end_inclusive": "2026-12-21T17:01:14.347789-07:00",
+  "event_objects": 103,
+  "distinct_accessions": 15,
   "objects_without_accession": 0,
   "by_event_type": {
    "EXEC_CHANGE": 1,
-   "INSIDER_SELL": 158,
+   "INSIDER_SELL": 100,
    "OTHER_MATERIAL": 2
   },
-  "largest_type_share": 0.9813664596273292,
+  "largest_type_share": 0.970873786407767,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -1175,17 +1175,21 @@
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-10-08T14:33:57.776149-06:00",
   "newest_returned_available_as_of": "2026-12-14T14:10:49.161422-07:00",
-  "build_id": "why-2026-12-19T000113",
+  "build_id": "why-2026-12-22T000114",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-18T17:01:14.025865-07:00",
+  "corpus_end": "2026-12-21T17:01:14.347789-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/DELL.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-19T000113",
+ "build_id": "why-2026-12-22T000114",
  "corrections": [],
  "label_history": [
+  {
+   "date": "2026-12-21",
+   "label": "NEUTRAL"
+  },
   {
    "date": "2026-12-18",
    "label": "NEUTRAL"
@@ -1301,10 +1305,6 @@
   {
    "date": "2026-11-10",
    "label": "WEAKENING"
-  },
-  {
-   "date": "2026-11-09",
-   "label": "WATCH"
   }
  ],
  "as_of_recipe": "Load /why/{TICKER}.json for history_url and history_manifest_url. Use ONLY the COMPLETE history file whose build_id, SHA-256, byte count and object count match the manifest. Filter available_as_of <= D after normalizing timestamps to UTC; a date-only D means 23:59:59.999999 UTC. Do not substitute filing_date or generated. A capped PREVIEW returns INCOMPLETE unless returned equals total_available; it cannot establish zero historical evidence. D outside corpus_start/corpus_end returns OUT_OF_RANGE. Classification at D uses the label_history entry with the maximum eligible date, not list order. Before that ribbon, use yuclaw replay TICKER --date D on a research backend.",

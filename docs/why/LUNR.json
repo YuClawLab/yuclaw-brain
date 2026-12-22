@@ -1,31 +1,31 @@
 {
  "ticker": "LUNR",
- "generated": "2026-12-19T00:01:13.782723+00:00",
- "label": "WATCH",
- "score": 0.0988,
+ "generated": "2026-12-22T00:01:14.098127+00:00",
+ "label": "NEUTRAL",
+ "score": 0.2558,
  "threshold_band": {
-  "floor": 0.0,
-  "ceiling": 0.2
+  "floor": 0.2,
+  "ceiling": 0.4
  },
  "components": {
-  "c1": -0.102,
+  "c1": 0.5335,
   "c2": 0.0,
   "c3": 0.0,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": -0.011501666,
+  "c6": -0.008545882,
   "c7": 0.0,
   "c8": 0.0,
   "c9": -0.26666668
  },
  "evidence_coverage": {
-  "ecs": 81,
-  "events_90d": 6,
-  "recency_days": 9.1,
+  "ecs": 73,
+  "events_90d": 4,
+  "recency_days": 12.1,
   "substrate_active": 1,
   "type_diversity": 3,
-  "as_of": "2026-12-19T00:01:03.091617+00:00",
-  "source_sha256": "e210e5eea652134c379bcec333c33910b45bae6bdd432f7fbdba74079067671e",
+  "as_of": "2026-12-22T00:01:03.485417+00:00",
+  "source_sha256": "73e73a8471f266ce1f357c7bbcfddaba6f2d2202fa674183fd4493899bc5b8b8",
   "metric_id": "ecs"
  },
  "evidence_objects": [
@@ -615,20 +615,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.4385,
-  "reconstructed_score": 0.09879714186411326,
-  "stored_score": 0.0988,
+  "reconstructed_score": 0.25580242459068925,
+  "stored_score": 0.2558,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": -0.10200000000000001,
+    "score": 0.5335,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.24629418472063855,
-    "contribution": -0.025122006841505135,
+    "contribution": 0.13139794754846065,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -681,14 +681,14 @@
    },
    {
     "id": "c6",
-    "score": -0.011501666100735964,
+    "score": -0.008545881717353045,
     "confidence": 0.4,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.072,
     "effective_weight": 0.16419612314709234,
-    "contribution": -0.0018885289834731796,
+    "contribution": -0.0014032006468629855,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -731,14 +731,14 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-19T17:01:14.279078-07:00",
-  "window_end_inclusive": "2026-12-18T17:01:14.279078-07:00",
-  "event_objects": 6,
-  "distinct_accessions": 5,
+  "window_start_exclusive": "2026-09-22T17:01:14.597561-07:00",
+  "window_end_inclusive": "2026-12-21T17:01:14.597561-07:00",
+  "event_objects": 4,
+  "distinct_accessions": 4,
   "objects_without_accession": 0,
   "by_event_type": {
    "EXEC_CHANGE": 1,
-   "INSIDER_SELL": 3,
+   "INSIDER_SELL": 1,
    "OTHER_MATERIAL": 2
   },
   "largest_type_share": 0.5,
@@ -755,15 +755,15 @@
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-02-25T06:49:24-07:00",
   "newest_returned_available_as_of": "2026-12-09T15:19:03.202520-07:00",
-  "build_id": "why-2026-12-19T000113",
+  "build_id": "why-2026-12-22T000114",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-18T17:01:14.279078-07:00",
+  "corpus_end": "2026-12-21T17:01:14.597561-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/LUNR.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-19T000113",
+ "build_id": "why-2026-12-22T000114",
  "corrections": [
   {
    "original": {
@@ -919,6 +919,10 @@
  ],
  "label_history": [
   {
+   "date": "2026-12-21",
+   "label": "NEUTRAL"
+  },
+  {
    "date": "2026-12-18",
    "label": "WATCH"
   },
@@ -1032,10 +1036,6 @@
   },
   {
    "date": "2026-11-10",
-   "label": "WATCH"
-  },
-  {
-   "date": "2026-11-09",
    "label": "WATCH"
   }
  ],
