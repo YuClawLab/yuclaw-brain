@@ -396,13 +396,13 @@ yuclaw workbench guide                                     # the full guide, fro
 
     <div class="card">
       <div class="card-title">Install + try it</div>
-      <p style="font-size:14px;margin-bottom:12px">Download the wheel and checksum manifest from the
-        <a href="https://github.com/YuClawLab/yuclaw-brain/releases/tag/v10.0.0" style="color:#00E676">v10.0.0 release</a>.
-        Follow the <a href="https://github.com/YuClawLab/yuclaw-brain/blob/v10.0.0/guides/v10/README.md" style="color:#00E676">installation guide</a>
-        to verify the file and install it in a fresh Python 3.12 environment. PyPI still serves the earlier 9.1.0 release.</p>
+      <p style="font-size:14px;margin-bottom:12px">Install or upgrade YUCLAW from
+        <a href="https://pypi.org/project/yuclaw/10.0.0/" style="color:#00E676">PyPI</a> in a fresh Python 3.12 environment.
+        For a verified wheel and checksums, see the <a href="https://github.com/YuClawLab/yuclaw-brain/releases/tag/v10.0.0" style="color:#00E676">GitHub release</a>
+        and <a href="https://github.com/YuClawLab/yuclaw-brain/blob/v10.0.0/guides/v10/README.md" style="color:#00E676">installation guide</a>.</p>
       <pre style="background:#0B0E14;padding:14px;border-radius:8px;border:1px solid #1E232D;
                   font-family:JetBrains Mono,monospace;font-size:13px;color:#E2E8F0;overflow-x:auto">
-# After installing the GitHub wheel and activating the environment
+python -m pip install --upgrade yuclaw
 yuclaw demo                         # 3-minute guided "Why AMD?" journey
 yuclaw why AMD --as-of 2026-05-20   # bundled offline signal
 yuclaw verify AMD --date 2026-05-20 # check the ledger record
