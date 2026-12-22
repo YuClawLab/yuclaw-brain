@@ -90,12 +90,32 @@ def test_future_or_missing_clock_is_not_healthy():
         with pytest.raises((ValueError, AttributeError)):
             health.inspect('evidence/scoreboard_research.json', body, now, health.expected_after(now))
 
-def test_warning_deadline_is_after_next_scheduled_completion():
+@pytest.mark.parametrize('built, expected', [
+    # Just before 17:00 Edmonton, the current day's publication is still pending.
+    ('2026-12-21T23:59:59+00:00', '2026-12-22T02:00:00+00:00'),
+    # A build at or after the scheduled start already covers that publication.
+    ('2026-12-22T00:00:00+00:00', '2026-12-23T02:00:00+00:00'),
+    ('2026-12-22T00:01:00+00:00', '2026-12-23T02:00:00+00:00'),
+    ('2026-12-21T18:59:59-07:00', '2026-12-23T02:00:00+00:00'),
+    ('2026-12-22T02:00:00+00:00', '2026-12-23T02:00:00+00:00'),
+    # Friday evening, weekends and both changes of UTC offset.
+    ('2026-11-07T03:00:00+00:00', '2026-11-10T02:00:00+00:00'),
+    ('2026-12-20T12:00:00+00:00', '2026-12-22T02:00:00+00:00'),
+    ('2026-03-07T00:01:00+00:00', '2026-03-10T01:00:00+00:00'),
+    ('2026-10-30T23:01:00+00:00', '2026-11-03T02:00:00+00:00'),
+])
+def test_warning_deadline_is_after_next_scheduled_completion(built, expected):
     import re
-    text = update_due_warning(datetime(2026,11,7,3,tzinfo=timezone.utc))
-    deadline = int(re.search(r'deadline="(\d+)"',text).group(1))
-    assert datetime.fromtimestamp(deadline/1000,timezone.utc).isoformat() == '2026-11-10T02:00:00+00:00'
+    from datetime import timedelta
+    stamp = datetime.fromisoformat(built)
+    text = update_due_warning(stamp)
+    deadline = int(re.search(r'deadline="(\d+)"', text).group(1))
+    due = datetime.fromtimestamp(deadline / 1000, timezone.utc)
+    assert due.isoformat() == expected
+    assert health.expected_after(due - timedelta(seconds=1)) <= stamp < health.expected_after(due)
+    assert f'Date.now()<={deadline}' in text
     assert 'public-update-overdue' in text
+
 
 def test_wrong_branch_refused_before_pull_or_push(tmp_path):
     subprocess.run(['git','init','-b','private-test',str(tmp_path)],check=True,capture_output=True)

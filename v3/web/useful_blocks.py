@@ -275,12 +275,12 @@ def update_due_warning(generated_at=None) -> str:
     from datetime import datetime, timedelta, timezone
     from v3.lab.replay_check import ANALYSIS_ZONE
     now = (generated_at or datetime.now(timezone.utc)).astimezone(ANALYSIS_ZONE)
-    for offset in range(8):
-        day = now + timedelta(days=offset)
-        due = day.replace(hour=19, minute=0, second=0, microsecond=0)
-        if due.weekday() < 5 and due > now:
-            deadline = int(due.timestamp() * 1000)
-            break
+    # Match check_public_freshness.expected_after. A build at or after 17:00
+    # covers that slot, even during the two-hour completion allowance.
+    slot = now.replace(hour=17, minute=0, second=0, microsecond=0)
+    while slot <= now or slot.weekday() >= 5:
+        slot += timedelta(days=1)
+    deadline = int((slot + timedelta(hours=2)).timestamp() * 1000)
     return ('<script data-public-freshness-deadline="' + str(deadline) + '">'
             '(function(){function check(){if(Date.now()<=' + str(deadline) +
             '||document.getElementById("public-update-overdue"))return;'
@@ -316,11 +316,12 @@ def build_footer() -> str:
             block_date = blk.get("date") or led[-1].stem
     except Exception:                                 # noqa: BLE001
         pass
+    generated_at = datetime.now(timezone.utc)
     return (f'<footer class="buildinfo" style="font-family:\'JetBrains '
             f'Mono\',monospace;font-size:10px;color:#4A5568;'
             f'margin:18px 0 6px">build '
-            f'{datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")} UTC · '
-            f'daily evidence block root {root} (block {block_date})</footer>' + update_due_warning())
+            f'{generated_at.strftime("%Y-%m-%d %H:%M")} UTC · '
+            f'daily evidence block root {root} (block {block_date})</footer>' + update_due_warning(generated_at))
 
 
 def site_header_html(subtitle: str = "", active: str = "") -> str:
