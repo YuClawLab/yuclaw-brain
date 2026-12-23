@@ -1,31 +1,31 @@
 {
  "ticker": "PSX",
- "generated": "2026-12-22T00:01:14.098127+00:00",
+ "generated": "2026-12-23T00:02:01.228431+00:00",
  "label": "NEUTRAL",
- "score": 0.2633,
+ "score": 0.2766,
  "threshold_band": {
   "floor": 0.2,
   "ceiling": 0.4
  },
  "components": {
-  "c1": 0.077,
+  "c1": 0.177,
   "c2": 0.0,
-  "c3": 0.7153771,
+  "c3": 0.6431275,
   "c4": 0.6,
-  "c5": -0.08554537,
-  "c6": -0.07072321,
-  "c7": 0.0,
+  "c5": 0.03308754,
+  "c6": -0.06407484,
+  "c7": -0.020821285,
   "c8": 0.0,
   "c9": 0.13333334
  },
  "evidence_coverage": {
-  "ecs": 79,
+  "ecs": 78,
   "events_90d": 4,
-  "recency_days": 3.1,
+  "recency_days": 4.1,
   "substrate_active": 1,
   "type_diversity": 3,
-  "as_of": "2026-12-22T00:01:03.485417+00:00",
-  "source_sha256": "73e73a8471f266ce1f357c7bbcfddaba6f2d2202fa674183fd4493899bc5b8b8",
+  "as_of": "2026-12-23T00:01:50.505998+00:00",
+  "source_sha256": "504644ec5702c63108c8e571b805387cb73cafe5df6add2a3be77b8e4fb8ea96",
   "metric_id": "ecs"
  },
  "evidence_objects": [
@@ -355,20 +355,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.5975,
-  "reconstructed_score": 0.26332312280054654,
-  "stored_score": 0.2633,
+  "reconstructed_score": 0.27663340765180683,
+  "stored_score": 0.2766,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": 0.077,
+    "score": 0.177,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.1807531380753138,
-    "contribution": 0.013917991631799161,
+    "contribution": 0.03199330543933054,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -385,14 +385,14 @@
    },
    {
     "id": "c3",
-    "score": 0.7153771182538636,
+    "score": 0.6431274999802233,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
     "effective_weight": 0.1606694560669456,
-    "contribution": 0.1149392524725873,
+    "contribution": 0.10333094560351705,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -409,38 +409,38 @@
    },
    {
     "id": "c5",
-    "score": -0.08554537110060784,
+    "score": 0.03308754090632099,
     "confidence": 1.0,
     "nominal_weight": 0.05,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.05,
     "effective_weight": 0.08368200836820083,
-    "contribution": -0.007158608460301911,
+    "contribution": 0.0027688318750059403,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c6",
-    "score": -0.07072321085223977,
+    "score": -0.06407483613486842,
     "confidence": 0.2,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.036,
     "effective_weight": 0.060251046025104595,
-    "contribution": -0.004261147432101475,
+    "contribution": -0.003860575901012992,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": 0.0,
+    "score": -0.020821285372742977,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
     "effective_weight": 0.16736401673640167,
-    "contribution": 0.0,
+    "contribution": -0.0034847339535971507,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -471,8 +471,8 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-22T17:01:14.784645-07:00",
-  "window_end_inclusive": "2026-12-21T17:01:14.784645-07:00",
+  "window_start_exclusive": "2026-09-23T17:02:01.878381-07:00",
+  "window_end_inclusive": "2026-12-22T17:02:01.878381-07:00",
   "event_objects": 4,
   "distinct_accessions": 4,
   "objects_without_accession": 0,
@@ -495,15 +495,15 @@
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-02-19T15:17:27-07:00",
   "newest_returned_available_as_of": "2026-12-18T15:17:47.167667-07:00",
-  "build_id": "why-2026-12-22T000114",
+  "build_id": "why-2026-12-23T000201",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-21T17:01:14.784645-07:00",
+  "corpus_end": "2026-12-22T17:02:01.878381-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/PSX.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-22T000114",
+ "build_id": "why-2026-12-23T000201",
  "corrections": [
   {
    "original": {
@@ -608,6 +608,10 @@
   }
  ],
  "label_history": [
+  {
+   "date": "2026-12-22",
+   "label": "NEUTRAL"
+  },
   {
    "date": "2026-12-21",
    "label": "NEUTRAL"
@@ -722,10 +726,6 @@
   },
   {
    "date": "2026-11-11",
-   "label": "WATCH"
-  },
-  {
-   "date": "2026-11-10",
    "label": "WATCH"
   }
  ],
