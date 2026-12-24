@@ -1,34 +1,64 @@
 {
  "ticker": "MU",
- "generated": "2026-12-23T00:02:01.228431+00:00",
- "label": "WATCH",
- "score": 0.1352,
+ "generated": "2026-12-24T00:01:27.295668+00:00",
+ "label": "NEUTRAL",
+ "score": 0.3571,
  "threshold_band": {
-  "floor": 0.0,
-  "ceiling": 0.2
+  "floor": 0.2,
+  "ceiling": 0.4
  },
  "components": {
-  "c1": 0.6045,
+  "c1": 1.0,
   "c2": 0.0,
-  "c3": -0.7083497,
+  "c3": 0.6392687,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": 0.23628533,
-  "c7": 0.044107273,
+  "c6": -0.27463388,
+  "c7": 0.43788835,
   "c8": 0.0,
   "c9": -0.13333334
  },
  "evidence_coverage": {
-  "ecs": 90,
-  "events_90d": 32,
-  "recency_days": 5.1,
+  "ecs": 94,
+  "events_90d": 35,
+  "recency_days": 0.0,
   "substrate_active": 1,
   "type_diversity": 3,
-  "as_of": "2026-12-23T00:01:50.505998+00:00",
-  "source_sha256": "504644ec5702c63108c8e571b805387cb73cafe5df6add2a3be77b8e4fb8ea96",
+  "as_of": "2026-12-24T00:01:16.410369+00:00",
+  "source_sha256": "f605f736d4372fbee5a653e35375241a28ded30352d9cc51eeb00237ceb2ff13",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "MU",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-23",
+   "accession_number": "0001354116-26-000004",
+   "excerpt": "Wright MaryAnn S 1500 shares @ $776.51 on 2026-12-22 ($1,164,765)",
+   "source_hash": "e3e67ff24f83877f7a61414d0f1b26301d2dac0f417762f421d6e8cbd3d44a12",
+   "available_as_of": "2026-12-23T16:54:57.206205-07:00",
+   "protocol_id": null
+  },
+  {
+   "ticker": "MU",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-23",
+   "accession_number": "0001354116-26-000004",
+   "excerpt": "Wright MaryAnn S 2000 shares @ $798.96 on 2026-12-21 ($1,597,920)",
+   "source_hash": "a418593180d9e97379c71289eebb3bac0576a66b7be57c0302b70435b3b82fc3",
+   "available_as_of": "2026-12-23T16:54:57.206205-07:00",
+   "protocol_id": null
+  },
+  {
+   "ticker": "MU",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-23",
+   "accession_number": "0001354116-26-000004",
+   "excerpt": "Wright MaryAnn S 1500 shares @ $769.00 on 2026-12-23 ($1,153,500)",
+   "source_hash": "a0c7aaa6f7d04cec0135ee5a0f982d29e3953de5d54ee625c432b19a33ccdff5",
+   "available_as_of": "2026-12-23T16:54:57.206205-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "MU",
    "evidence_type": "OTHER_MATERIAL",
@@ -998,57 +1028,27 @@
    "source_hash": "49e19f87f5be66e35b4de0b14c6ed80a9c0b17ef72f312de0bcde9ff19283eb5",
    "available_as_of": "2026-07-28T17:23:23.769389-06:00",
    "protocol_id": null
-  },
-  {
-   "ticker": "MU",
-   "evidence_type": "INSIDER_SELL",
-   "filing_date": "2026-07-28",
-   "accession_number": "0001242654-26-000014",
-   "excerpt": "MEHROTRA SANJAY S 626 shares @ $944.99 on 2026-07-24 ($591,564)",
-   "source_hash": "32d6246eab87a0a4035be402bee6bae34aaad88217eab4facbb1678627728cc3",
-   "available_as_of": "2026-07-28T17:23:23.769389-06:00",
-   "protocol_id": null
-  },
-  {
-   "ticker": "MU",
-   "evidence_type": "INSIDER_SELL",
-   "filing_date": "2026-07-28",
-   "accession_number": "0001242654-26-000014",
-   "excerpt": "MEHROTRA SANJAY S 1002 shares @ $965.85 on 2026-07-24 ($967,782)",
-   "source_hash": "3106cc2e1a49f954fafd68edfc688652812aa6ea82b68f98cb105354127ad543",
-   "available_as_of": "2026-07-28T17:23:23.769389-06:00",
-   "protocol_id": null
-  },
-  {
-   "ticker": "MU",
-   "evidence_type": "INSIDER_SELL",
-   "filing_date": "2026-07-27",
-   "accession_number": "0001652149-26-000005",
-   "excerpt": "ALLEN SCOTT R. S 879 shares @ $1000.00 on 2026-07-23 ($879,000)",
-   "source_hash": "c1f64c993d029fe4d3956f56422be516d4bb53d5d38aec461bd0c1c72f410c78",
-   "available_as_of": "2026-07-27T17:34:28.267502-06:00",
-   "protocol_id": null
   }
  ],
  "component_anatomy": {
   "formula": "sum(weight * confidence * score) / sum(weight * confidence), excluding not_implemented components",
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
-  "denominator": 0.5625,
-  "reconstructed_score": 0.13517290856715575,
-  "stored_score": 0.1352,
+  "denominator": 0.6705,
+  "reconstructed_score": 0.3571136200195468,
+  "stored_score": 0.3571,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": 0.6044999999999999,
+    "score": 1.0,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
-    "effective_weight": 0.192,
-    "contribution": 0.11606399999999999,
+    "effective_weight": 0.1610738255033557,
+    "contribution": 0.1610738255033557,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1065,14 +1065,14 @@
    },
    {
     "id": "c3",
-    "score": -0.7083497022443704,
+    "score": 0.6392686799254214,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
-    "effective_weight": 0.17066666666666666,
-    "contribution": -0.12089168251637256,
+    "effective_weight": 0.14317673378076062,
+    "contribution": 0.09152840160006033,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1083,8 +1083,8 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1275,
-    "effective_weight": 0.22666666666666668,
-    "contribution": 0.136,
+    "effective_weight": 0.19015659955257272,
+    "contribution": 0.11409395973154363,
     "input_status": "FROZEN_2026-05-18"
    },
    {
@@ -1095,32 +1095,32 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.015,
-    "effective_weight": 0.026666666666666665,
+    "effective_weight": 0.02237136465324385,
     "contribution": 0.0,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c6",
-    "score": 0.23628532748260017,
-    "confidence": 0.2,
+    "score": -0.2746338973248734,
+    "confidence": 0.8,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
-    "weight_times_confidence": 0.036,
-    "effective_weight": 0.064,
-    "contribution": 0.015122260958886411,
+    "weight_times_confidence": 0.144,
+    "effective_weight": 0.21476510067114093,
+    "contribution": -0.05898177660668422,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": 0.04410727361777738,
+    "score": 0.43788836831714095,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
-    "effective_weight": 0.17777777777777778,
-    "contribution": 0.007841293087604869,
+    "effective_weight": 0.14914243102162567,
+    "contribution": 0.0653077357669114,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1143,25 +1143,25 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.08,
-    "effective_weight": 0.14222222222222222,
-    "contribution": -0.01896296296296296,
+    "effective_weight": 0.11931394481730052,
+    "contribution": -0.015908525975640065,
     "input_status": "NOT_ASSESSED"
    }
   ],
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-23T17:02:01.802900-07:00",
-  "window_end_inclusive": "2026-12-22T17:02:01.802900-07:00",
-  "event_objects": 32,
-  "distinct_accessions": 6,
+  "window_start_exclusive": "2026-09-24T17:01:27.887652-07:00",
+  "window_end_inclusive": "2026-12-23T17:01:27.887652-07:00",
+  "event_objects": 35,
+  "distinct_accessions": 7,
   "objects_without_accession": 0,
   "by_event_type": {
    "EXEC_CHANGE": 1,
-   "INSIDER_SELL": 28,
+   "INSIDER_SELL": 31,
    "OTHER_MATERIAL": 3
   },
-  "largest_type_share": 0.875,
+  "largest_type_share": 0.8857142857142857,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -1170,22 +1170,26 @@
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for MU in the declared corpus",
   "returned": 100,
-  "total_available": 266,
+  "total_available": 269,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
-  "oldest_returned_available_as_of": "2026-07-27T17:34:28.267502-06:00",
-  "newest_returned_available_as_of": "2026-12-17T14:02:00-07:00",
-  "build_id": "why-2026-12-23T000201",
+  "oldest_returned_available_as_of": "2026-07-28T17:23:23.769389-06:00",
+  "newest_returned_available_as_of": "2026-12-23T16:54:57.206205-07:00",
+  "build_id": "why-2026-12-24T000127",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-22T17:02:01.802900-07:00",
+  "corpus_end": "2026-12-23T17:01:27.887652-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/MU.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-23T000201",
+ "build_id": "why-2026-12-24T000127",
  "corrections": [],
  "label_history": [
+  {
+   "date": "2026-12-23",
+   "label": "NEUTRAL"
+  },
   {
    "date": "2026-12-22",
    "label": "WATCH"
@@ -1300,10 +1304,6 @@
   },
   {
    "date": "2026-11-12",
-   "label": "WATCH"
-  },
-  {
-   "date": "2026-11-11",
    "label": "WATCH"
   }
  ],

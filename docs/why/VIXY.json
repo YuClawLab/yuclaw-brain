@@ -1,14 +1,14 @@
 {
  "ticker": "VIXY",
- "generated": "2026-12-23T00:02:01.228431+00:00",
+ "generated": "2026-12-24T00:01:27.295668+00:00",
  "label": "WEAKENING",
- "score": -0.1253,
+ "score": -0.1296,
  "threshold_band": {
   "floor": -0.2,
   "ceiling": 0.0
  },
  "components": {
-  "c1": -0.9855,
+  "c1": -1.0,
   "c2": 0.0,
   "c3": 0.0,
   "c4": 0.6,
@@ -21,11 +21,11 @@
  "evidence_coverage": {
   "ecs": 39,
   "events_90d": 1,
-  "recency_days": 49.1,
+  "recency_days": 50.1,
   "substrate_active": 1,
   "type_diversity": 1,
-  "as_of": "2026-12-23T00:01:50.505998+00:00",
-  "source_sha256": "504644ec5702c63108c8e571b805387cb73cafe5df6add2a3be77b8e4fb8ea96",
+  "as_of": "2026-12-24T00:01:16.410369+00:00",
+  "source_sha256": "f605f736d4372fbee5a653e35375241a28ded30352d9cc51eeb00237ceb2ff13",
   "metric_id": "ecs"
  },
  "evidence_objects": [
@@ -55,20 +55,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.3665,
-  "reconstructed_score": -0.12533151432469303,
-  "stored_score": -0.1253,
+  "reconstructed_score": -0.12960436562073668,
+  "stored_score": -0.1296,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": -0.9854999999999999,
+    "score": -1.0,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.2946793997271487,
-    "contribution": -0.290406548431105,
+    "contribution": -0.2946793997271487,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -171,8 +171,8 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-23T17:02:02.051336-07:00",
-  "window_end_inclusive": "2026-12-22T17:02:02.051336-07:00",
+  "window_start_exclusive": "2026-09-24T17:01:28.137817-07:00",
+  "window_end_inclusive": "2026-12-23T17:01:28.137817-07:00",
   "event_objects": 1,
   "distinct_accessions": 1,
   "objects_without_accession": 0,
@@ -193,17 +193,21 @@
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-08-07T09:46:28-06:00",
   "newest_returned_available_as_of": "2026-11-03T14:43:49-07:00",
-  "build_id": "why-2026-12-23T000201",
+  "build_id": "why-2026-12-24T000127",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-22T17:02:02.051336-07:00",
+  "corpus_end": "2026-12-23T17:01:28.137817-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/VIXY.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-23T000201",
+ "build_id": "why-2026-12-24T000127",
  "corrections": [],
  "label_history": [
+  {
+   "date": "2026-12-23",
+   "label": "WEAKENING"
+  },
   {
    "date": "2026-12-22",
    "label": "WEAKENING"
@@ -318,10 +322,6 @@
   },
   {
    "date": "2026-11-12",
-   "label": "NEUTRAL"
-  },
-  {
-   "date": "2026-11-11",
    "label": "NEUTRAL"
   }
  ],

@@ -1,34 +1,44 @@
 {
  "ticker": "COST",
- "generated": "2026-12-23T00:02:01.228431+00:00",
+ "generated": "2026-12-24T00:01:27.295668+00:00",
  "label": "WATCH",
- "score": 0.1559,
+ "score": 0.0183,
  "threshold_band": {
   "floor": 0.0,
   "ceiling": 0.2
  },
  "components": {
-  "c1": -0.211,
+  "c1": -0.252,
   "c2": 0.0,
-  "c3": 0.43375978,
+  "c3": -0.45704278,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": 0.014181151,
-  "c7": 0.013330174,
+  "c6": -0.03427934,
+  "c7": 0.053782526,
   "c8": 0.0,
   "c9": 0.13043478
  },
  "evidence_coverage": {
-  "ecs": 96,
+  "ecs": 100,
   "events_90d": 16,
-  "recency_days": 5.1,
+  "recency_days": 0.1,
   "substrate_active": 1,
   "type_diversity": 4,
-  "as_of": "2026-12-23T00:01:50.505998+00:00",
-  "source_sha256": "504644ec5702c63108c8e571b805387cb73cafe5df6add2a3be77b8e4fb8ea96",
+  "as_of": "2026-12-24T00:01:16.410369+00:00",
+  "source_sha256": "f605f736d4372fbee5a653e35375241a28ded30352d9cc51eeb00237ceb2ff13",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "COST",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-23",
+   "accession_number": "0000909832-26-000197",
+   "excerpt": "Rubanenko Yoram S 2473 shares @ $1043.20 on 2026-12-22 ($2,579,924)",
+   "source_hash": "2fd90669abfe2236be664146b0f8bf27be1f7dd2bda092aa3a379770db4da0b5",
+   "available_as_of": "2026-12-23T14:19:20.285850-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "COST",
    "evidence_type": "INSIDER_SELL",
@@ -265,20 +275,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.6878333333333333,
-  "reconstructed_score": 0.15590777487167154,
-  "stored_score": 0.1559,
+  "reconstructed_score": 0.01834145645130474,
+  "stored_score": 0.0183,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": -0.21099999999999997,
+    "score": -0.252,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.15701478071238187,
-    "contribution": -0.03313011873031257,
+    "contribution": -0.03956772473952023,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -295,14 +305,14 @@
    },
    {
     "id": "c3",
-    "score": 0.4337597909219785,
+    "score": -0.45704277232845614,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
     "effective_weight": 0.13956869396656169,
-    "contribution": 0.060539287514189404,
+    "contribution": -0.06378886282073923,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -331,26 +341,26 @@
    },
    {
     "id": "c6",
-    "score": 0.014181151001286413,
+    "score": -0.034279340354962974,
     "confidence": 1.0,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.18,
     "effective_weight": 0.2616913011873031,
-    "contribution": 0.0037110838578602676,
+    "contribution": -0.00897060518133269,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": 0.013330173738232405,
+    "score": 0.053782525365142386,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
     "effective_weight": 0.14538405621516842,
-    "contribution": 0.0019379947281171416,
+    "contribution": 0.007819121691079583,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -381,18 +391,18 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-23T17:02:01.403069-07:00",
-  "window_end_inclusive": "2026-12-22T17:02:01.403069-07:00",
+  "window_start_exclusive": "2026-09-24T17:01:27.486326-07:00",
+  "window_end_inclusive": "2026-12-23T17:01:27.486326-07:00",
   "event_objects": 16,
   "distinct_accessions": 16,
   "objects_without_accession": 0,
   "by_event_type": {
    "DIVIDEND_CHANGE": 1,
    "EXEC_CHANGE": 2,
-   "INSIDER_SELL": 9,
-   "OTHER_MATERIAL": 4
+   "INSIDER_SELL": 10,
+   "OTHER_MATERIAL": 3
   },
-  "largest_type_share": 0.5625,
+  "largest_type_share": 0.625,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -400,21 +410,21 @@
  "evidence_objects_collection": {
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for COST in the declared corpus",
-  "returned": 23,
-  "total_available": 23,
+  "returned": 24,
+  "total_available": 24,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-03-05T14:19:07-07:00",
-  "newest_returned_available_as_of": "2026-12-17T15:11:06.654532-07:00",
-  "build_id": "why-2026-12-23T000201",
+  "newest_returned_available_as_of": "2026-12-23T14:19:20.285850-07:00",
+  "build_id": "why-2026-12-24T000127",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-22T17:02:01.403069-07:00",
+  "corpus_end": "2026-12-23T17:01:27.486326-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/COST.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-23T000201",
+ "build_id": "why-2026-12-24T000127",
  "corrections": [
   {
    "original": {
@@ -443,6 +453,10 @@
   }
  ],
  "label_history": [
+  {
+   "date": "2026-12-23",
+   "label": "WATCH"
+  },
   {
    "date": "2026-12-22",
    "label": "WATCH"
@@ -557,10 +571,6 @@
   },
   {
    "date": "2026-11-12",
-   "label": "WATCH"
-  },
-  {
-   "date": "2026-11-11",
    "label": "WATCH"
   }
  ],

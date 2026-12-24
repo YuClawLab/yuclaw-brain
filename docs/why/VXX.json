@@ -1,14 +1,14 @@
 {
  "ticker": "VXX",
- "generated": "2026-12-23T00:02:01.228431+00:00",
+ "generated": "2026-12-24T00:01:27.295668+00:00",
  "label": "WEAKENING",
- "score": -0.0775,
+ "score": -0.0859,
  "threshold_band": {
   "floor": -0.2,
   "ceiling": 0.0
  },
  "components": {
-  "c1": -0.9715,
+  "c1": -1.0,
   "c2": 0.0,
   "c3": 0.0,
   "c4": 0.6,
@@ -19,13 +19,13 @@
   "c9": 0.0
  },
  "evidence_coverage": {
-  "ecs": 36,
-  "events_90d": 1,
-  "recency_days": 89.4,
+  "ecs": 25,
+  "events_90d": 0,
+  "recency_days": null,
   "substrate_active": 1,
-  "type_diversity": 1,
-  "as_of": "2026-12-23T00:01:50.505998+00:00",
-  "source_sha256": "504644ec5702c63108c8e571b805387cb73cafe5df6add2a3be77b8e4fb8ea96",
+  "type_diversity": 0,
+  "as_of": "2026-12-24T00:01:16.410369+00:00",
+  "source_sha256": "f605f736d4372fbee5a653e35375241a28ded30352d9cc51eeb00237ceb2ff13",
   "metric_id": "ecs"
  },
  "evidence_objects": [
@@ -55,20 +55,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.3665,
-  "reconstructed_score": -0.0775497953615279,
-  "stored_score": -0.0775,
+  "reconstructed_score": -0.08594815825375168,
+  "stored_score": -0.0859,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": -0.9714999999999999,
+    "score": -1.0,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.2946793997271487,
-    "contribution": -0.2862810368349249,
+    "contribution": -0.2946793997271487,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -171,15 +171,13 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-23T17:02:02.061378-07:00",
-  "window_end_inclusive": "2026-12-22T17:02:02.061378-07:00",
-  "event_objects": 1,
-  "distinct_accessions": 1,
+  "window_start_exclusive": "2026-09-24T17:01:28.146983-07:00",
+  "window_end_inclusive": "2026-12-23T17:01:28.146983-07:00",
+  "event_objects": 0,
+  "distinct_accessions": 0,
   "objects_without_accession": 0,
-  "by_event_type": {
-   "EXEC_CHANGE": 1
-  },
-  "largest_type_share": 1.0,
+  "by_event_type": {},
+  "largest_type_share": null,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -193,17 +191,21 @@
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-06-05T11:59:27-06:00",
   "newest_returned_available_as_of": "2026-09-24T09:23:42-06:00",
-  "build_id": "why-2026-12-23T000201",
+  "build_id": "why-2026-12-24T000127",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-22T17:02:02.061378-07:00",
+  "corpus_end": "2026-12-23T17:01:28.146983-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/VXX.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-23T000201",
+ "build_id": "why-2026-12-24T000127",
  "corrections": [],
  "label_history": [
+  {
+   "date": "2026-12-23",
+   "label": "WEAKENING"
+  },
   {
    "date": "2026-12-22",
    "label": "WEAKENING"
@@ -318,10 +320,6 @@
   },
   {
    "date": "2026-11-12",
-   "label": "NEUTRAL"
-  },
-  {
-   "date": "2026-11-11",
    "label": "NEUTRAL"
   }
  ],
