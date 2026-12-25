@@ -1,31 +1,31 @@
 {
  "ticker": "DELL",
- "generated": "2026-12-24T00:01:27.295668+00:00",
- "label": "NEUTRAL",
- "score": 0.3934,
+ "generated": "2026-12-25T00:01:24.168341+00:00",
+ "label": "WATCH",
+ "score": 0.1306,
  "threshold_band": {
-  "floor": 0.2,
-  "ceiling": 0.4
+  "floor": 0.0,
+  "ceiling": 0.2
  },
  "components": {
-  "c1": 1.0,
+  "c1": 0.5195,
   "c2": 0.0,
-  "c3": 0.6392687,
+  "c3": -0.2698658,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": -0.14077441,
-  "c7": 0.48868573,
+  "c6": -0.14753921,
+  "c7": 0.027809555,
   "c8": 0.0,
   "c9": -0.13333334
  },
  "evidence_coverage": {
-  "ecs": 94,
-  "events_90d": 103,
-  "recency_days": 0.1,
+  "ecs": 93,
+  "events_90d": 102,
+  "recency_days": 1.1,
   "substrate_active": 1,
   "type_diversity": 3,
-  "as_of": "2026-12-24T00:01:16.410369+00:00",
-  "source_sha256": "f605f736d4372fbee5a653e35375241a28ded30352d9cc51eeb00237ceb2ff13",
+  "as_of": "2026-12-25T00:01:13.702814+00:00",
+  "source_sha256": "f0cb9235526db5a4b084e7b72d057033c5193d904ab413f974176e241b224b4b",
   "metric_id": "ecs"
  },
  "evidence_objects": [
@@ -1034,21 +1034,21 @@
   "formula": "sum(weight * confidence * score) / sum(weight * confidence), excluding not_implemented components",
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
-  "denominator": 0.6705,
-  "reconstructed_score": 0.39343800906727416,
-  "stored_score": 0.3934,
+  "denominator": 0.6345000000000001,
+  "reconstructed_score": 0.13062086078645216,
+  "stored_score": 0.1306,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": 1.0,
+    "score": 0.5195,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
-    "effective_weight": 0.1610738255033557,
-    "contribution": 0.1610738255033557,
+    "effective_weight": 0.17021276595744678,
+    "contribution": 0.0884255319148936,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1065,14 +1065,14 @@
    },
    {
     "id": "c3",
-    "score": 0.6392686799254214,
+    "score": -0.2698658112145521,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
-    "effective_weight": 0.14317673378076062,
-    "contribution": 0.09152840160006033,
+    "effective_weight": 0.15130023640661938,
+    "contribution": -0.04083076103482585,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1083,8 +1083,8 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1275,
-    "effective_weight": 0.19015659955257272,
-    "contribution": 0.11409395973154363,
+    "effective_weight": 0.20094562647754136,
+    "contribution": 0.1205673758865248,
     "input_status": "FROZEN_2026-05-18"
    },
    {
@@ -1095,32 +1095,32 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.015,
-    "effective_weight": 0.02237136465324385,
+    "effective_weight": 0.023640661938534275,
     "contribution": 0.0,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c6",
-    "score": -0.1407744131885155,
-    "confidence": 0.8,
+    "score": -0.14753921008790383,
+    "confidence": 0.6,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
-    "weight_times_confidence": 0.144,
-    "effective_weight": 0.21476510067114093,
-    "contribution": -0.030233431020352322,
+    "weight_times_confidence": 0.108,
+    "effective_weight": 0.17021276595744678,
+    "contribution": -0.025113057036238944,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": 0.4886857397257978,
+    "score": 0.027809554017612006,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
-    "effective_weight": 0.14914243102162567,
-    "contribution": 0.07288377922830691,
+    "effective_weight": 0.15760441292356187,
+    "contribution": 0.004382908434611822,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1143,25 +1143,25 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.08,
-    "effective_weight": 0.11931394481730052,
-    "contribution": -0.015908525975640065,
+    "effective_weight": 0.12608353033884948,
+    "contribution": -0.01681113737851326,
     "input_status": "NOT_ASSESSED"
    }
   ],
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-24T17:01:27.528468-07:00",
-  "window_end_inclusive": "2026-12-23T17:01:27.528468-07:00",
-  "event_objects": 103,
-  "distinct_accessions": 15,
+  "window_start_exclusive": "2026-09-25T17:01:24.394451-07:00",
+  "window_end_inclusive": "2026-12-24T17:01:24.394451-07:00",
+  "event_objects": 102,
+  "distinct_accessions": 14,
   "objects_without_accession": 0,
   "by_event_type": {
    "EXEC_CHANGE": 1,
-   "INSIDER_SELL": 100,
+   "INSIDER_SELL": 99,
    "OTHER_MATERIAL": 2
   },
-  "largest_type_share": 0.970873786407767,
+  "largest_type_share": 0.9705882352941176,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -1175,17 +1175,21 @@
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-10-08T14:33:57.776149-06:00",
   "newest_returned_available_as_of": "2026-12-23T14:07:52.825542-07:00",
-  "build_id": "why-2026-12-24T000127",
+  "build_id": "why-2026-12-25T000124",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-23T17:01:27.528468-07:00",
+  "corpus_end": "2026-12-24T17:01:24.394451-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/DELL.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-24T000127",
+ "build_id": "why-2026-12-25T000124",
  "corrections": [],
  "label_history": [
+  {
+   "date": "2026-12-24",
+   "label": "WATCH"
+  },
   {
    "date": "2026-12-23",
    "label": "NEUTRAL"
@@ -1300,10 +1304,6 @@
   },
   {
    "date": "2026-11-13",
-   "label": "WEAKENING"
-  },
-  {
-   "date": "2026-11-12",
    "label": "WEAKENING"
   }
  ],

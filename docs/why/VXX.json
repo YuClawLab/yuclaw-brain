@@ -1,8 +1,8 @@
 {
  "ticker": "VXX",
- "generated": "2026-12-24T00:01:27.295668+00:00",
+ "generated": "2026-12-25T00:01:24.168341+00:00",
  "label": "WEAKENING",
- "score": -0.0859,
+ "score": -0.1005,
  "threshold_band": {
   "floor": -0.2,
   "ceiling": 0.0
@@ -16,7 +16,7 @@
   "c6": 0.0,
   "c7": 0.0,
   "c8": 0.0,
-  "c9": 0.0
+  "c9": -0.06666667
  },
  "evidence_coverage": {
   "ecs": 25,
@@ -24,8 +24,8 @@
   "recency_days": null,
   "substrate_active": 1,
   "type_diversity": 0,
-  "as_of": "2026-12-24T00:01:16.410369+00:00",
-  "source_sha256": "f605f736d4372fbee5a653e35375241a28ded30352d9cc51eeb00237ceb2ff13",
+  "as_of": "2026-12-25T00:01:13.702814+00:00",
+  "source_sha256": "f0cb9235526db5a4b084e7b72d057033c5193d904ab413f974176e241b224b4b",
   "metric_id": "ecs"
  },
  "evidence_objects": [
@@ -55,8 +55,8 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.3665,
-  "reconstructed_score": -0.08594815825375168,
-  "stored_score": -0.0859,
+  "reconstructed_score": -0.10050022737608001,
+  "stored_score": -0.1005,
   "missing_components": [],
   "components": [
    {
@@ -157,22 +157,22 @@
    },
    {
     "id": "c9",
-    "score": 0.0,
+    "score": -0.06666666666666665,
     "confidence": 1.0,
     "nominal_weight": 0.08,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.08,
     "effective_weight": 0.21828103683492497,
-    "contribution": 0.0,
+    "contribution": -0.014552069122328329,
     "input_status": "NOT_ASSESSED"
    }
   ],
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-24T17:01:28.146983-07:00",
-  "window_end_inclusive": "2026-12-23T17:01:28.146983-07:00",
+  "window_start_exclusive": "2026-09-25T17:01:24.984722-07:00",
+  "window_end_inclusive": "2026-12-24T17:01:24.984722-07:00",
   "event_objects": 0,
   "distinct_accessions": 0,
   "objects_without_accession": 0,
@@ -191,17 +191,21 @@
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-06-05T11:59:27-06:00",
   "newest_returned_available_as_of": "2026-09-24T09:23:42-06:00",
-  "build_id": "why-2026-12-24T000127",
+  "build_id": "why-2026-12-25T000124",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-23T17:01:28.146983-07:00",
+  "corpus_end": "2026-12-24T17:01:24.984722-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/VXX.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-24T000127",
+ "build_id": "why-2026-12-25T000124",
  "corrections": [],
  "label_history": [
+  {
+   "date": "2026-12-24",
+   "label": "WEAKENING"
+  },
   {
    "date": "2026-12-23",
    "label": "WEAKENING"
@@ -316,10 +320,6 @@
   },
   {
    "date": "2026-11-13",
-   "label": "NEUTRAL"
-  },
-  {
-   "date": "2026-11-12",
    "label": "NEUTRAL"
   }
  ],
