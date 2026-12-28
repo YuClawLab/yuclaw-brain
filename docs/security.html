@@ -77,6 +77,44 @@ nav{height:62px}.brand{font-size:20px}.links{font-size:13px}.links .research{dis
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.glint{display:none}}
 @media(max-width:364px){.actions{flex-direction:column;align-items:flex-start;gap:5px}}
 @media(scripting:none){button[data-open]{display:none}noscript p{padding:1em 5%}noscript a{text-decoration:underline}}
+.yc-top,.yc-top *{box-sizing:border-box}
+.yc-top{position:relative;z-index:10;background:#0b1017;color:#d2dbe5;border-bottom:1px solid #25313d;font:550 14px/1.4 Inter,system-ui,sans-serif;letter-spacing:-.015em}
+.yc-top .yc-inner{width:min(90%,1180px);margin:auto;min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.yc-top a{color:inherit;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;gap:8px;white-space:nowrap}
+.yc-top .yc-word{color:white;font-size:22px;font-weight:880;letter-spacing:-.055em;gap:0}
+.yc-top .yc-word b{font-weight:inherit;color:#18e78b}
+.yc-ver{font:500 11px/1.45 ui-monospace,monospace;margin-left:13px;color:#a4b1c2;border:1px solid #34404e;border-radius:5px;padding:3px 7px;letter-spacing:.01em}
+.yc-switch{display:flex;align-self:stretch;gap:clamp(19px,3vw,47px)}
+.yc-top .yc-switch a{position:relative;color:#b0becf;font-weight:560;padding:0 2px}
+.yc-top svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.yc-top .yc-switch a[aria-current],.yc-top a:hover{color:#55edb1}
+.yc-top .yc-switch a[aria-current]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:currentColor}
+.yc-top .yc-end{display:flex;justify-content:flex-end;min-width:140px}
+.yc-end a{padding:9px 0 9px 12px;font-size:13px}
+.yc-top a:focus-visible,.yc-menu summary:focus-visible,.yc-menu a:focus-visible{outline:2px solid #ffe09b;outline-offset:3px}
+@media(max-width:890px){.yc-top .yc-end{min-width:auto}.yc-switch{gap:20px}.yc-top .yc-inner{width:93%}.yc-top .yc-word{font-size:20px}.yc-top .yc-switch a{font-size:13px}}
+@media(max-width:745px){.yc-top .yc-inner{width:90%;flex-wrap:wrap;min-height:0;gap:0;padding-top:9px}.yc-switch{order:3;justify-content:space-between;width:100%;height:45px;gap:4px}.yc-top .yc-switch a{font-size:13px;padding:0}.yc-top .yc-switch svg{display:none}.yc-top .yc-word{font-size:19px}.yc-ver{font-size:10px;margin-left:8px}.yc-end a{font-size:12px}}
+@media(max-width:365px){.yc-top .yc-switch a{font-size:11.5px}}
+.yc-top .yc-switch a:last-child[aria-current]{color:#abc3ff}
+.yc-top .yc-switch a[aria-current]{font-weight:700}
+@media(max-width:745px){.yc-top .yc-inner{padding-top:4px}.yc-end a{min-height:44px}.yc-top .yc-switch a{min-height:44px}}
+header{background:#0b1017;border:0}
+.shell{width:min(90%,1180px)}
+.product .layout{padding-block:clamp(52px,4.6vw,80px);min-height:625px}
+.product .copy{max-width:560px}.product .copy h1,.product .copy h2{font-size:clamp(40px,4.43vw,65px);line-height:1.06;letter-spacing:-.056em}
+.product .copy .eyebrow{margin-bottom:18px}.product .lede{margin:18px 0 22px;line-height:1.52;font-size:clamp(17px,1.3vw,19px);max-width:510px}
+.benefits{display:grid;gap:12px;list-style:none;padding:0;font-size:15px;color:#becdda;line-height:1.5;max-width:510px}
+.benefits li{position:relative;padding-left:25px}.benefits b{color:#edf4fb;font-weight:640}
+.benefits li:before{content:"";position:absolute;left:2px;top:6px;width:10px;height:5px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+.product .actions{gap:15px 22px}.product .btn,.product .link{font-size:14px}.product .link{min-height:40px}.product .fine{font-size:12.5px;margin-top:14px}
+.verify{background:#080e18;border:1px solid #34435d;border-radius:9px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px;flex-wrap:wrap;font:600 13px var(--mono);color:#b9d3ff}.verify b{color:#65edb4}.verify.changed b{color:#ffbf85}#code .choices [aria-pressed=true]{background:var(--blue)}
+@media(min-width:1600px){.product .art{left:calc(50% + 360px)}#pqc .art{left:calc(50% - 360px)}}
+@media(max-width:1030px){.product .copy .benefits{font-size:14px}.product .btn{padding-inline:14px}.product .actions{gap:9px 15px}.product .link,.product .btn{font-size:13px}}
+@media(max-width:785px){.product .layout,#pqc .layout{padding:38px 0 10px}.product .art,#pqc .art{width:min(89vw,425px);margin:-8px 0}.product .copy h1,.product .copy h2{font-size:clamp(32px,9.4vw,54px)}.product .actions{margin-top:22px}.product .lede{margin:16px 0}.benefits{gap:10px}.product .fine{margin-top:12px}.product .copy{margin:auto}.product .actions .link,.product .actions .btn{gap:7px}.product .actions .btn{padding:14px 12px}}
+@media(max-width:745px){html{scroll-padding-top:93px}}
+@media(max-width:490px){#pqc .actions .btn,#pqc .actions .link{width:100%}#pqc .actions{gap:3px}.product .fine{font-size:12px}}
+.product .art{mask-image:linear-gradient(to right,transparent 0%,#000 16%,#000 98%)}#pqc .art{mask-image:linear-gradient(to left,transparent,#000 16%,#000 98%)}
+@media(max-width:785px){.product .art,#pqc .art{mask-image:none}}
 </style>
 </head>
 <body>
@@ -89,51 +127,68 @@ nav{height:62px}.brand{font-size:20px}.links{font-size:13px}.links .research{dis
 <symbol id="atom" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="11" ry="4.8" transform="rotate(-45 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4.8" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="1"/></symbol>
 <symbol id="gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.4.7-4.1-1.4-4.1-1.4-.55-1.39-1.34-1.76-1.34-1.76-1.1-.75.08-.74.08-.74 1.21.09 1.85 1.25 1.85 1.25 1.07 1.84 2.8 1.3 3.5 1 .1-.79.42-1.3.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.39 1.24-3.23-.13-.31-.54-1.53.12-3.19 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.19a4.64 4.64 0 0 1 1.24 3.23c0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.18c0 .32.22.7.82.58A12 12 0 0 0 12 .3Z"/></symbol>
 </defs></svg>
-<header><nav class="shell" aria-label="Main">
-<a class="brand" href="https://yuclaw.ca/" aria-label="YuClaw home">YU<b>CLAW</b><i>Security</i></a>
-<div class="links"><a href="#guard">Resident Guard</a><a href="#pqc">YuClaw PQC</a><a class="research" href="https://yuclaw.ca/">Financial AI <svg class="icon small"><use href="#up"/></svg></a></div>
-<button class="btn ghost" data-open="contact">Contact us <svg class="icon small"><use href="#msg"/></svg></button>
-</nav></header>
+<header><div class="yc-top"><div class="yc-inner">
+<a class="yc-word" href="index.html" aria-label="YuClaw home">YU<b>CLAW</b><span class="yc-ver">v10.0.0</span></a>
+<div role="navigation" aria-label="Products" class="yc-switch">
+<a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M6 15l5-6 4 3 6-8M16 4h5v5"/></svg>Financial AI</a>
+<a href="security.html#guard" aria-current="location"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2q5 3 9 3v6q0 7-9 11-9-4-9-11V5q4 0 9-3Z"/><path d="m8 12 3 3 5-6"/></svg>Resident Guard</a>
+<a href="security.html#pqc"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="11" ry="4.8" transform="rotate(-45 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4.8" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="1"/></svg>YuClaw PQC</a>
+</div>
+<div class="yc-end"><a href="https://github.com/YuClawLab/yuclaw-pqc" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.4.7-4.1-1.4-4.1-1.4-.55-1.39-1.34-1.76-1.34-1.76-1.1-.75.08-.74.08-.74 1.21.09 1.85 1.25 1.85 1.25 1.07 1.84 2.8 1.3 3.5 1 .1-.79.42-1.3.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.39 1.24-3.23-.13-.31-.54-1.53.12-3.19 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.19a4.64 4.64 0 0 1 1.24 3.23c0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.18c0 .32.22.7.82.58A12 12 0 0 0 12 .3Z"/></svg>GitHub <span aria-hidden="true">↗</span></a></div>
+</div></div></header>
 <main>
 <section class="product" id="guard" aria-labelledby="guardTitle"><div class="shell layout">
 <div class="copy">
 <div class="eyebrow"><svg class="icon"><use href="#shield"/></svg>Resident Guard <span class="tag">AJ 6</span></div>
-<h1 id="guardTitle">Verify a claim.<br><span>Reveal less.</span></h1>
-<p class="lede">Give service teams a match or no match without displaying the address on file. Each check needs reviewer approval. Guard can pause suspicious activity before it returns a result.</p>
-<div class="actions"><button class="btn" data-open="flow">See how it works <svg class="icon"><use href="#arrow"/></svg></button>
+<h1 id="guardTitle">Check an address.<br><span>Reveal less.</span></h1>
+<p class="lede">A caller gives an address. Your service team can check it without opening the full customer record.</p>
+<ul class="benefits">
+<li><b>Hide stored details.</b> The agent sees a match or no match. The saved address stays hidden.</li>
+<li><b>Require approval.</b> A reviewer has 90 seconds to approve each check.</li>
+<li><b>Stop a pending check.</b> In monitored mode, Guard can withhold a result if a trusted source revokes access.</li>
+</ul>
+<div class="actions"><button class="btn" data-open="flow">Try a sample check <svg class="icon"><use href="#arrow"/></svg></button>
 <button class="link" data-open="contact" data-topic="guard">Ask on GitHub <svg class="icon small"><use href="#msg"/></svg></button></div>
-<p class="fine">Evaluate with fictional data on one Apple silicon Mac running macOS 26. GitHub inquiries are public.</p>
+<p class="fine">Evaluation only · Fictional data on one Apple silicon Mac with macOS 26.<br>GitHub inquiries are public. No independent audit.</p>
 </div>
 <div class="art" aria-hidden="true"><canvas id="mark" width="1520" height="1180"></canvas><i class="glint"></i><i class="glint"></i></div>
 </div></section>
 <section class="product" id="pqc" aria-labelledby="pqcTitle"><div class="shell layout">
 <div class="copy">
 <div class="eyebrow"><svg class="icon"><use href="#atom"/></svg>YuClaw PQC <span class="tag">AJ 4</span></div>
-<h2 id="pqcTitle">Post-quantum<br><span>signatures.</span></h2>
-<p class="lede">Detect a changed payment amount before processing it. Sign and verify in Rust with ML-DSA-44, 65 or 87. Resident Guard uses the same library with ML-DSA-65.</p>
-<div class="actions"><a id="source" class="btn" href="https://github.com/YuClawLab" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#gh"/></svg>YuClawLab on GitHub <svg class="icon small"><use href="#up"/></svg></a>
-<button class="link" data-open="code">Rust example <svg class="icon small"><use href="#up"/></svg></button></div>
-<p id="release" class="fine">Open-source release planned. The link opens our GitHub profile. Evaluation only. No independent audit or FIPS module validation.</p>
+<h2 id="pqcTitle">Sign a payment.<br><span>Spot a change.</span></h2>
+<p class="lede">A $200 payment passes verification. Change it to $250 and the same post-quantum signature fails. See how your application can catch the edit before processing.</p>
+<ul class="benefits">
+<li><b>Sign in Rust.</b> Choose ML-DSA-44, 65 or 87.</li>
+<li><b>Check compatibility.</b> All three profiles passed local tests with OpenSSL, CIRCL and mldsa-native.</li>
+<li><b>Protect connections.</b> An optional Go module supports hybrid ML-KEM in TLS 1.3.</li>
+</ul>
+<div class="actions"><button class="btn" data-open="code">See the Rust test <svg class="icon"><use href="#arrow"/></svg></button>
+<a id="source" class="link" href="https://github.com/YuClawLab/yuclaw-pqc" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#gh"/></svg>YuClaw PQC on GitHub <svg class="icon small"><use href="#up"/></svg></a></div>
+<p id="release" class="fine">MPL-2.0 · Source release scheduled for December 28, 2026.<br>Evaluation only. No independent audit or FIPS module validation.</p>
 </div>
 <div class="art" aria-hidden="true"><canvas id="knot" width="1520" height="1180"></canvas><i class="glint"></i><i class="glint"></i></div>
 </div></section>
 </main>
-<footer><div class="shell foot"><span class="origin"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 1 3 6 4-2-2 10 5-5 1 3 5-1-3 7 2 1-9 6 1 2-6-1v5h-2v-5l-6 1 1-2-9-6 2-1-3-7 5 1 1-3 5 5L9 5l4 2Z"/></svg>Built in Canada by YuClaw</span><a href="https://yuclaw.ca/">Return to Financial AI <svg class="icon small"><use href="#up"/></svg></a></div></footer>
+<footer><div class="shell foot"><span class="origin"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 1 3 6 4-2-2 10 5-5 1 3 5-1-3 7 2 1-9 6 1 2-6-1v5h-2v-5l-6 1 1-2-9-6 2-1-3-7 5 1 1-3 5 5L9 5l4 2Z"/></svg>Built in Canada by YuClaw</span><a href="index.html">Return to Financial AI <svg class="icon small"><use href="#up"/></svg></a></div></footer>
 <dialog id="flow" aria-labelledby="flowTitle">
 <button class="close" aria-label="Close"><svg class="icon"><use href="#cross"/></svg></button>
 <div class="eyebrow">Resident Guard AJ 6 · Fictional example</div>
 <h2 id="flowTitle">What does the operator see?</h2>
-<p>A caller gives an address for comparison. An agent enters it for one case. A reviewer has 90 seconds to approve. Choose an outcome below.</p>
+<p>An agent enters a fictional address for one case. A reviewer has 90 seconds to approve. Choose a simulated outcome. No customer data is needed.</p>
 <div class="choices" role="group" aria-label="Example outcome"><button aria-pressed="true">Match</button><button aria-pressed="false">No match</button><button aria-pressed="false">Revoked</button><button aria-pressed="false">Repeated attempts</button></div>
 <div id="example" aria-live="polite"><strong>Match</strong><p>All submitted fields agree. The saved values stay hidden. A match alone does not establish identity.</p></div>
 <p class="fine">In monitored mode, Guard checks a local inbox for signed alerts from trusted sources. It can stop pending checks inside the app. It cannot retract an answer already shown.</p>
-<button class="btn" data-open="contact" data-topic="guard">Ask about a demo <svg class="icon"><use href="#arrow"/></svg></button>
+<button class="btn" data-open="contact" data-topic="guard">Ask on GitHub <svg class="icon"><use href="#arrow"/></svg></button>
 </dialog>
 <dialog id="code" aria-labelledby="codeTitle">
 <button class="close" aria-label="Close"><svg class="icon"><use href="#cross"/></svg></button>
 <div class="eyebrow">YuClaw PQC AJ 4 · Developer example</div>
 <h2 id="codeTitle">Check a signed payment</h2>
-<p>The same signature should verify the original instruction and fail when the amount changes. Signatures protect integrity. The payment details remain readable.</p>
+<p>Compare two results from our local Rust test. We kept the signature and changed only the amount. The signature checks integrity. It leaves payment details readable.</p>
+<div class="choices" role="group" aria-label="Example payment amount"><button aria-pressed="true">Original · CAD 200</button><button aria-pressed="false">Changed · CAD 250</button></div>
+<div class="verify" aria-live="polite"><span>TEST-42 · CAD 200</span><b>Signature verified</b></div>
+<p class="fine">Recorded test results · No payment is sent.</p>
 <div class="toolrow">Rust · ML-DSA-65<button id="copy">Copy example</button></div>
 <pre tabindex="0"><code id="rust">use yuclaw_pqc::{Result, mldsa::{Profile, SigningKey}};
 
@@ -159,9 +214,9 @@ fn main() -&gt; Result&lt;()&gt; {
 <p>Choose a topic to ask YuClawLab for a demo or evaluation steps. You can review the message on GitHub before posting. A GitHub account is required.</p>
 <div class="choices" role="group" aria-label="Inquiry topic"><button aria-pressed="true">Resident Guard AJ 6</button><button aria-pressed="false">YuClaw PQC AJ 4</button></div>
 <p class="fine"><b>Public channel.</b> Leave out names, email addresses, customer data, incident details and vulnerabilities. Your GitHub username and message will be public.</p>
-<a class="btn" id="inquiry" target="_blank" rel="noopener noreferrer" href="https://github.com/YuClawLab/yuclaw-brain/issues/new">Open public GitHub draft <svg class="icon small"><use href="#up"/></svg></a>
+<a class="btn" id="inquiry" target="_blank" rel="noopener noreferrer" href="https://github.com/YuClawLab/yuclaw-pqc/issues/new">Open public GitHub draft <svg class="icon small"><use href="#up"/></svg></a>
 </dialog>
-<noscript><p>For general inquiries only, open a <a href="https://github.com/YuClawLab/yuclaw-brain/issues/new">public GitHub issue</a>. Never include private details.</p></noscript>
+<noscript><p>For general inquiries only, open a <a href="https://github.com/YuClawLab/yuclaw-pqc/issues/new">public GitHub issue</a>. Never include private details.</p></noscript>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
@@ -178,7 +233,7 @@ function select(group,index){
     $('example').querySelector('p').textContent=answers[index][1];
   }else{
     const topic=index?'YuClaw PQC AJ 4':'Resident Guard AJ 6';
-    const draft=new URL('https://github.com/YuClawLab/yuclaw-brain/issues/new');
+    const draft=new URL('https://github.com/YuClawLab/yuclaw-pqc/issues/new');
     draft.searchParams.set('title',topic+' evaluation inquiry');
     draft.searchParams.set('body','Could you share the evaluation steps for '+topic+' and a private contact channel for follow-up?');
     $('inquiry').href=draft.href;
@@ -206,6 +261,23 @@ $('copy').onclick=async()=>{
   }
   setTimeout(()=>{$('copy').textContent='Copy example'},3000)
 };
+const paymentButtons=document.querySelectorAll('#code .choices button');
+function payment(i){
+  paymentButtons.forEach((button,j)=>button.setAttribute('aria-pressed',String(i===j)));
+  const panel=document.querySelector('#code .verify');
+  panel.classList.toggle('changed',i===1);
+  panel.querySelector('span').textContent='TEST-42 · CAD '+(i?'250':'200');
+  panel.querySelector('b').textContent=i?'Signature rejected':'Signature verified';
+}
+paymentButtons.forEach((b,i)=>b.onclick=()=>payment(i));
+document.querySelector('[data-open=code]').addEventListener('click',()=>payment(0));
+const tabs=document.querySelectorAll('.yc-switch a');
+function showProduct(){
+ const pqc=$('pqc').getBoundingClientRect().top<window.innerHeight*0.48 || (window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-3 && window.scrollY>0);
+ tabs.forEach((tab,i)=>{if(i===(pqc?2:1))tab.setAttribute('aria-current','location');else tab.removeAttribute('aria-current')});
+}
+window.addEventListener('scroll',showProduct,{passive:true});
+window.addEventListener('resize',showProduct);showProduct();
 
 // Two original, deterministic canvas illustrations. No user data or external requests.
 function illustrate(id,guard){
