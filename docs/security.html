@@ -115,6 +115,7 @@ header{background:#0b1017;border:0}
 @media(max-width:490px){#pqc .actions .btn,#pqc .actions .link{width:100%}#pqc .actions{gap:3px}.product .fine{font-size:12px}}
 .product .art{mask-image:linear-gradient(to right,transparent 0%,#000 16%,#000 98%)}#pqc .art{mask-image:linear-gradient(to left,transparent,#000 16%,#000 98%)}
 @media(max-width:785px){.product .art,#pqc .art{mask-image:none}}
+.steps{padding-left:1.25em}.steps li{margin:12px 0;line-height:1.55}.steps b{color:white}#contact .actions{gap:16px;flex-wrap:wrap}#contact .btn,#contact .link{font-size:14px}#contact .link{color:#73f8be}.pqc-help{color:#b6caff;font-size:14px;text-decoration:underline;text-underline-offset:4px}
 </style>
 </head>
 <body>
@@ -134,7 +135,7 @@ header{background:#0b1017;border:0}
 <a href="security.html#guard" aria-current="location"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2q5 3 9 3v6q0 7-9 11-9-4-9-11V5q4 0 9-3Z"/><path d="m8 12 3 3 5-6"/></svg>Resident Guard</a>
 <a href="security.html#pqc"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="11" ry="4.8" transform="rotate(-45 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4.8" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="1"/></svg>YuClaw PQC</a>
 </div>
-<div class="yc-end"><a href="https://github.com/YuClawLab/yuclaw-pqc" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.4.7-4.1-1.4-4.1-1.4-.55-1.39-1.34-1.76-1.34-1.76-1.1-.75.08-.74.08-.74 1.21.09 1.85 1.25 1.85 1.25 1.07 1.84 2.8 1.3 3.5 1 .1-.79.42-1.3.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.39 1.24-3.23-.13-.31-.54-1.53.12-3.19 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.19a4.64 4.64 0 0 1 1.24 3.23c0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.18c0 .32.22.7.82.58A12 12 0 0 0 12 .3Z"/></svg>GitHub <span aria-hidden="true">↗</span></a></div>
+<div class="yc-end"><a href="https://github.com/YuClawLab/yuclaw-pqc" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.4.7-4.1-1.4-4.1-1.4-.55-1.39-1.34-1.76-1.34-1.76-1.1-.75.08-.74.08-.74 1.21.09 1.85 1.25 1.85 1.25 1.07 1.84 2.8 1.3 3.5 1 .1-.79.42-1.3.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.39 1.24-3.23-.13-.31-.54-1.53.12-3.19 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.19a4.64 4.64 0 0 1 1.24 3.23c0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.18c0 .32.22.7.82.58A12 12 0 0 0 12 .3Z"/></svg>PQC GitHub <span aria-hidden="true">↗</span></a></div>
 </div></div></header>
 <main>
 <section class="product" id="guard" aria-labelledby="guardTitle"><div class="shell layout">
@@ -148,8 +149,8 @@ header{background:#0b1017;border:0}
 <li><b>Stop a pending check.</b> In monitored mode, Guard can withhold a result if a trusted source revokes access.</li>
 </ul>
 <div class="actions"><button class="btn" data-open="flow">Try a sample check <svg class="icon"><use href="#arrow"/></svg></button>
-<button class="link" data-open="contact" data-topic="guard">Ask on GitHub <svg class="icon small"><use href="#msg"/></svg></button></div>
-<p class="fine">Evaluation only · Fictional data on one Apple silicon Mac with macOS 26.<br>GitHub inquiries are public. No independent audit.</p>
+<button class="link" data-open="contact">Evaluation guide <svg class="icon small"><use href="#msg"/></svg></button></div>
+<p class="fine">Evaluation only · Fictional data on one Apple silicon Mac with macOS 26.<br>No independent audit. Use fictional records only.</p>
 </div>
 <div class="art" aria-hidden="true"><canvas id="mark" width="1520" height="1180"></canvas><i class="glint"></i><i class="glint"></i></div>
 </div></section>
@@ -179,7 +180,7 @@ header{background:#0b1017;border:0}
 <div class="choices" role="group" aria-label="Example outcome"><button aria-pressed="true">Match</button><button aria-pressed="false">No match</button><button aria-pressed="false">Revoked</button><button aria-pressed="false">Repeated attempts</button></div>
 <div id="example" aria-live="polite"><strong>Match</strong><p>All submitted fields agree. The saved values stay hidden. A match alone does not establish identity.</p></div>
 <p class="fine">In monitored mode, Guard checks a local inbox for signed alerts from trusted sources. It can stop pending checks inside the app. It cannot retract an answer already shown.</p>
-<button class="btn" data-open="contact" data-topic="guard">Ask on GitHub <svg class="icon"><use href="#arrow"/></svg></button>
+<button class="btn" data-open="contact">Evaluation guide <svg class="icon"><use href="#arrow"/></svg></button>
 </dialog>
 <dialog id="code" aria-labelledby="codeTitle">
 <button class="close" aria-label="Close"><svg class="icon"><use href="#cross"/></svg></button>
@@ -206,17 +207,22 @@ fn main() -&gt; Result&lt;()&gt; {
     Ok(())
 }</code></pre>
 <p class="fine">Requires the YuClaw PQC crate and disposable test keys. A separate Go module supports hybrid ML-KEM in TLS 1.3 for transport security.</p>
+<a class="pqc-help" href="https://github.com/YuClawLab/yuclaw-pqc/issues/new?title=YuClaw%20PQC%20AJ%204%20question" target="_blank" rel="noopener noreferrer">Ask a public PQC question on GitHub ↗</a>
+<p class="fine">Leave out sensitive data and security reports.</p>
 </dialog>
 <dialog id="contact" aria-labelledby="contactTitle">
 <button class="close" aria-label="Close"><svg class="icon"><use href="#cross"/></svg></button>
-<div class="eyebrow">Contact YuClaw</div>
-<h2 id="contactTitle">Ask about an evaluation</h2>
-<p>Choose a topic to ask YuClawLab for a demo or evaluation steps. You can review the message on GitHub before posting. A GitHub account is required.</p>
-<div class="choices" role="group" aria-label="Inquiry topic"><button aria-pressed="true">Resident Guard AJ 6</button><button aria-pressed="false">YuClaw PQC AJ 4</button></div>
-<p class="fine"><b>Public channel.</b> Leave out names, email addresses, customer data, incident details and vulnerabilities. Your GitHub username and message will be public.</p>
-<a class="btn" id="inquiry" target="_blank" rel="noopener noreferrer" href="https://github.com/YuClawLab/yuclaw-pqc/issues/new">Open public GitHub draft <svg class="icon small"><use href="#up"/></svg></a>
+<div class="eyebrow">Resident Guard · AJ 6</div>
+<h2 id="contactTitle">Evaluate a customer check</h2>
+<p>Start with the simulation on this page. Use a fictional case and compare what the agent and reviewer should see.</p>
+<ol class="steps">
+<li><b>Check an address.</b> Compare Match and No match. Neither result should display the address on file or identify a mismatched field.</li>
+<li><b>Review access.</b> The reviewer has 90 seconds to approve a check. Choose Check stopped to see how a trusted revocation affects a pending result.</li>
+<li><b>Test recovery.</b> Choose Local hold to see what happens after three failed reviewer sign-ins in five minutes.</li>
+</ol>
+<p class="fine">The simulation runs in this browser. A separate software evaluation requires one Apple silicon Mac with macOS 26. Use fictional data only. A match alone cannot establish identity.</p>
+<div class="actions"><button class="btn" data-open="flow">Try a sample check</button><a download="YuClaw-Resident-Guard-AJ6.txt" class="link" id="brief" href="data:text/plain;charset=utf-8,YuClaw%20Resident%20Guard%20AJ%206%20%7C%20Evaluation%20checklist%0Ahttps%3A//yuclaw.ca/security.html%23guard%0A%0A%5B%20%5D%20Check%20an%20address.%20Compare%20Match%20and%20No%20match.%20Neither%20result%20should%20display%20the%20address%20on%20file%20or%20identify%20a%20mismatched%20field.%0A%0A%5B%20%5D%20Review%20access.%20The%20reviewer%20has%2090%20seconds%20to%20approve%20a%20check.%20Choose%20Check%20stopped%20to%20see%20how%20a%20trusted%20revocation%20affects%20a%20pending%20result.%0A%0A%5B%20%5D%20Test%20recovery.%20Choose%20Local%20hold%20to%20see%20what%20happens%20after%20three%20failed%20reviewer%20sign-ins%20in%20five%20minutes.%0A%0ARecord%20expected%20and%20observed%20outcomes.%20Use%20only%20fictional%20records%20on%20one%20Apple%20silicon%20Mac%20with%20macOS%2026.%20A%20match%20alone%20cannot%20establish%20identity.%20This%20checklist%20is%20for%20evaluation%2C%20not%20production%20use.%0A">Save checklist ↓</a></div>
 </dialog>
-<noscript><p>For general inquiries only, open a <a href="https://github.com/YuClawLab/yuclaw-pqc/issues/new">public GitHub issue</a>. Never include private details.</p></noscript>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
@@ -226,26 +232,17 @@ const answers = [
   ['Check stopped','A trusted identity issuer revokes access during review. After Guard accepts the signal, it cancels the pending check and withholds the result.'],
   ['Local hold','Three failed reviewer sign-ins within five minutes stop pending work. Recovery requires both passphrases. The agent must start a new check.']
 ];
-function select(group,index){
-  document.querySelectorAll('#'+group+' .choices button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
-  if(group==='flow'){
-    $('example').querySelector('strong').textContent=answers[index][0];
-    $('example').querySelector('p').textContent=answers[index][1];
-  }else{
-    const topic=index?'YuClaw PQC AJ 4':'Resident Guard AJ 6';
-    const draft=new URL('https://github.com/YuClawLab/yuclaw-pqc/issues/new');
-    draft.searchParams.set('title',topic+' evaluation inquiry');
-    draft.searchParams.set('body','Could you share the evaluation steps for '+topic+' and a private contact channel for follow-up?');
-    $('inquiry').href=draft.href;
-  }
+const choices=document.querySelectorAll('#flow .choices button');
+function outcome(index){
+  choices.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+  $('example').querySelector('strong').textContent=answers[index][0];
+  $('example').querySelector('p').textContent=answers[index][1];
 }
-for(const group of ['contact','flow']){
-  document.querySelectorAll('#'+group+' .choices button').forEach((b,i)=>b.onclick=()=>select(group,i));
-}
+choices.forEach((b,i)=>b.onclick=()=>outcome(i));
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{
   b.closest('dialog')?.close();
   const target=b.dataset.open;
-  if(target!=='code')select(target,target==='contact'&&!b.dataset.topic&&location.hash==='#pqc'?1:0);
+  if(target==='flow')outcome(0);
   $(target).showModal();
 }));
 document.querySelectorAll('dialog').forEach(d=>{
