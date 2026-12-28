@@ -174,7 +174,7 @@ def render(rows: list[dict[str, Any]], as_of: datetime | None) -> str:
   <title>YUCLAW {VERSION} — Evidence-First Financial AI</title>
   <meta name="description" content="Open-source evidence-first financial research platform. Accepted filing events link to SEC sources; composite classifications also use market inputs, time-machine replay, hash-anchored Verified Research Ledger. Agent Research API · MCP · LangChain/LlamaIndex. Research only — not investment advice.">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap');
+    
     *{{margin:0;padding:0;box-sizing:border-box}}
     body{{background:#0B0E14;font-family:'Inter',sans-serif;color:#E2E8F0;line-height:1.6}}
     .container{{max-width:1100px;margin:0 auto;padding:24px}}
@@ -257,36 +257,7 @@ def render(rows: list[dict[str, Any]], as_of: datetime | None) -> str:
     .footer a{{color:#00E676;text-decoration:none}}
     code{{background:#1E232D;padding:2px 6px;border-radius:4px;color:#00E676;font-family:JetBrains Mono,monospace;font-size:12px}}
     @media(max-width:640px){{.bullets{{grid-template-columns:1fr}}.hero-min h1{{font-size:24px}}}}
-  .yc-top,.yc-top *{{box-sizing:border-box}}
-.yc-top{{position:relative;z-index:10;background:#0b1017;color:#d2dbe5;border-bottom:1px solid #25313d;font:550 14px/1.4 Inter,system-ui,sans-serif;letter-spacing:-.015em}}
-.yc-top .yc-inner{{width:min(90%,1180px);margin:auto;min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:14px}}
-.yc-top a{{color:inherit;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;gap:8px;white-space:nowrap}}
-.yc-top .yc-word{{color:white;font-size:22px;font-weight:880;letter-spacing:-.055em;gap:0}}
-.yc-top .yc-symbol{{display:block;background:#f5faf8;border-radius:10px;width:36px;height:36px;margin-right:10px;flex-shrink:0}}
-@media(max-width:745px){{.yc-top .yc-symbol{{width:30px;height:30px;border-radius:8px;margin-right:7px}}}}
-@media(max-width:380px){{.yc-top .yc-brand .yc-ver,.yc-top .yc-word .yc-ver{{font-size:9px;margin-left:5px;padding:2px 4px}}.yc-top .yc-inner .yc-word{{font-size:16px}}.yc-top .yc-end a{{padding-left:2px;font-size:11px}}}}
-.yc-top .yc-word b{{font-weight:inherit;color:#18e78b}}
-.yc-ver{{font:500 11px/1.45 ui-monospace,monospace;margin-left:13px;color:#a4b1c2;border:1px solid #34404e;border-radius:5px;padding:3px 7px;letter-spacing:.01em}}
-.yc-switch{{display:flex;align-self:stretch;gap:clamp(19px,3vw,47px)}}
-.yc-top .yc-switch a{{position:relative;color:#b0becf;font-weight:560;padding:0 2px}}
-.yc-top svg{{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}}
-.yc-top .yc-switch a[aria-current],.yc-top a:hover{{color:#55edb1}}
-.yc-top .yc-switch a[aria-current]:after{{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:currentColor}}
-.yc-top .yc-end{{display:flex;justify-content:flex-end;min-width:140px}}
-.yc-end a{{padding:9px 0 9px 12px;font-size:13px}}
-.yc-top a:focus-visible,.yc-menu summary:focus-visible,.yc-menu a:focus-visible{{outline:2px solid #ffe09b;outline-offset:3px}}
-@media(max-width:890px){{.yc-top .yc-end{{min-width:auto}}.yc-switch{{gap:20px}}.yc-top .yc-inner{{width:93%}}.yc-top .yc-word{{font-size:20px}}.yc-top .yc-switch a{{font-size:13px}}}}
-@media(max-width:745px){{.yc-top .yc-inner{{width:90%;flex-wrap:wrap;min-height:0;gap:0;padding-top:9px}}.yc-switch{{order:3;justify-content:space-between;width:100%;height:45px;gap:4px}}.yc-top .yc-switch a{{font-size:13px;padding:0}}.yc-top .yc-switch svg{{display:none}}.yc-top .yc-word{{font-size:19px}}.yc-ver{{font-size:10px;margin-left:8px}}.yc-end a{{font-size:12px}}}}
-@media(max-width:365px){{.yc-top .yc-switch a{{font-size:11.5px}}}}
-.yc-top .yc-switch a:last-child[aria-current]{{color:#abc3ff}}
-.yc-top .yc-switch a[aria-current]{{font-weight:700}}
-@media(max-width:745px){{.yc-top .yc-inner{{padding-top:4px}}.yc-end a{{min-height:44px}}.yc-top .yc-switch a{{min-height:44px}}}}
-body{{background:#0b1017;color:#dfebf1;font-family:Inter,system-ui,sans-serif}}.container{{max-width:none;width:min(90%,1180px);margin:auto;padding:0 0 28px}}.container .yc-top{{width:100%;background:transparent}}.container .yc-inner{{width:100%}}
-.yc-menu{{display:flex;align-items:center;gap:clamp(15px,2.5vw,36px);position:relative;margin:0 0 26px;padding:14px 0;border-bottom:1px solid #1e2935;font-size:13px;color:#b8c5d4;line-height:1.45;z-index:6}}
-.yc-menu a,.yc-menu summary{{color:inherit;text-decoration:none;white-space:nowrap;cursor:pointer}}.yc-menu a:hover,.yc-menu summary:hover,.yc-menu details[open] summary{{color:#50edaf}}
-.yc-menu summary{{list-style:none;display:flex;align-items:center;gap:8px}}.yc-menu summary::-webkit-details-marker{{display:none}}.yc-menu summary:after{{content:"";width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-1px) rotate(45deg)}}
-.yc-menu details:last-child{{margin-left:auto}}.yc-panel{{position:absolute;top:calc(100% - 6px);padding:8px;background:#17212e;border:1px solid #354153;border-radius:11px;box-shadow:0 12px 32px #0008;min-width:175px}}
-.yc-menu details:last-child .yc-panel{{right:0}}.yc-panel a{{display:block;padding:10px;border-radius:6px}}.yc-panel a:hover{{background:#1f3041}}
+  
 .hero-min{{display:grid;grid-template-columns:1.36fr 1fr;gap:4%;align-items:center;background:radial-gradient(ellipse at 90% 57%,#103d36aa,transparent 59%),linear-gradient(125deg,#101b25,#101722);border:1px solid #283644;position:relative;isolation:isolate;padding:clamp(25px,3.4vw,48px);overflow:hidden;border-radius:18px}}
 .hero-min:before{{content:"";position:absolute;inset:0;background-image:linear-gradient(#92ffdb08 1px,transparent 1px),linear-gradient(90deg,#92ffdb08 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(90deg,transparent 35%,black);z-index:-1}}
 .hero-min .yc-lead{{font-size:clamp(38px,4.3vw,62px);font-weight:730;line-height:1.03;letter-spacing:-.057em;margin:0 0 18px}}.yc-lead span{{color:#50edaf}}
@@ -305,7 +276,6 @@ body{{background:#0b1017;color:#dfebf1;font-family:Inter,system-ui,sans-serif}}.
 @media(max-width:790px){{.hero-min{{display:block}}.yc-trace{{margin-top:24px}}.yc-trace h2{{font-size:20px}}.yc-menu{{flex-wrap:wrap;gap:12px 20px;margin-bottom:18px}}.yc-menu details:last-child{{margin-left:0}}.yc-menu .yc-panel{{left:0;right:auto;width:100%;max-height:55vh;overflow:auto}}.yc-menu .yc-panel a{{white-space:normal}}.mv-strip{{padding:18px;gap:14px}}.mv-strip>div,.bullets>div{{min-width:0;flex-basis:100%}}.hero-links{{gap:12px 16px}}.hero-links a{{font-size:12px}}.yc-deck{{font-size:16px}}.hero-min{{padding:23px 20px}}.yc-lead{{overflow-wrap:normal}}.yc-menu{{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px 6px}}.yc-menu details:last-child{{justify-self:start}}}}
 @media(max-width:410px){{.yc-menu{{font-size:11.5px;grid-template-columns:repeat(2,auto);justify-content:start;gap:11px 23px}}.hero-min .yc-lead{{font-size:clamp(30px,9vw,38px)}}}}
 @media(prefers-reduced-motion:reduce){{.yc-trace:hover{{transform:none}}}}
-@media(max-width:470px){{.yc-menu{{grid-template-columns:1fr 1fr;justify-content:stretch;gap:0;margin:0 0 14px;padding:6px 0}}.yc-menu>*,.yc-menu summary{{display:flex;align-items:center;min-height:37px;font-size:12px}}.yc-menu details{{display:block}}.yc-menu summary:after{{margin-right:4px}}}}
 .yc-trace .fact b{{font-size:12px}}.yc-trace .fact:last-of-type b{{color:#ffd08f}}
 #signals,#practice,#use-in-research,#install,.drawer{{scroll-margin-top:20px}}
 #signals .table-wrap{{max-height:min(480px,62vh);overflow:auto;scrollbar-color:#44617b #0f1924;scroll-padding-top:64px}}
@@ -365,11 +335,13 @@ body{{background:#0b1017;color:#dfebf1;font-family:Inter,system-ui,sans-serif}}.
 @media print{{#signals .table-wrap{{max-height:none;overflow:visible}}#signals th{{position:static}}}}
 
 </style>
+<link rel="preload" as="image" href="yuclaw-human-trace-symbol-transparent.png" fetchpriority="high">
+<link rel="stylesheet" href="yuclaw-ui.css">
 </head>
 <body>
   <div class="container">
     <div class="yc-top"><div class="yc-inner">
-<a class="yc-word" href="index.html" aria-label="YuClaw home"><img class="yc-symbol" src="yuclaw-human-trace-symbol-transparent.png" alt="" width="36" height="36">YU<b>CLAW</b><span class="yc-ver">{VERSION}</span></a>
+<a class="yc-word" href="index.html" aria-label="YuClaw home"><img class="yc-symbol" fetchpriority="high" decoding="sync" src="yuclaw-human-trace-symbol-transparent.png" alt="" width="36" height="36">YU<b>CLAW</b><span class="yc-ver">{VERSION}</span></a>
 <div role="navigation" aria-label="Products" class="yc-switch">
 <a href="index.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M6 15l5-6 4 3 6-8M16 4h5v5"/></svg>Financial AI</a>
 <a href="security.html#guard"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2q5 3 9 3v6q0 7-9 11-9-4-9-11V5q4 0 9-3Z"/><path d="m8 12 3 3 5-6"/></svg>Resident Guard</a>
