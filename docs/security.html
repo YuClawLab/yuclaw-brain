@@ -100,6 +100,12 @@ header{background:#0b1017;border:0}
 .hf-message:hover{text-decoration:underline;color:#a3ffda}
 .hf-ask p{margin:5px 0 0;color:#adbfca;font-size:13px;line-height:1.55}
 .hf-ask b{font-weight:600;color:#d2e1e7}
+#guard .guard-brief{display:flex;align-items:center;gap:10px;width:fit-content;max-width:100%;min-height:44px;margin-top:10px;font-size:14px;font-weight:630;color:#e6f7f2;line-height:1.4}
+#guard .guard-brief svg{flex:none;color:var(--accent)}
+#guard .guard-brief small{font-size:12px;font-weight:500;color:#b8c9d2;white-space:nowrap}
+#guard .guard-brief:hover,#guard .guard-brief:focus-visible{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+#guard .guard-brief+.hf-ask{margin-top:10px}
+@media(max-width:400px){#guard .guard-brief{gap:7px;font-size:13px}#guard .guard-brief small{font-size:11px}}
 #guard .hf-ask+.fine{margin-top:10px}
 @media(max-width:420px){.hf-message{font-size:14px}.hf-ask p{font-size:12px}}
 </style>
@@ -330,6 +336,7 @@ body .container .table-wrap:has(button.sort) td:nth-child(3){color:#d3dfeb!impor
 </ul>
 <div class="actions"><button class="btn" data-open="flow">Try a sample check <svg class="icon"><use href="#arrow"/></svg></button>
 <button class="link" data-open="contact">Evaluation guide <span aria-hidden="true">→</span></button></div>
+<a class="guard-brief" href="YuClaw-Resident-Guard-AJ6.pdf" download><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Download the product brief</span><small>PDF · 2 pages</small></a>
 <div class="hf-ask"><a class="hf-message" href="https://discuss.huggingface.co/new-message?username=vincent2026Yu&amp;title=Resident%20Guard%20AJ%206%20evaluation" rel="noopener noreferrer" target="_blank"><svg class="icon small" aria-hidden="true"><use href="#msg"/></svg>Message us on Hugging Face <span aria-hidden="true">↗</span></a><p>Sign in to message <b>@vincent2026Yu</b>. Please leave out sensitive information.</p></div>
 <p class="fine">Evaluation only · Fictional records on one Apple silicon Mac with macOS 26. No independent audit.</p>
 </div>
@@ -419,8 +426,8 @@ fn main() -&gt; Result&lt;()&gt; {
 <p>Start with the simulation on this page. Use a fictional case and compare what the agent and reviewer should see.</p>
 <ol class="steps">
 <li><b>Check an address.</b> Compare Match and No match. Neither result should display the address on file or identify a mismatched field.</li>
-<li><b>Review access.</b> The reviewer has 90 seconds to approve a check. Choose Check stopped to see how a trusted revocation affects a pending result.</li>
-<li><b>Test recovery.</b> Choose Local hold to see what happens after three failed reviewer sign-ins in five minutes.</li>
+<li><b>Review access.</b> The reviewer has 90 seconds to approve a check. Choose Revoked to see how a trusted revocation affects a pending result.</li>
+<li><b>Test recovery.</b> Choose Repeated attempts to see what happens after three failed reviewer sign-ins in five minutes.</li>
 </ol>
 <p class="fine">The simulation runs in this browser. A separate software evaluation requires one Apple silicon Mac with macOS 26. Use fictional data only. A match alone cannot establish identity.</p>
 <div class="actions"><button class="btn" data-open="flow">Try a sample check</button><a download="YuClaw-Resident-Guard-AJ6.txt" class="link" id="brief" href="data:text/plain;charset=utf-8,YuClaw%20Resident%20Guard%20AJ%206%20%7C%20Evaluation%20checklist%0Ahttps%3A//yuclaw.ca/security.html%23guard%0A%0A%5B%20%5D%20Check%20an%20address.%20Compare%20Match%20and%20No%20match.%20Neither%20result%20should%20display%20the%20address%20on%20file%20or%20identify%20a%20mismatched%20field.%0A%0A%5B%20%5D%20Review%20access.%20The%20reviewer%20has%2090%20seconds%20to%20approve%20a%20check.%20Choose%20Check%20stopped%20to%20see%20how%20a%20trusted%20revocation%20affects%20a%20pending%20result.%0A%0A%5B%20%5D%20Test%20recovery.%20Choose%20Local%20hold%20to%20see%20what%20happens%20after%20three%20failed%20reviewer%20sign-ins%20in%20five%20minutes.%0A%0ARecord%20expected%20and%20observed%20outcomes.%20Use%20only%20fictional%20records%20on%20one%20Apple%20silicon%20Mac%20with%20macOS%2026.%20A%20match%20alone%20cannot%20establish%20identity.%20This%20checklist%20is%20for%20evaluation%2C%20not%20production%20use.%0A">Save checklist ↓</a></div>
@@ -452,6 +459,17 @@ document.querySelectorAll('dialog').forEach(d=>{
   d.querySelector('.close').onclick=()=>d.close();
   d.onclick=e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}};
 });
+// The product brief and its QR code open the fictional browser exercise.
+function openGuardSample(){
+  if (location.hash !== '#guard-sample') return;
+  const active = document.querySelector('dialog[open]');
+  if (active) active.close();
+  history.replaceState(history.state, '', '#guard');
+  $('guard').scrollIntoView({behavior:'instant'});
+  document.querySelector('#guard [data-open="flow"]').click();
+}
+window.addEventListener('hashchange', openGuardSample);
+openGuardSample();
 $('copy').onclick=async()=>{
   try{await navigator.clipboard.writeText($('rust').textContent);$('copy').textContent='Copied'}
   catch{
