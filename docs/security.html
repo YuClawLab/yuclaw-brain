@@ -281,8 +281,8 @@ body .container .table-wrap:has(button.sort) td:nth-child(3){color:#d3dfeb!impor
 #pqc-performance :is(th,td){text-align:right;padding:11px 6px;border-bottom:1px solid #829cce3b}
 #pqc-performance th:first-child{text-align:left;padding-left:0}
 #pqc-performance thead th{font-size:13px;font-weight:550;color:#afc0df}
-#pqc-performance tbody tr:first-child{color:#e0eaff;background:linear-gradient(90deg,transparent,#6a99ff1c)}
-#pqc-performance tbody tr:first-child td:nth-child(2){font-weight:700;color:#adc6ff}
+#pqc-performance tbody tr:nth-child(2){color:#e0eaff;background:linear-gradient(90deg,transparent,#6a99ff1c)}
+#pqc-performance tbody tr:nth-child(2) td:nth-child(2){font-weight:700;color:#adc6ff}
 .pq-proof .pq-method{margin-top:13px;font-size:13px;color:#b0bdd2}
 @media(max-width:785px){
  #pqc .copy h2{font-size:clamp(31px,9.25vw,54px)}
@@ -343,7 +343,7 @@ body .container .table-wrap:has(button.sort) td:nth-child(3){color:#d3dfeb!impor
 <ul class="benefits">
 <li><b>Test all three ML-DSA profiles.</b> Choose 44, 65 or 87 under NIST FIPS 204. <a href="#pqc-standards">See US and Canadian guidance ↓</a></li>
 <li><b>Test a hybrid connection.</b> An optional Go module pairs ML-KEM with classical key exchange in three TLS 1.3 groups.</li>
-<li><b>Check the evidence.</b> Inspect the MPL-2.0 source, run the invoice example and <a href="#pqc-performance">compare timings with RustCrypto ↓</a></li>
+<li><b>Check the evidence.</b> Inspect the MPL-2.0 source, run the invoice example and <a href="#pqc-performance">see AJ 4 timings ↓</a></li>
 </ul>
 <p class="pq-state"><strong>Engineering evaluation</strong> · Use fictional data and disposable keys. No FIPS 140-3 validation or government approval.</p>
 <div class="actions"><button class="btn" data-open="code">Try the invoice example <svg class="icon"><use href="#arrow"/></svg></button>
@@ -361,13 +361,14 @@ body .container .table-wrap:has(button.sort) td:nth-child(3){color:#d3dfeb!impor
   </div>
   <p class="pq-limit">For engineering evaluation with fictional data. AJ 4 has no CAVP algorithm validation, FIPS 140-3 module validation or government approval. <a href="https://csrc.nist.gov/projects/cryptographic-module-validation-program">About validation ↗</a></p>
   <div id="pqc-performance">
-    <div><div class="pq-kicker">Local benchmark &nbsp; / &nbsp; ML-DSA-65</div><h3>How fast is verification?</h3>
-    <p>YuClaw and RustCrypto recorded similar verification times. RustCrypto was faster at checked signing across all three profiles.</p>
-    <a href="https://github.com/YuClawLab/yuclaw-pqc#performance">All profiles and test method ↗</a></div>
-    <div><table aria-label="Median time per ML-DSA-65 operation"><thead><tr><th scope="col">Library</th><th scope="col">Verify</th><th scope="col">Checked sign</th></tr></thead>
-    <tbody><tr><th scope="row">YuClaw AJ 4</th><td>36.4 µs</td><td>471.4 µs</td></tr>
-    <tr><th scope="row">RustCrypto</th><td>37.7 µs</td><td>399.3 µs</td></tr></tbody></table>
-    <p class="pq-method">Lower is faster. Median of 90 single-threaded batch averages on Apple M5 Pro (macOS arm64), 1 KiB messages and reused keys. RustCrypto ml-dsa 0.1.3. Signing checks differ between libraries.</p></div>
+    <div><div class="pq-kicker">YuClaw AJ 4 &nbsp; / &nbsp; Local benchmark</div><h3>How fast is verification?</h3>
+    <p>AJ 4 verified a 1 KiB message in <strong>36.4 µs</strong> with ML-DSA-65 on our test machine. Use the three profiles to plan a test with your own workload.</p>
+    <a href="https://github.com/YuClawLab/yuclaw-pqc#performance">Test method and local example ↗</a></div>
+    <div><table aria-label="YuClaw AJ 4 median time per operation"><thead><tr><th scope="col">Profile</th><th scope="col">Verify</th><th scope="col">Checked sign</th></tr></thead>
+    <tbody><tr><th scope="row">ML-DSA-44</th><td>27.6 µs</td><td>296.3 µs</td></tr>
+    <tr><th scope="row">ML-DSA-65</th><td>36.4 µs</td><td>471.4 µs</td></tr>
+    <tr><th scope="row">ML-DSA-87</th><td>50.0 µs</td><td>508.0 µs</td></tr></tbody></table>
+    <p class="pq-method">Median of 90 single-threaded batch averages on Apple M5 Pro (macOS arm64), 1 KiB messages and reused keys. Checked signing includes a local verification.</p></div>
   </div>
 </div>
 </section>
