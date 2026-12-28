@@ -116,6 +116,13 @@ header{background:#0b1017;border:0}
 .product .art{mask-image:linear-gradient(to right,transparent 0%,#000 16%,#000 98%)}#pqc .art{mask-image:linear-gradient(to left,transparent,#000 16%,#000 98%)}
 @media(max-width:785px){.product .art,#pqc .art{mask-image:none}}
 .steps{padding-left:1.25em}.steps li{margin:12px 0;line-height:1.55}.steps b{color:white}#contact .actions{gap:16px;flex-wrap:wrap}#contact .btn,#contact .link{font-size:14px}#contact .link{color:#73f8be}.pqc-help{color:#b6caff;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.hf-ask{margin-top:20px;padding-top:16px;border-top:1px solid #304146;max-width:505px}
+.hf-message{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:650;color:#65eab5;text-underline-offset:4px}
+.hf-message:hover{text-decoration:underline;color:#a3ffda}
+.hf-ask p{margin:5px 0 0;color:#adbfca;font-size:13px;line-height:1.55}
+.hf-ask b{font-weight:600;color:#d2e1e7}
+#guard .hf-ask+.fine{margin-top:10px}
+@media(max-width:420px){.hf-message{font-size:14px}.hf-ask p{font-size:12px}}
 </style>
 </head>
 <body>
@@ -149,8 +156,9 @@ header{background:#0b1017;border:0}
 <li><b>Stop a pending check.</b> In monitored mode, Guard can withhold a result if a trusted source revokes access.</li>
 </ul>
 <div class="actions"><button class="btn" data-open="flow">Try a sample check <svg class="icon"><use href="#arrow"/></svg></button>
-<button class="link" data-open="contact">Evaluation guide <svg class="icon small"><use href="#msg"/></svg></button></div>
-<p class="fine">Evaluation only · Fictional data on one Apple silicon Mac with macOS 26.<br>No independent audit. Use fictional records only.</p>
+<button class="link" data-open="contact">Evaluation guide <span aria-hidden="true">→</span></button></div>
+<div class="hf-ask"><a class="hf-message" href="https://discuss.huggingface.co/new-message?username=vincent2026Yu&amp;title=Resident%20Guard%20AJ%206%20evaluation" rel="noopener noreferrer" target="_blank"><svg class="icon small" aria-hidden="true"><use href="#msg"/></svg>Message us on Hugging Face <span aria-hidden="true">↗</span></a><p>Sign in to message <b>@vincent2026Yu</b>. Please leave out sensitive information.</p></div>
+<p class="fine">Evaluation only · Fictional records on one Apple silicon Mac with macOS 26. No independent audit.</p>
 </div>
 <div class="art" aria-hidden="true"><canvas id="mark" width="1520" height="1180"></canvas><i class="glint"></i><i class="glint"></i></div>
 </div></section>
@@ -222,6 +230,7 @@ fn main() -&gt; Result&lt;()&gt; {
 </ol>
 <p class="fine">The simulation runs in this browser. A separate software evaluation requires one Apple silicon Mac with macOS 26. Use fictional data only. A match alone cannot establish identity.</p>
 <div class="actions"><button class="btn" data-open="flow">Try a sample check</button><a download="YuClaw-Resident-Guard-AJ6.txt" class="link" id="brief" href="data:text/plain;charset=utf-8,YuClaw%20Resident%20Guard%20AJ%206%20%7C%20Evaluation%20checklist%0Ahttps%3A//yuclaw.ca/security.html%23guard%0A%0A%5B%20%5D%20Check%20an%20address.%20Compare%20Match%20and%20No%20match.%20Neither%20result%20should%20display%20the%20address%20on%20file%20or%20identify%20a%20mismatched%20field.%0A%0A%5B%20%5D%20Review%20access.%20The%20reviewer%20has%2090%20seconds%20to%20approve%20a%20check.%20Choose%20Check%20stopped%20to%20see%20how%20a%20trusted%20revocation%20affects%20a%20pending%20result.%0A%0A%5B%20%5D%20Test%20recovery.%20Choose%20Local%20hold%20to%20see%20what%20happens%20after%20three%20failed%20reviewer%20sign-ins%20in%20five%20minutes.%0A%0ARecord%20expected%20and%20observed%20outcomes.%20Use%20only%20fictional%20records%20on%20one%20Apple%20silicon%20Mac%20with%20macOS%2026.%20A%20match%20alone%20cannot%20establish%20identity.%20This%20checklist%20is%20for%20evaluation%2C%20not%20production%20use.%0A">Save checklist ↓</a></div>
+<div class="hf-ask"><a class="hf-message" href="https://discuss.huggingface.co/new-message?username=vincent2026Yu&amp;title=Resident%20Guard%20AJ%206%20evaluation" rel="noopener noreferrer" target="_blank"><svg class="icon small" aria-hidden="true"><use href="#msg"/></svg>Message us on Hugging Face <span aria-hidden="true">↗</span></a><p>Sign in to message <b>@vincent2026Yu</b>. Please leave out sensitive information.</p></div>
 </dialog>
 <script>
 'use strict';
