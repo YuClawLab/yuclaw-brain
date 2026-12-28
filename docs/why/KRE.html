@@ -34,15 +34,12 @@
  .rb{display:inline-block;width:11px;height:16px;border-radius:2px;margin-right:2px}
 </style>
 <style id="research-responsive">.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;margin:0 0 6px}.table-wrap:focus{outline:2px solid #00E676;outline-offset:2px}.table-wrap table{min-width:560px}pre{overflow-x:auto;max-width:100%}body{overflow-wrap:anywhere}pre,.table-wrap{box-sizing:border-box}img,svg{max-width:100%}.card,.panel,section{min-width:0}</style>
+<link rel="preload" as="image" href="yuclaw-human-trace-symbol-transparent.png" fetchpriority="high">
+<link rel="stylesheet" href="yuclaw-ui.css">
 </head>
 <body><div class="container">
 
-    <div class="site-hdr"><style>.yc-top,.yc-top *{box-sizing:border-box}
-.yc-top{position:relative;z-index:10;background:#0b1017;color:#d2dbe5;border-bottom:1px solid #25313d;font:550 14px/1.4 Inter,system-ui,sans-serif;letter-spacing:-.015em}
-.yc-top .yc-inner{width:min(90%,1180px);margin:auto;min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.yc-top a{color:inherit;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;gap:8px;white-space:nowrap}
-.yc-top .yc-word{color:white;font-size:22px;font-weight:880;letter-spacing:-.055em;gap:0}
-@media(max-width:480px){
+    <div class="site-hdr"><style>@media(max-width:480px){
  .container .crow{grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;margin:14px 0}
  .container .crow .cname{grid-column:1;overflow-wrap:anywhere}
  .container .crow .cval{grid-column:2;grid-row:1}
@@ -50,47 +47,9 @@
  .container .grid,.container .tiers,.container .fornot,.container .recv{grid-template-columns:minmax(0,1fr)}
  .container div[style*="flex:1;min-width:2"]{min-width:min(100%,240px)!important;overflow-wrap:anywhere}
 }
-.yc-top .yc-symbol{display:block;background:#f5faf8;border-radius:10px;width:36px;height:36px;margin-right:10px;flex-shrink:0}
-@media(max-width:745px){.yc-top .yc-symbol{width:30px;height:30px;border-radius:8px;margin-right:7px}}
-@media(max-width:380px){.yc-top .yc-brand .yc-ver,.yc-top .yc-word .yc-ver{font-size:9px;margin-left:5px;padding:2px 4px}.yc-top .yc-inner .yc-word{font-size:16px}.yc-top .yc-end a{padding-left:2px;font-size:11px}}
-.yc-top .yc-word b{font-weight:inherit;color:#18e78b}
-.yc-ver{font:500 11px/1.45 ui-monospace,monospace;margin-left:13px;color:#a4b1c2;border:1px solid #34404e;border-radius:5px;padding:3px 7px;letter-spacing:.01em}
-.yc-switch{display:flex;align-self:stretch;gap:clamp(19px,3vw,47px)}
-.yc-top .yc-switch a{position:relative;color:#b0becf;font-weight:560;padding:0 2px}
-.yc-top svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
-.yc-top .yc-switch a[aria-current],.yc-top a:hover{color:#55edb1}
-.yc-top .yc-switch a[aria-current]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:currentColor}
-.yc-top .yc-end{display:flex;justify-content:flex-end;min-width:140px}
-.yc-end a{padding:9px 0 9px 12px;font-size:13px}
-.yc-top a:focus-visible,.yc-menu summary:focus-visible,.yc-menu a:focus-visible{outline:2px solid #ffe09b;outline-offset:3px}
-@media(max-width:890px){.yc-top .yc-end{min-width:auto}.yc-switch{gap:20px}.yc-top .yc-inner{width:93%}.yc-top .yc-word{font-size:20px}.yc-top .yc-switch a{font-size:13px}}
-@media(max-width:745px){.yc-top .yc-inner{width:90%;flex-wrap:wrap;min-height:0;gap:0;padding-top:9px}.yc-switch{order:3;justify-content:space-between;width:100%;height:45px;gap:4px}.yc-top .yc-switch a{font-size:13px;padding:0}.yc-top .yc-switch svg{display:none}.yc-top .yc-word{font-size:19px}.yc-ver{font-size:10px;margin-left:8px}.yc-end a{font-size:12px}}
-@media(max-width:365px){.yc-top .yc-switch a{font-size:11.5px}}
-.yc-top .yc-switch a:last-child[aria-current]{color:#abc3ff}
-.yc-top .yc-switch a[aria-current]{font-weight:700}
-@media(max-width:745px){.yc-top .yc-inner{padding-top:4px}.yc-end a{min-height:44px}.yc-top .yc-switch a{min-height:44px}}
-.yc-menu{display:flex;align-items:center;gap:clamp(15px,2.5vw,36px);position:relative;margin:0 0 26px;padding:14px 0;border-bottom:1px solid #1e2935;font-size:13px;color:#b8c5d4;line-height:1.45;z-index:6}
-.yc-menu a,.yc-menu summary{color:inherit;text-decoration:none;white-space:nowrap;cursor:pointer}.yc-menu a:hover,.yc-menu summary:hover,.yc-menu details[open] summary{color:#50edaf}
-.yc-menu summary{list-style:none;display:flex;align-items:center;gap:8px}.yc-menu summary::-webkit-details-marker{display:none}.yc-menu summary:after{content:"";width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-1px) rotate(45deg)}
-.yc-menu details:last-child{margin-left:auto}.yc-panel{position:absolute;top:calc(100% - 6px);padding:8px;background:#17212e;border:1px solid #354153;border-radius:11px;box-shadow:0 12px 32px #0008;min-width:175px}
-.yc-menu details:last-child .yc-panel{right:0}.yc-panel a{display:block;padding:10px;border-radius:6px}.yc-panel a:hover{background:#1f3041}
-.site-hdr{position:relative;z-index:15;font:500 14px/1.5 Inter,system-ui,sans-serif;text-align:left;letter-spacing:normal;margin:0 0 20px;isolation:isolate}
-.site-hdr .yc-inner{width:100%}
-.site-hdr .yc-top{background:transparent}
-.site-hdr .yc-top a,.site-hdr .yc-menu a{text-transform:none;border:none;background:transparent;box-shadow:none}
-.site-hdr .yc-menu{margin:0 0 14px;flex-wrap:wrap}
-.site-hdr .yc-menu details,.site-hdr .yc-menu summary{position:static;border:0;padding:0;margin:0;box-shadow:none;background:none;font:inherit}
-.site-hdr .yc-menu details:last-child{margin-left:auto}
-.yc-menu summary::before{content:none}
-.site-hdr .yc-menu a[aria-current],.site-hdr .yc-menu details:has([aria-current]) summary{color:#54efac;font-weight:660}
-.site-hdr .yc-menu .yc-panel{z-index:19;line-height:1.5}
-.yc-sub{font:550 12px/1.5 ui-monospace,monospace;color:#a9baca;letter-spacing:.025em}
-@media(max-width:745px){.site-hdr .yc-menu{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:4px;padding:5px 0;font-size:12px}.site-hdr .yc-menu details:last-child{margin:0}.site-hdr .yc-menu>a,.site-hdr .yc-menu summary{display:flex;min-height:38px;align-items:center}.site-hdr .yc-menu .yc-panel{left:0;right:auto;width:100%;max-height:55vh;overflow:auto}.site-hdr .yc-panel a{white-space:normal}}
-@media(max-width:470px){.site-hdr .yc-menu{grid-template-columns:1fr 1fr;gap:0}}
-@media print{.site-hdr{display:none}}
 </style>
       <div class="hdr-nav"><div class="yc-top"><div class="yc-inner">
-<a class="yc-word" href="index.html" aria-label="YuClaw home"><img class="yc-symbol" src="yuclaw-human-trace-symbol-transparent.png" alt="" width="36" height="36">YU<b>CLAW</b><span class="yc-ver">v10.0.0</span></a>
+<a class="yc-word" href="index.html" aria-label="YuClaw home"><img class="yc-symbol" fetchpriority="high" decoding="sync" src="yuclaw-human-trace-symbol-transparent.png" alt="" width="36" height="36">YU<b>CLAW</b><span class="yc-ver">v10.0.0</span></a>
 <div role="navigation" aria-label="Products" class="yc-switch">
 <a href="index.html" aria-current="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M6 15l5-6 4 3 6-8M16 4h5v5"/></svg>Financial AI</a>
 <a href="security.html#guard"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2q5 3 9 3v6q0 7-9 11-9-4-9-11V5q4 0 9-3Z"/><path d="m8 12 3 3 5-6"/></svg>Resident Guard</a>
@@ -106,7 +65,7 @@
 <a href="signal_review.html">Signal Review</a>
 <details name="research"><summary>Resources</summary><div class="yc-panel"><a href="methodology.html">Methodology</a><a href="https://github.com/YuClawLab/yuclaw-trust">Ledger</a><a href="https://pypi.org/project/yuclaw/">PyPI</a><a href="tour.html">5-minute tour</a><a href="index.html#about">About YUCLAW</a></div></details>
 </div></div>
-      <div class="yc-sub">Why KRE</div>
+      <div class="yc-sub"><a href="explorer.html">Universe Explorer</a> <span aria-hidden="true">/</span> KRE</div>
     </div>
 <div class="card">
   <h1 style="font-size:24px;color:#FFF">Why KRE</h1>
