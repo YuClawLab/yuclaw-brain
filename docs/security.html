@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <title>Resident Guard AJ 6 &amp; YuClaw PQC AJ 4 | YuClaw Security</title>
 <meta name="description" content="Explore YuClaw Resident Guard AJ 6 for private record checks and YuClaw PQC AJ 4 for post-quantum signatures. Built in Canada for evaluation with fictional data.">
 <link rel="canonical" href="https://yuclaw.ca/security.html">
@@ -82,6 +82,9 @@ nav{height:62px}.brand{font-size:20px}.links{font-size:13px}.links .research{dis
 .yc-top .yc-inner{width:min(90%,1180px);margin:auto;min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .yc-top a{color:inherit;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;gap:8px;white-space:nowrap}
 .yc-top .yc-word{color:white;font-size:22px;font-weight:880;letter-spacing:-.055em;gap:0}
+.yc-top .yc-symbol{display:block;background:#f5faf8;border-radius:10px;width:36px;height:36px;margin-right:10px;flex-shrink:0}
+@media(max-width:745px){.yc-top .yc-symbol{width:30px;height:30px;border-radius:8px;margin-right:7px}}
+@media(max-width:380px){.yc-top .yc-brand .yc-ver,.yc-top .yc-word .yc-ver{font-size:9px;margin-left:5px;padding:2px 4px}.yc-top .yc-inner .yc-word{font-size:16px}.yc-top .yc-end a{padding-left:2px;font-size:11px}}
 .yc-top .yc-word b{font-weight:inherit;color:#18e78b}
 .yc-ver{font:500 11px/1.45 ui-monospace,monospace;margin-left:13px;color:#a4b1c2;border:1px solid #34404e;border-radius:5px;padding:3px 7px;letter-spacing:.01em}
 .yc-switch{display:flex;align-self:stretch;gap:clamp(19px,3vw,47px)}
@@ -136,7 +139,7 @@ header{background:#0b1017;border:0}
 <symbol id="gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.4.7-4.1-1.4-4.1-1.4-.55-1.39-1.34-1.76-1.34-1.76-1.1-.75.08-.74.08-.74 1.21.09 1.85 1.25 1.85 1.25 1.07 1.84 2.8 1.3 3.5 1 .1-.79.42-1.3.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.39 1.24-3.23-.13-.31-.54-1.53.12-3.19 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.19a4.64 4.64 0 0 1 1.24 3.23c0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.18c0 .32.22.7.82.58A12 12 0 0 0 12 .3Z"/></symbol>
 </defs></svg>
 <header><div class="yc-top"><div class="yc-inner">
-<a class="yc-word" href="index.html" aria-label="YuClaw home">YU<b>CLAW</b><span class="yc-ver">v10.0.0</span></a>
+<a class="yc-word" href="index.html" aria-label="YuClaw home"><img class="yc-symbol" src="yuclaw-human-trace-symbol-transparent.png" alt="" width="36" height="36">YU<b>CLAW</b><span class="yc-ver">v10.0.0</span></a>
 <div role="navigation" aria-label="Products" class="yc-switch">
 <a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M6 15l5-6 4 3 6-8M16 4h5v5"/></svg>Financial AI</a>
 <a href="security.html#guard" aria-current="location"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2q5 3 9 3v6q0 7-9 11-9-4-9-11V5q4 0 9-3Z"/><path d="m8 12 3 3 5-6"/></svg>Resident Guard</a>
@@ -174,7 +177,7 @@ header{background:#0b1017;border:0}
 </ul>
 <div class="actions"><button class="btn" data-open="code">See the Rust test <svg class="icon"><use href="#arrow"/></svg></button>
 <a id="source" class="link" href="https://github.com/YuClawLab/yuclaw-pqc" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#gh"/></svg>YuClaw PQC on GitHub <svg class="icon small"><use href="#up"/></svg></a></div>
-<p id="release" class="fine">MPL-2.0 · Source release scheduled for December 28, 2026.<br>Evaluation only. No independent audit or FIPS module validation.</p>
+
 </div>
 <div class="art" aria-hidden="true"><canvas id="knot" width="1520" height="1180"></canvas><i class="glint"></i><i class="glint"></i></div>
 </div></section>

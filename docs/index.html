@@ -95,6 +95,9 @@
 .yc-top .yc-inner{width:min(90%,1180px);margin:auto;min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .yc-top a{color:inherit;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;gap:8px;white-space:nowrap}
 .yc-top .yc-word{color:white;font-size:22px;font-weight:880;letter-spacing:-.055em;gap:0}
+.yc-top .yc-symbol{display:block;background:#f5faf8;border-radius:10px;width:36px;height:36px;margin-right:10px;flex-shrink:0}
+@media(max-width:745px){.yc-top .yc-symbol{width:30px;height:30px;border-radius:8px;margin-right:7px}}
+@media(max-width:380px){.yc-top .yc-brand .yc-ver,.yc-top .yc-word .yc-ver{font-size:9px;margin-left:5px;padding:2px 4px}.yc-top .yc-inner .yc-word{font-size:16px}.yc-top .yc-end a{padding-left:2px;font-size:11px}}
 .yc-top .yc-word b{font-weight:inherit;color:#18e78b}
 .yc-ver{font:500 11px/1.45 ui-monospace,monospace;margin-left:13px;color:#a4b1c2;border:1px solid #34404e;border-radius:5px;padding:3px 7px;letter-spacing:.01em}
 .yc-switch{display:flex;align-self:stretch;gap:clamp(19px,3vw,47px)}
@@ -137,6 +140,63 @@ body{background:#0b1017;color:#dfebf1;font-family:Inter,system-ui,sans-serif}.co
 @media(prefers-reduced-motion:reduce){.yc-trace:hover{transform:none}}
 @media(max-width:470px){.yc-menu{grid-template-columns:1fr 1fr;justify-content:stretch;gap:0;margin:0 0 14px;padding:6px 0}.yc-menu>*,.yc-menu summary{display:flex;align-items:center;min-height:37px;font-size:12px}.yc-menu details{display:block}.yc-menu summary:after{margin-right:4px}}
 .yc-trace .fact b{font-size:12px}.yc-trace .fact:last-of-type b{color:#ffd08f}
+#signals,#practice,#use-in-research,#install,.drawer{scroll-margin-top:20px}
+#signals .table-wrap{max-height:min(480px,62vh);overflow:auto;scrollbar-color:#44617b #0f1924;scroll-padding-top:64px}
+#signals th{position:sticky;top:0;background:#101b28;z-index:1}
+#signals>p,.ftr-stamp,.buildinfo{color:#9fb0c3!important;font-size:12px!important}
+#signals .card-title,.guide-links,.builder-line>div,.legal{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}
+#signals .card-title{justify-content:space-between}
+#signals .card-title a,.learn a,.toolkit a,.legacy a,.jump a{color:#61efb4;font-size:14px;text-decoration:none;font-weight:600;letter-spacing:0;text-transform:none}
+#signals .card-title a:hover,.learn a:hover,.toolkit a:hover,.directory a:hover,.jump a:hover,.legal a:hover{text-decoration:underline;text-underline-offset:4px}
+.jump{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 16px}.jump a{font-size:13px}
+.learn,.install,.builder-line,.paths article{border:1px solid #293949;background:#121d29;border-radius:15px}
+.learn{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:6%;margin:30px 0;padding:clamp(24px,4vw,52px);background:radial-gradient(ellipse at 7% 95%,#11332f,transparent 63%),#111d2a}
+.overline,.cash small,.directory h3{color:#62efb5;letter-spacing:.115em;font:650 12px/1.45 system-ui,sans-serif;text-transform:uppercase}
+.learn h2,.toolkit h2{font-size:clamp(29px,3.2vw,44px);line-height:1.13;letter-spacing:-.044em;margin:12px 0 16px;color:#f2f7fa}
+.learn p,.toolkit p{font:400 15px/1.65 Inter,system-ui,sans-serif;color:#b3c3d4}
+.learn .case-caption{font-size:13px;margin:12px 0 24px;color:#a0b8bd}
+.cash{min-width:0;border:0}.cash legend{font-size:17px;font-weight:650;margin-bottom:12px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.choices input{position:absolute;width:1px;height:1px;opacity:0}
+.choices label{padding:11px 3px;text-align:center;background:#1b2939;border:1px solid #324356;border-radius:8px;cursor:pointer;font-size:14px;font-weight:550;line-height:1.5}
+.choices label:hover{border-color:#80a6b8}
+.choices input:checked+label{background:#123b32;color:#78ffcb;border-color:#46d19c}
+.choices input:focus-visible+label,.container a:focus-visible,.drawer summary:focus-visible{outline:3px solid #f6cf7b;outline-offset:2px}
+.case-result{grid-column:1/-1;margin-top:8px;border-radius:12px;padding:22px;background:#0a121b;border:1px solid #2b3d50}
+.case-result>div{display:none}
+#early:checked~.case-result .on-time,#late:checked~.case-result .short,#unknown:checked~.case-result .unknown{display:block}
+.cash small{font-size:11px;color:#9eb5ca}
+.case-result strong{display:block;color:#fbfdff;font-weight:620;font-size:clamp(21px,2.4vw,33px);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.meter{height:8px;border-radius:5px;overflow:hidden;background:#27384b;margin:14px 0 18px}
+.meter i{display:block;width:100%;height:100%;background:#4be6ac}.short i,.unknown i{width:40%;background:#ffbe70}
+.unknown i{background:#a9bfff}.unknown .meter{background:repeating-linear-gradient(-45deg,#22344d 0 4px,#48587a 4px 6px)}
+.cash b{color:#6aefbc}.short b{color:#ffbe70}.unknown b{color:#adbdfe}.cash p{font-size:14px;min-height:3.3em}
+.toolkit{margin:46px 0}.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0 16px}
+.paths article,.builder-line{padding:26px;display:flex;flex-direction:column;align-items:flex-start}
+.paths article svg{fill:none;stroke:#65eaba;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;width:28px;margin-bottom:18px}
+.toolkit h3{color:#f4f8fa;font-size:22px;letter-spacing:-.03em;line-height:1.25}.paths p{margin:10px 0 22px;flex:1}
+.paths a+a{margin-top:10px;font-size:13px;color:#c4d2df;font-weight:500}
+.install{display:flex;justify-content:space-between;align-items:center;gap:26px;padding:30px;background:linear-gradient(105deg,#0e302b,#11222f)}
+.install h3{margin:10px 0}.install p{max-width:630px}.install>div:last-child{flex-shrink:0}
+.install .download{display:block;color:#061712;text-align:center;background:#55edb1;padding:13px 22px;border-radius:8px}
+.guide-links{justify-content:center;margin-top:14px}.guide-links a{font-size:13px;color:#ebf6f6}
+.builder-line{margin-top:16px}.builder-line p{margin:9px 0 13px}
+.reference{margin-bottom:44px}.reference>.overline{margin-bottom:14px}
+.reference details.acc,.reference .drawer{border-radius:0;border:0;border-bottom:1px solid #263648;background:none;padding:0;margin:0}
+.reference details>summary{list-style:none;cursor:pointer;padding:17px 4px;color:#dfebf6;display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:550}
+.reference summary::-webkit-details-marker{display:none}.reference details>summary:before{display:none}
+.reference details>summary:after{content:"+";font:22px monospace;color:#74edbe}
+.reference details[open]>summary:after{content:"−"}.reference details>summary:hover{color:#74edbe}
+.reference details>*:not(summary){overflow-wrap:anywhere}
+.legacy{color:#bfccdd;line-height:1.8;font-size:14px}.legacy .card{margin-top:18px}
+.reference #status-block>div>div>div{min-width:min(100%,240px)!important}
+.reference .mv-card{margin:0 auto 22px}.directory{display:grid;grid-template-columns:1.24fr 1fr 1fr 1fr;gap:30px;margin:26px 0;padding:32px 0;border-block:1px solid #273748}
+.directory img{display:block;border-radius:20px}.directory p,.legal,.directory a,.legal a{color:#acbfd1;font-size:13px;text-decoration:none}.directory p{margin-top:12px}.directory h3{margin:4px 0 14px}.directory a{display:block;padding:5px 0;width:fit-content;font-size:14px}.directory a:hover,.legal a:hover{color:white}
+.legal a:last-child{margin-left:auto}.buildinfo{margin-top:6px!important;overflow-wrap:anywhere}
+@media(max-width:880px){.learn{grid-template-columns:1fr;gap:28px}.paths{grid-template-columns:1fr}.paths article{padding:22px}.paths p{margin-bottom:12px}.directory{grid-template-columns:1fr 1fr}.install{align-items:flex-start;flex-direction:column}.cash p{min-height:0}}
+@media(max-width:545px){.learn,.install,.builder-line{padding:18px}.choices label{font-size:12px;display:grid;place-content:center}.case-result{padding:15px}.directory{gap:16px}.directory a{font-size:13px}.directory h3{font-size:11px}.legal a:last-child{margin:0}.install>div:last-child{width:100%}.guide-links{gap:8px 12px}.reference .mv-card{padding:12px}.reference .mv-card table{min-width:0}.reference .mv-card td:first-child{white-space:normal}.reference .mv-card td{font-size:13px}.reference .mv-card .mv-wordmark{font-size:34px}.reference .acc-body{padding:10px 0}.reference .bullets>*{min-width:0}.reference #status-block>div{padding:14px!important}}
+@media print{#signals .table-wrap{max-height:none;overflow:visible}#signals th{position:static}}
+
 </style>
 <style id="research-responsive">.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;margin:0 0 6px}.table-wrap:focus{outline:2px solid #00E676;outline-offset:2px}.table-wrap table{min-width:560px}pre{overflow-x:auto;max-width:100%}body{overflow-wrap:anywhere}pre,.table-wrap{box-sizing:border-box}img,svg{max-width:100%}.card,.panel,section{min-width:0}</style>
 </head>
@@ -144,7 +204,7 @@ body{background:#0b1017;color:#dfebf1;font-family:Inter,system-ui,sans-serif}.co
   <div class="container">
     
     <div class="yc-top"><div class="yc-inner">
-<a class="yc-word" href="index.html" aria-label="YuClaw home">YU<b>CLAW</b><span class="yc-ver">v10.0.0</span></a>
+<a class="yc-word" href="index.html" aria-label="YuClaw home"><img class="yc-symbol" src="yuclaw-human-trace-symbol-transparent.png" alt="" width="36" height="36">YU<b>CLAW</b><span class="yc-ver">v10.0.0</span></a>
 <div role="navigation" aria-label="Products" class="yc-switch">
 <a href="index.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M6 15l5-6 4 3 6-8M16 4h5v5"/></svg>Financial AI</a>
 <a href="security.html#guard"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2q5 3 9 3v6q0 7-9 11-9-4-9-11V5q4 0 9-3Z"/><path d="m8 12 3 3 5-6"/></svg>Resident Guard</a>
@@ -192,8 +252,9 @@ body{background:#0b1017;color:#dfebf1;font-family:Inter,system-ui,sans-serif}.co
       <div><div class="mv-k">What you get</div><ul><li><b>Analysts</b> The evidence behind every label, and the label’s limits.</li><li><b>Builders</b> Machine-readable receipts — passports, endpoints, and a registry you can walk line by line.</li><li><b>Institutions</b> A record that can be audited without asking us.</li></ul></div>
     </div>
 
-    <div class="card">
-      <div class="card-title">Current signals — Forward Tracking Ledger</div>
+    <div class="jump"><a href="#practice">Try a cash flow case ↓</a><a href="#use-in-research">Research tools ↓</a><a href="#install">Run locally ↓</a></div>
+    <div class="card" id="signals">
+      <div class="card-title">Current signals — Forward Tracking Ledger <a href="explorer.html">Filter in Explorer →</a></div>
       <div class="table-wrap" role="region" aria-label="Research data table 1" tabindex="0"><table data-coverage-metric="ecs" data-coverage-as-of="2026-12-26T00:01:14.332429+00:00" data-coverage-sha256="570e1acaef438a479747f3ece2d72c96e0679e21d9090306c54ae73d4f3bb87f">
         <caption style="caption-side:top;text-align:left;font-size:12px;color:#A0AEC0;padding:0 0 10px">
           Current research classifications — not recommendations</caption>
@@ -215,7 +276,45 @@ body{background:#0b1017;color:#dfebf1;font-family:Inter,system-ui,sans-serif}.co
         a price target, or a recommendation.</p>
     </div>
 
-    <div class="card">
+<section id="practice" class="learn" aria-labelledby="practice-title">
+  <div class="case-intro">
+    <div class="overline">Financial AI · Practice case</div>
+    <h2 id="practice-title">Can the company make its next payment?</h2>
+    <p>A company starts with $4,000. It expects a $6,000 deposit and owes $10,000 at noon. There’s no credit line or grace period.</p>
+    <p class="case-caption">Fictional example · All amounts in CAD</p>
+    <a class="text-go" href="https://github.com/YuClawLab/yuclaw-brain/blob/v10.0.0/guides/v10/README.md">Follow the full exercise <span aria-hidden="true">↗</span></a>
+  </div>
+  <fieldset class="cash">
+    <legend>When does the deposit clear?</legend>
+    <div class="choices">
+      <input type="radio" id="early" name="timing" checked><label for="early">Before noon</label>
+      <input type="radio" id="late" name="timing"><label for="late">After noon</label>
+      <input type="radio" id="unknown" name="timing"><label for="unknown">Unknown</label>
+      <div class="case-result" aria-live="polite">
+        <div class="on-time"><small>Available at noon</small><strong>$10,000</strong><div class="meter"><i></i></div><b>Payment covered</b><p>The deposit clears first. The payment uses all available cash.</p></div>
+        <div class="short"><small>Available at noon</small><strong>$4,000</strong><div class="meter"><i></i></div><b>$6,000 short</b><p>The deposit arrives too late. The daily total hides the shortfall at noon.</p></div>
+        <div class="unknown"><small>Available at noon</small><strong>$4,000 or $10,000</strong><div class="meter"><i></i></div><b>More evidence needed</b><p>Check the bank’s posting time and any restrictions on the funds.</p></div>
+      </div>
+    </div>
+  </fieldset>
+</section>
+<section id="use-in-research" class="toolkit" aria-labelledby="research-title">
+  <div class="overline">Research tools</div>
+  <h2 id="research-title">Check the evidence yourself</h2>
+  <div class="paths">
+    <article><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 9h6m-6 3h4"/></svg><h3>Trace a claim</h3><p>See why a Suncor earnings figure alone can’t establish whether the company beat expectations.</p><a href="trace_su.html">Open the filing trace →</a><a href="examples/evidence_memo_su.md">Read the evidence memo</a></article>
+    <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h6m0 2 2 2 4-5"/></svg><h3>Verify the record</h3><p>Recompute published tables and compare them with the ledger. Check external sources separately.</p><a href="replication.html">See verification steps →</a><a href="https://yuclaw.ca/replay/replay_lab.py">Standalone verifier (.py)</a></article>
+    <article><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v6h5M9 12h7M9 16h5"/></svg><h3>Cite a result</h3><p>Find the research method, data cutoff and source version behind a published result.</p><a href="validation_lab.html#evidence-packet">Get the evidence packet →</a><a href="evidence_scoreboard.html">View evidence coverage</a></article>
+  </div>
+  <div class="install" id="install">
+    <div><div class="overline">Run locally · Python 3.12</div><h3>Start with Financial AI v10.0.0</h3><p>Download the release, verify its checksum and open a separate practice workspace. The guide walks through each step.</p></div>
+    <div><a class="download" href="https://github.com/YuClawLab/yuclaw-brain/releases/tag/v10.0.0">Download on GitHub ↗</a><div class="guide-links"><a href="https://github.com/YuClawLab/yuclaw-brain/blob/v10.0.0/guides/v10/README.md">English guide</a><a href="https://github.com/YuClawLab/yuclaw-brain/blob/v10.0.0/guides/v10/FR.md" lang="fr">Guide français</a></div></div>
+  </div>
+  <div class="builder-line"><h3>For AI builders</h3><p>Connect an agent to public research. Start with the source map or open the machine-readable index.</p><div><a href="for_ai_builders.html">Developer guide →</a><a href="llms.txt">llms.txt</a><a href="evidence_index.json">Evidence index (JSON)</a><a href="API_TERMS.md">API terms</a></div></div>
+</section>
+<section class="reference" aria-label="Methods, scope and historical guides">
+  <div class="overline">Methods &amp; limitations</div>
+  <details class="drawer"><summary>Signal labels and thresholds</summary>    <div class="card">
       <div class="card-title">Public signal vocabulary</div>
       <p style="font-size:13px;color:#A0AEC0;margin-bottom:8px">
         Labels are research classifications, not buy/sell recommendations:
@@ -237,7 +336,8 @@ body{background:#0b1017;color:#dfebf1;font-family:Inter,system-ui,sans-serif}.co
       </p>
     </div>
 
-    <details class="acc">
+</details>
+      <details class="acc">
       <summary>How it works</summary>
       <div class="acc-body">
         <div class="bullets">
@@ -271,7 +371,22 @@ body{background:#0b1017;color:#dfebf1;font-family:Inter,system-ui,sans-serif}.co
       </div>
     </details>
 
-    <section class="mv-card" id="about" aria-labelledby="about-title">
+
+  <details class="drawer old-status-block"><summary>What has been verified?</summary><div style="background:#151A23;border:1px solid #1E232D;border-radius:12px;padding:22px;margin-bottom:20px" id="status-block">
+      <div style="font-size:13px;font-weight:700;color:#FFF;margin-bottom:8px">Status — proven · not proven · accruing</div>
+      <p style="font-size:11.5px;color:#718096;margin:0 0 10px">
+        Rendered from one shared source (<code>v3/web/useful_blocks.py</code>) on every page that shows it,
+        so the copies cannot drift. Statuses are measured, not aspirational.
+      </p>
+      <div style="display:flex;gap:22px;flex-wrap:wrap">
+        <div style="flex:1;min-width:250px"><div style="font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#00E676;margin-bottom:6px">Proven (verifiable today)</div><ul style="list-style:none;padding:0"><li style="margin:5px 0;color:#A0AEC0;font-size:12.5px;line-height:1.55"><span style="color:#00E676;font-weight:700">✓</span> Replay checks the core expected tables and bundled ledger consistency; external provenance requires a separately acquired ledger</li><li style="margin:5px 0;color:#A0AEC0;font-size:12.5px;line-height:1.55"><span style="color:#00E676;font-weight:700">✓</span> Ledger anchored daily — sha-256 daily roots committed to a public git repository before pages update</li><li style="margin:5px 0;color:#A0AEC0;font-size:12.5px;line-height:1.55"><span style="color:#00E676;font-weight:700">✓</span> Evidence traces to filings — every accepted event carries a source URL, accession number, and verified excerpt</li><li style="margin:5px 0;color:#A0AEC0;font-size:12.5px;line-height:1.55"><span style="color:#00E676;font-weight:700">✓</span> Coverage measured — SEC-filer weight per lens is stated as measured, never rounded up</li><li style="margin:5px 0;color:#A0AEC0;font-size:12.5px;line-height:1.55"><span style="color:#00E676;font-weight:700">✓</span> Snapshots are point-in-time — daily as-of writes, zero retroactive edits (outage window disclosed, not repaired)</li><li style="margin:5px 0;color:#A0AEC0;font-size:12.5px;line-height:1.55"><span style="color:#00E676;font-weight:700">✓</span> Evidence-tier names are never scored — enforced by positive gating and a standing negative check</li></ul></div>
+        <div style="flex:1;min-width:250px"><div style="font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#FF3366;margin-bottom:6px">Not proven</div><ul style="list-style:none;padding:0"><li style="margin:5px 0;color:#A0AEC0;font-size:12.5px;line-height:1.55"><span style="color:#FF3366;font-weight:700">✗</span> Forward alpha — no spread, IC, or alpha significant at 5% with adequate power</li><li style="margin:5px 0;color:#A0AEC0;font-size:12.5px;line-height:1.55"><span style="color:#FF3366;font-weight:700">✗</span> C6 risk-gate sign — rareness confirmed OOS 2026-07-06 (22% fire rate, n=9 held-out); sign confirmation pending (elevated arm n=2; accrual live from 2026-07-16)</li><li style="margin:5px 0;color:#A0AEC0;font-size:12.5px;line-height:1.55"><span style="color:#FF3366;font-weight:700">✗</span> Peer-model CAR lead — event-study lead over peer models is not established; live-era sample remains small</li></ul></div>
+        <div style="flex:1;min-width:250px"><div style="font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#FBA94B;margin-bottom:6px">Accruing</div><ul style="list-style:none;padding:0"><li style="margin:5px 0;color:#A0AEC0;font-size:12.5px;line-height:1.55"><span style="color:#FBA94B;font-weight:700">·</span> Forward out-of-sample record — one period per trading day, accruing daily</li><li style="margin:5px 0;color:#A0AEC0;font-size:12.5px;line-height:1.55"><span style="color:#FBA94B;font-weight:700">·</span> Matured CAR events — each accepted event matures into the event study after its forward window completes</li><li style="margin:5px 0;color:#A0AEC0;font-size:12.5px;line-height:1.55"><span style="color:#FBA94B;font-weight:700">·</span> C6 elevated arm — live Form-4 ingestion since 2026-07-16 restores the insider stream to production inputs</li><li style="margin:5px 0;color:#A0AEC0;font-size:12.5px;line-height:1.55"><span style="color:#FBA94B;font-weight:700">·</span> External replications — the replication log accrues as independent runs are reported</li></ul></div>
+      </div>
+    </div>
+
+</details>
+  <details class="drawer old-about"><summary>About YuClaw</summary>    <section class="mv-card" id="about" aria-labelledby="about-title">
       <div class="card-title" id="about-title">About YUCLAW — mission and vision</div>
       <!-- mv-html:begin -->
 <!-- mv-source sha256:c3b3d26ca94fba1f9e4b447e14ffb024f6dd63a102203f27122d184d8d21d266 -->
@@ -353,71 +468,11 @@ The Science Trust Layer for Financial AI.
 </blockquote>
 <p class="mv-center">🍁 <b>Built in Canada</b></p>
       <!-- mv-html:end -->
-    </section>
-
-    
-    <div style="background:#151A23;border:1px solid #1E232D;border-radius:12px;padding:22px;margin-bottom:20px" id="use-in-research">
-      <div style="font-size:13px;font-weight:700;color:#FFF;margin-bottom:8px">Use YUCLAW in your research</div>
-      <div style="display:flex;gap:18px;flex-wrap:wrap">
-        <div style="flex:1;min-width:240px">
-          <div style="font-size:12px;color:#E2E8F0;font-weight:700;margin-bottom:4px">1 · Verify the record</div>
-          <p style="font-size:12px;color:#A0AEC0;line-height:1.6;margin:0">
-            <code>pip install yuclaw==9.1.0</code> then <code>yuclaw replay-lab</code> for the legacy published bundle. The current website bundle uses explicit timezone binding; use the standalone verifier below.<br>
-            Current data: <a href="https://yuclaw.ca/replay/replay_lab.py">download the current standalone verifier</a>
-            (stdlib only) against the published bundle.<br>
-            Exit 0 = core tables reproduced and bundled ledger consistency checked; external provenance is separate. <a href="replication.html">How to report a replication →</a>
-          </p>
-        </div>
-        <div style="flex:1;min-width:240px">
-          <div style="font-size:12px;color:#E2E8F0;font-weight:700;margin-bottom:4px">2 · Inspect one evidence trace</div>
-          <p style="font-size:12px;color:#A0AEC0;line-height:1.6;margin:0">
-            One real Suncor 6-K, end to end:<br>
-            filing → exhibit → extracted prose → event type → grade → C6 posture.<br>
-            <a href="trace_su.html">Open the trace →</a> ·
-            <a href="examples/evidence_memo_su.md">example evidence memo (Suncor) →</a>
-          </p>
-        </div>
-        <div style="flex:1;min-width:240px">
-          <div style="font-size:12px;color:#E2E8F0;font-weight:700;margin-bottom:4px">3 · Cite a research lens</div>
-          <p style="font-size:12px;color:#A0AEC0;line-height:1.6;margin:0">
-            Every evidence packet ships a ready citation snippet<br>
-            (version, data-through, build date, source commit).<br>
-            <a href="validation_lab.html#evidence-packet">Get the citation →</a>
-          </p>
-        </div>
-      </div>
-      <!-- STATIC:guide-links BEGIN --><p style="font-size:12px;color:#A0AEC0;margin:10px 0 0"><a href="https://github.com/YuClawLab/yuclaw-brain/blob/v10.0.0/guides/v10/README.md">v10 English</a> · <a href="https://github.com/YuClawLab/yuclaw-brain/blob/v10.0.0/guides/v10/FR.md" lang="fr">v10 Français</a><br><a href="https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/guide/v9/GUIDE_EN.md">v9 English</a> · <a href="https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/guide/v9/GUIDE_FR.md">v9 Français</a><br>📖 User Guide / Guide utilisateur (v8 · 8.0.1): <a href="https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/guide/v8/YUCLAW-v8-User-Guide-EN.md">English</a> (<a href="guide/v8/YUCLAW-v8-User-Guide-EN.pdf">PDF</a>) · <a href="https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/guide/v8/YUCLAW-v8-User-Guide-FR.md">Français</a> (<a href="guide/v8/YUCLAW-v8-User-Guide-FR.pdf">PDF</a>) · <a href="https://github.com/YuClawLab/yuclaw-brain/blob/main/v8/workbench/resources/OPERATOR_GUIDE.md">📖 Workbench foundation guide (v8, English)</a> — install, workspaces, roles, the local workbench, the four modules, export and verification; the same text ships in the package (<code>yuclaw workbench guide</code>). · <a href="tour.html">5-minute command-line tour</a> · Earlier PDF guides — historical: written for the version 5 command line, 12 pages, not updated for v8: <a href="YUCLAW_User_Guide.pdf">English</a> · <a href="YUCLAW_Guide_Utilisateur_FR.pdf">Français</a></p><!-- STATIC:guide-links END -->
-    </div>
-
-    
-    <div style="background:#151A23;border:1px solid #1E232D;border-radius:12px;padding:22px;margin-bottom:20px" id="status-block">
-      <div style="font-size:13px;font-weight:700;color:#FFF;margin-bottom:8px">Status — proven · not proven · accruing</div>
-      <p style="font-size:11.5px;color:#718096;margin:0 0 10px">
-        Rendered from one shared source (<code>v3/web/useful_blocks.py</code>) on every page that shows it,
-        so the copies cannot drift. Statuses are measured, not aspirational.
-      </p>
-      <div style="display:flex;gap:22px;flex-wrap:wrap">
-        <div style="flex:1;min-width:250px"><div style="font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#00E676;margin-bottom:6px">Proven (verifiable today)</div><ul style="list-style:none;padding:0"><li style="margin:5px 0;color:#A0AEC0;font-size:12.5px;line-height:1.55"><span style="color:#00E676;font-weight:700">✓</span> Replay checks the core expected tables and bundled ledger consistency; external provenance requires a separately acquired ledger</li><li style="margin:5px 0;color:#A0AEC0;font-size:12.5px;line-height:1.55"><span style="color:#00E676;font-weight:700">✓</span> Ledger anchored daily — sha-256 daily roots committed to a public git repository before pages update</li><li style="margin:5px 0;color:#A0AEC0;font-size:12.5px;line-height:1.55"><span style="color:#00E676;font-weight:700">✓</span> Evidence traces to filings — every accepted event carries a source URL, accession number, and verified excerpt</li><li style="margin:5px 0;color:#A0AEC0;font-size:12.5px;line-height:1.55"><span style="color:#00E676;font-weight:700">✓</span> Coverage measured — SEC-filer weight per lens is stated as measured, never rounded up</li><li style="margin:5px 0;color:#A0AEC0;font-size:12.5px;line-height:1.55"><span style="color:#00E676;font-weight:700">✓</span> Snapshots are point-in-time — daily as-of writes, zero retroactive edits (outage window disclosed, not repaired)</li><li style="margin:5px 0;color:#A0AEC0;font-size:12.5px;line-height:1.55"><span style="color:#00E676;font-weight:700">✓</span> Evidence-tier names are never scored — enforced by positive gating and a standing negative check</li></ul></div>
-        <div style="flex:1;min-width:250px"><div style="font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#FF3366;margin-bottom:6px">Not proven</div><ul style="list-style:none;padding:0"><li style="margin:5px 0;color:#A0AEC0;font-size:12.5px;line-height:1.55"><span style="color:#FF3366;font-weight:700">✗</span> Forward alpha — no spread, IC, or alpha significant at 5% with adequate power</li><li style="margin:5px 0;color:#A0AEC0;font-size:12.5px;line-height:1.55"><span style="color:#FF3366;font-weight:700">✗</span> C6 risk-gate sign — rareness confirmed OOS 2026-07-06 (22% fire rate, n=9 held-out); sign confirmation pending (elevated arm n=2; accrual live from 2026-07-16)</li><li style="margin:5px 0;color:#A0AEC0;font-size:12.5px;line-height:1.55"><span style="color:#FF3366;font-weight:700">✗</span> Peer-model CAR lead — event-study lead over peer models is not established; live-era sample remains small</li></ul></div>
-        <div style="flex:1;min-width:250px"><div style="font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#FBA94B;margin-bottom:6px">Accruing</div><ul style="list-style:none;padding:0"><li style="margin:5px 0;color:#A0AEC0;font-size:12.5px;line-height:1.55"><span style="color:#FBA94B;font-weight:700">·</span> Forward out-of-sample record — one period per trading day, accruing daily</li><li style="margin:5px 0;color:#A0AEC0;font-size:12.5px;line-height:1.55"><span style="color:#FBA94B;font-weight:700">·</span> Matured CAR events — each accepted event matures into the event study after its forward window completes</li><li style="margin:5px 0;color:#A0AEC0;font-size:12.5px;line-height:1.55"><span style="color:#FBA94B;font-weight:700">·</span> C6 elevated arm — live Form-4 ingestion since 2026-07-16 restores the insider stream to production inputs</li><li style="margin:5px 0;color:#A0AEC0;font-size:12.5px;line-height:1.55"><span style="color:#FBA94B;font-weight:700">·</span> External replications — the replication log accrues as independent runs are reported</li></ul></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">For AI agents &amp; researchers</div>
-      <p style="font-size:13px;color:#A0AEC0;line-height:1.7">
-        YUCLAW is the open evidence layer underneath AI research tools. Start with
-        <a href="llms.txt" style="color:#00E676">llms.txt</a> and the machine-readable
-        <a href="evidence_index.json" style="color:#00E676">evidence_index.json</a>
-        (every page, packet, and protocol with stable URLs and data-through dates).
-        Packets carry derived statistics, event CSVs, engine run JSONs, and citation
-        snippets; <code>yuclaw replay-lab</code> re-computes the published statistics
-        from the public bundle. Derived data only — preserve the disclaimers when
-        quoting; nothing here is advice or a recommendation.
-      </p>
-    </div>
-
-    <!-- STATIC:workbench-card BEGIN -->
+    </section></details>
+  <details id="archived-guides" class="drawer old-workbench"><summary>Earlier versions and archived guides</summary><div class="legacy">
+  <p>These instructions apply to previous versions. For the current Financial AI release, use the <a href="#install">installation guide</a>.</p>
+  <!-- STATIC:guide-links BEGIN --><p style="font-size:12px;color:#A0AEC0;margin:10px 0 0"><a href="https://github.com/YuClawLab/yuclaw-brain/blob/v10.0.0/guides/v10/README.md">v10 English</a> · <a href="https://github.com/YuClawLab/yuclaw-brain/blob/v10.0.0/guides/v10/FR.md" lang="fr">v10 Français</a><br><a href="https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/guide/v9/GUIDE_EN.md">v9 English</a> · <a href="https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/guide/v9/GUIDE_FR.md">v9 Français</a><br>📖 User Guide / Guide utilisateur (v8 · 8.0.1): <a href="https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/guide/v8/YUCLAW-v8-User-Guide-EN.md">English</a> (<a href="guide/v8/YUCLAW-v8-User-Guide-EN.pdf">PDF</a>) · <a href="https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/guide/v8/YUCLAW-v8-User-Guide-FR.md">Français</a> (<a href="guide/v8/YUCLAW-v8-User-Guide-FR.pdf">PDF</a>) · <a href="https://github.com/YuClawLab/yuclaw-brain/blob/main/v8/workbench/resources/OPERATOR_GUIDE.md">📖 Workbench foundation guide (v8, English)</a> — install, workspaces, roles, the local workbench, the four modules, export and verification; the same text ships in the package (<code>yuclaw workbench guide</code>). · <a href="tour.html">5-minute command-line tour</a> · Earlier PDF guides — historical: written for the version 5 command line, 12 pages, not updated for v8: <a href="YUCLAW_User_Guide.pdf">English</a> · <a href="YUCLAW_Guide_Utilisateur_FR.pdf">Français</a></p><!-- STATIC:guide-links END -->
+  <!-- STATIC:workbench-card BEGIN -->
     <div class="card" id="workbench">
       <div class="card-title">Research briefs (v9), built on the local workbench (v8)</div>
       <p>Version 9 adds sentence inspection, brief composition, tracked edits and translations, imported provenance records, portable verification and operation counts. It does not include live model-generation or watermark-detection connectors.</p>
@@ -446,45 +501,16 @@ yuclaw workbench guide                                     # the full guide, fro
         <a href="evidence_scoreboard.html" style="color:#00E676">evidence scoreboard</a>, under its own as-of time.
       </p>
     </div><!-- STATIC:workbench-card END -->
+  </div></details>
+</section>
+<footer class="directory">
+  <div class="identity"><a href="index.html" aria-label="YuClaw home"><img src="yuclaw-human-trace-dark.png" alt="YuClaw" width="106" height="106" loading="lazy"></a><p>YUCLAW v10.0.0 · Built in Canada</p></div>
+  <div><h3>Research</h3><a href="explorer.html">Universe Explorer</a><a href="todays_evidence.html">Evidence changes</a><a href="weekly_note.html">Weekly note</a><a href="lane.html">YuClaw’s approach</a><a href="methodology/backfill.md">Backfill methodology</a></div>
+  <div><h3>Developers</h3><!-- STATIC:footer-guides BEGIN --><a href="#install">Installation guides</a><a href="#archived-guides">Earlier manuals</a><!-- STATIC:footer-guides END --><a href="tour.html">5-minute tour</a><a href="evidencebench.html">EvidenceBench</a><a href="https://github.com/YuClawLab/yuclaw-brain">Financial AI on GitHub</a><a href="https://pypi.org/project/yuclaw/10.0.0/">PyPI package</a><a href="https://github.com/YuClawLab">YuClawLab</a></div>
+  <div><h3>Security</h3><a href="security.html#guard">Resident Guard AJ 6</a><a href="security.html#pqc">YuClaw PQC AJ 4</a><a href="https://github.com/YuClawLab/yuclaw-pqc">PQC on GitHub</a></div>
+</footer>
+<div class="legal"><span>Financial AI · Apache-2.0 Licensed</span><a href="https://github.com/YuClawLab/yuclaw-brain/blob/main/DISCLAIMER.md">Full disclaimer</a><a href="index.html">Back to top ↑</a></div>
 
-    <div class="card">
-      <div class="card-title">Install + try it</div>
-      <p style="font-size:14px;margin-bottom:12px">Install or upgrade YUCLAW from
-        <a href="https://pypi.org/project/yuclaw/10.0.0/" style="color:#00E676">PyPI</a> in a fresh Python 3.12 environment.
-        For a verified wheel and checksums, see the <a href="https://github.com/YuClawLab/yuclaw-brain/releases/tag/v10.0.0" style="color:#00E676">GitHub release</a>
-        and <a href="https://github.com/YuClawLab/yuclaw-brain/blob/v10.0.0/guides/v10/README.md" style="color:#00E676">installation guide</a>.</p>
-      <pre style="background:#0B0E14;padding:14px;border-radius:8px;border:1px solid #1E232D;
-                  font-family:JetBrains Mono,monospace;font-size:13px;color:#E2E8F0;overflow-x:auto">
-python -m pip install --upgrade yuclaw
-yuclaw demo                         # 3-minute guided "Why AMD?" journey
-yuclaw why AMD --as-of 2026-05-20   # bundled offline signal
-yuclaw verify AMD --date 2026-05-20 # check the ledger record
-# all tickers/dates: connect the local backend — see README</pre>
-      <p style="font-size:12px;color:#718096;margin-top:10px">
-        SDK + REST API + MCP server documented at
-        <a href="https://github.com/YuClawLab/yuclaw-brain" style="color:#00E676">github.com/YuClawLab/yuclaw-brain</a>.
-        REST API terms at <a href="API_TERMS.md" style="color:#00E676">/API_TERMS.md</a>.
-      </p>
-    </div>
-
-    <div class="footer">
-      YUCLAW v10.0.0 · <a href="https://github.com/YuClawLab">YuClawLab</a> ·
-      <a href="https://github.com/YuClawLab/yuclaw-brain/blob/main/DISCLAIMER.md">Full Disclaimer</a> ·
-      <a href="tour.html">🚀 5-minute tour</a> ·
-      <a href="for_ai_builders.html">🤖 For AI builders</a> ·
-      <a href="evidencebench.html">📐 EvidenceBench</a> ·
-      <!-- STATIC:footer-guides BEGIN --><a href="https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/guide/v8/YUCLAW-v8-User-Guide-EN.md">📖 User Guide (v8, EN)</a> ·
-      <a href="https://github.com/YuClawLab/yuclaw-brain/blob/main/docs/guide/v8/YUCLAW-v8-User-Guide-FR.md">Guide utilisateur (v8, FR)</a> ·
-      <a href="https://github.com/YuClawLab/yuclaw-brain/blob/main/v8/workbench/resources/OPERATOR_GUIDE.md">📖 Workbench foundation guide (v8)</a> ·
-      <a href="YUCLAW_User_Guide.pdf">Earlier PDF guide (version 5 era, historical)</a> ·
-      <a href="YUCLAW_Guide_Utilisateur_FR.pdf">Guide PDF antérieur (version 5, historique)</a> ·<!-- STATIC:footer-guides END -->
-      <a href="methodology/backfill.md">Methodology</a> ·
-      <a href="replication.html">Replication</a> ·
-      <a href="todays_evidence.html">Today's Evidence Changes</a> ·
-      <a href="lane.html">YUCLAW's Lane</a> ·
-      <a href="weekly_note.html">Weekly Note</a> ·
-      Apache-2.0 Licensed
-    </div>
     <div class="ftr-stamp" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#718096;margin:18px 0 0;line-height:1.6">Data through 2026-12-25; generated at 2026-12-26 00:01 UTC.</div>
 <footer class="buildinfo" style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#4A5568;margin:18px 0 6px">build 2026-12-26 00:01 UTC · daily evidence block root 2a7517e4f27b (block 2026-12-25)</footer><script data-public-freshness-deadline="1798509600000">(function(){function check(){if(Date.now()<=1798509600000||document.getElementById("public-update-overdue"))return;var n=document.createElement("div");n.id="public-update-overdue";n.setAttribute("role","status");n.style.cssText="padding:14px 20px;background:#fff3cd;color:#493600;border-bottom:2px solid #b8860b;font:16px/1.5 sans-serif";n.textContent="Scheduled website update overdue. This page is a saved snapshot. Check its displayed data dates before using it.";document.body.prepend(n);}check();setInterval(check,60000);})();</script>
   </div>
