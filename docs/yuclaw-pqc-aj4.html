@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>YuClaw PQC AJ 4 | Post-quantum signatures for AI workflows</title>
+<meta name="description" content="Calgary-led YuClaw PQC AJ 4 lets developers test whether an invoice changed after signing and whether an approval can be reused for a different job.">
+<link rel="canonical" href="https://yuclaw.ca/yuclaw-pqc-aj4.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yuclaw.ca/yuclaw-pqc-aj4.html">
+<meta property="og:title" content="YuClaw releases post-quantum signature tools for AI workflows">
+<meta property="og:description" content="Calgary-led YuClaw PQC AJ 4 lets developers test whether an invoice changed after signing and whether an approval can be reused for a different job.">
+<meta property="og:image" content="https://yuclaw.ca/yuclaw-pqc-aj4.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="YuClaw PQC AJ 4 invoice example. CAD 200 verifies. CAD 250 fails with the same signature.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "YuClaw releases post-quantum signature tools for AI workflows", "author": {"@type": "Organization", "name": "YuClaw", "url": "https://yuclaw.ca/"}, "publisher": {"@type": "Organization", "name": "YuClaw", "url": "https://yuclaw.ca/"}, "datePublished": "2026-12-28", "mainEntityOfPage": "https://yuclaw.ca/yuclaw-pqc-aj4.html", "description": "Calgary-led YuClaw PQC AJ 4 lets developers test whether an invoice changed after signing and whether an approval can be reused for a different job.", "inLanguage": "en-CA", "image": "https://yuclaw.ca/yuclaw-pqc-aj4.png", "about": {"@type": "SoftwareSourceCode", "name": "YuClaw PQC AJ 4", "codeRepository": "https://github.com/YuClawLab/yuclaw-pqc", "programmingLanguage": ["Rust", "Go"], "license": "https://www.mozilla.org/MPL/2.0/"}}</script>
+<style>
+:root {
+  --yc-width:min(90%,1180px);
+  --yc-type:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --yc-edge:#25313d;
+  --yc-ink:#f2f6fa;
+  --yc-mint:#57eeb1;
+  --yc-base:#0b1017;
+  scrollbar-gutter:stable;
+}
+@media(max-width:620px){:root{--yc-width:calc(100% - 32px)}}
+html body{margin:0;padding:0;background:var(--yc-base);text-size-adjust:100%;-webkit-text-size-adjust:100%}
+body .container:has(.yc-top),body .shell:has(.yc-top),body header .yc-inner,
+body:has(.yc-top) main.shell,body:has(.yc-top) .shell{
+  width:var(--yc-width);max-width:none;padding-inline:0;margin-inline:auto;box-sizing:border-box
+}
+body .container:has(.yc-top),body .shell:has(.yc-top){padding-top:0}
+body .container:has(.yc-top){font-family:var(--yc-type);padding-bottom:32px;line-height:1.6}
+body .site-hdr,body .yc-top,body .yc-menu{
+  position:relative;isolation:isolate;margin:0;padding:0;text-align:left;letter-spacing:normal;
+  color:#c9d5e3;font:550 14px/1.4 var(--yc-type);text-transform:none
+}
+body .site-hdr{z-index:15;margin-bottom:22px}
+body .yc-top,body .yc-menu{border-bottom:1px solid var(--yc-edge);z-index:10}
+body .yc-top *,body .yc-menu *{box-sizing:border-box}
+body .yc-top .yc-inner{
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);height:74px;
+  align-items:center;margin:0;padding:0;gap:12px
+}
+body header .yc-top .yc-inner{margin-inline:auto}
+body .yc-top a,body .yc-menu a,body .yc-menu summary{
+  text-decoration:none;letter-spacing:normal;white-space:nowrap;color:inherit;
+  border:none;background:none;box-shadow:none;cursor:pointer;font:inherit;text-transform:none
+}
+body .yc-top a{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+body .yc-top .yc-word{justify-self:start;gap:0;font:900 22px/1 var(--yc-type);letter-spacing:-.055em;color:white}
+.yc-word b{font:inherit;letter-spacing:inherit;color:#18e78b}
+.yc-word .yc-symbol{width:36px;height:36px;flex:none;display:block;background:#f5faf8;border-radius:10px;margin-right:10px}
+.yc-word .yc-ver{font:550 11px/1 ui-monospace,monospace;letter-spacing:0;padding:5px 7px;margin-left:12px;border-radius:5px;background:#121c28;color:#b5c5d7;border:1px solid #324052}
+body .yc-top svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.yc-top .yc-switch{display:grid;grid-template-columns:122px 154px 128px;gap:clamp(12px,2vw,32px);align-self:stretch}
+body .yc-top .yc-switch a{color:#b9c7d8;position:relative;font-weight:640;transition:color .16s}
+body .yc-top .yc-switch a[aria-current],body .yc-top .yc-switch a:hover,body .yc-top .yc-end a:hover{color:var(--yc-mint)}
+body .yc-top .yc-switch a:last-child:is([aria-current],:hover){color:#abc3ff}
+.yc-top .yc-switch a[aria-current]:after{content:"";position:absolute;bottom:-1px;inset-inline:4px;height:2px;background:currentColor;box-shadow:0 -4px 18px currentColor}
+.yc-top .yc-end{justify-self:end;display:flex}
+body .yc-top .yc-end a{min-height:42px;font-size:13px;font-weight:600}
+body .yc-top a:focus-visible,body .yc-menu :is(a,summary):focus-visible,body .container :is(button,input,select):focus-visible{outline:2px solid #ffe09b;outline-offset:3px}
+@media(max-width:985px){
+ .yc-top .yc-switch{grid-template-columns:108px 134px 110px;gap:9px}
+ body .yc-top .yc-switch a{font-size:13px}
+ body .yc-top .yc-word{font-size:20px}
+ .yc-word .yc-symbol{margin-right:8px;width:32px;height:32px}
+ .yc-word .yc-ver{margin-left:8px;font-size:10px}
+}
+@media(max-width:875px){
+ body .yc-top .yc-inner{grid-template-columns:1fr auto;grid-template-rows:55px 44px;gap:0;height:99px}
+ .yc-top .yc-switch{grid-column:1/-1;grid-row:2;grid-template-columns:1fr 1.18fr 1fr;gap:0;width:min(100%,540px);justify-self:center}
+ body .yc-menu{font-size:12px;gap:13px}
+ body .container .bar:has(#ftk){grid-template-columns:1fr 1fr}
+ body .container .bar #reset{grid-column:1/-1}
+ html:has(header .yc-top){scroll-padding-top:100px}
+}
+@media(max-width:735px){
+ body .yc-menu{display:grid;grid-template-columns:repeat(3,1fr);height:auto;gap:0;padding:4px 0}
+ body .yc-menu details:last-child{margin:0}
+ body .yc-menu .yc-panel{left:0;right:0;width:100%;max-height:52vh}
+ body .yc-menu>a,body .yc-menu details summary{min-height:38px}
+ body .container .bar .flt{min-width:0}
+ body .site-hdr .yc-note{font-size:14px}
+ body .container>.yc-menu{margin-bottom:18px}
+ body .container .table-wrap:has(button.sort) tr>:first-child{position:sticky;left:0;background:#131e2b;z-index:2;box-shadow:1px 0 #314051}
+ body .container .table-wrap:has(button.sort) thead tr>:first-child{z-index:4}
+}
+@media(max-width:480px){
+ body .yc-top .yc-switch svg{display:none}
+ .yc-word .yc-symbol{width:30px;height:30px;border-radius:8px;margin-right:7px}
+ body .yc-top .yc-switch a{font-size:12px}
+ body .yc-top .yc-end a{font-size:12px;gap:5px}
+ body .yc-menu{grid-template-columns:1fr 1fr}
+}
+@media(max-width:370px){
+ body .yc-top .yc-word{font-size:17px}
+ .yc-word .yc-ver{font-size:9px;padding:4px;margin-left:6px}
+ body .yc-top .yc-switch a{font-size:11px}
+ body .yc-top .yc-end a{font-size:11px}
+ body .yc-top .yc-end a svg{width:14px;height:14px}
+}
+@media print{body .yc-top,body .yc-menu{display:none}}
+
+
+*{box-sizing:border-box}
+body{font:400 17px/1.66 var(--yc-type);color:#c8d5e7}
+a{color:#abc4ff;text-underline-offset:4px}
+a:hover{color:white}
+a:focus-visible{outline:2px solid #ffdb89;outline-offset:5px}
+header{background:#0b1017}
+article{background:radial-gradient(ellipse at 82% 18%,#19284d66,transparent 48%)}
+.frame{width:var(--yc-width);margin:auto}
+.hero{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:5%;padding-block:clamp(36px,5vw,76px);border-bottom:1px solid #344059}
+.label,time,.id{font:600 12px/1.55 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em}
+.label{color:#abc4ff}
+time{color:#bbc8da}
+.meta{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+h1,h2{color:#f3f7ff;letter-spacing:-.044em;line-height:1.075;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,4.4vw,61px);margin:22px 0}
+h1 em{white-space:nowrap;color:#abc3ff;font-style:normal}
+.intro{margin:0;font-size:clamp(17px,1.55vw,21px);line-height:1.53}
+.links{display:flex;gap:12px 23px;align-items:center;flex-wrap:wrap;margin-top:27px;font-size:15px;font-weight:650}
+.primary{background:#b2c8ff;color:#0b162d;text-decoration:none;padding:11px 19px;border-radius:8px}
+.primary:hover{background:#d9e5ff;color:#0b162d}
+figure{margin:0}
+.ticket{background:linear-gradient(125deg,#1c2944,#0f1625);border:1px solid #425675;border-radius:18px;padding:clamp(18px,2.3vw,35px);box-shadow:0 22px 60px #03071466}
+.topline,.amount{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.topline{color:#bacffb;border-bottom:1px solid #465573;padding-bottom:20px}
+.rows{padding:21px 0}
+.rows+.rows{border-top:1px dashed #455472;padding-bottom:0}
+.id{color:#b6c6df;font-size:11px}
+.amount{margin-top:6px}
+.amount strong{font-size:clamp(24px,2.65vw,36px);letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:white;line-height:1.3}
+.amount b{color:#6df4c1;font-size:15px}
+.rows:last-child b,.amount mark{color:#ffb699;background:none}
+figcaption{margin-top:15px;font-size:14px;color:#b3c1db;text-align:center}
+.notes{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(245px,1fr);gap:8%;padding-block:46px 55px}
+h2{font-size:clamp(25px,2.3vw,31px);line-height:1.19}
+p{margin:15px 0 0}
+p+h2{margin-top:34px}
+aside{border-left:1px solid #344059;padding-left:clamp(20px,3vw,40px);font-size:15px}
+aside h2{font-size:22px}
+aside a+h2{margin-top:34px}aside a{display:block;margin-top:16px;font-weight:600}
+footer{border-top:1px solid #344059;padding-block:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;color:#b3c4d7;font-size:14px}
+@media(max-width:820px){.hero,.notes{grid-template-columns:1fr;gap:30px}.hero{padding-block:32px}.notes{padding-block:32px}aside{border-left:0;border-top:1px solid #344059;padding:26px 0 0}.amount strong{font-size:30px}}
+@media(max-width:420px){.amount strong{font-size:23px}.amount b{font-size:13px}.label,time{font-size:11px}.meta{column-gap:12px}h1{font-size:34px}.links{font-size:14px;gap:12px}.primary{padding-inline:13px}}
+@media print{body,article,.ticket{background:white!important;box-shadow:none}body *{color:black!important}header,.links{display:none}.frame{width:100%}.hero,.notes{padding-block:16px}h1{font-size:32px}body,.intro{font-size:13px}}
+</style></head>
+<body>
+<header><div class="yc-top"><div class="yc-inner">
+<a class="yc-word" href="index.html" aria-label="YuClaw home"><img class="yc-symbol" fetchpriority="high" decoding="sync" src="yuclaw-human-trace-symbol-transparent.png" alt="" width="36" height="36">YU<b>CLAW</b><span class="yc-ver">v11.0.0</span></a>
+<div role="navigation" aria-label="Products" class="yc-switch">
+<a href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M6 15l5-6 4 3 6-8M16 4h5v5"/></svg>Financial AI</a>
+<a href="security.html#guard"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2q5 3 9 3v6q0 7-9 11-9-4-9-11V5q4 0 9-3Z"/><path d="m8 12 3 3 5-6"/></svg>Resident Guard</a>
+<a href="security.html#pqc" aria-current="location"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="11" ry="4.8" transform="rotate(-45 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4.8" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="1"/></svg>YuClaw PQC</a>
+</div>
+<div class="yc-end"><a href="https://github.com/YuClawLab/yuclaw-pqc" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.4.7-4.1-1.4-4.1-1.4-.55-1.39-1.34-1.76-1.34-1.76-1.1-.75.08-.74.08-.74 1.21.09 1.85 1.25 1.85 1.25 1.07 1.84 2.8 1.3 3.5 1 .1-.79.42-1.3.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.39 1.24-3.23-.13-.31-.54-1.53.12-3.19 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.19a4.64 4.64 0 0 1 1.24 3.23c0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.18c0 .32.22.7.82.58A12 12 0 0 0 12 .3Z"/></svg>PQC GitHub <span aria-hidden="true">↗</span></a></div>
+</div></div></header>
+<main>
+<article>
+<div class="frame hero">
+<div>
+<div class="meta"><span class="label">Release &nbsp;/&nbsp; YuClaw PQC AJ 4</span><time datetime="2026-12-28">28 Dec 2026</time></div>
+<h1>YuClaw releases <em>post-quantum</em> signature tools for AI workflows</h1>
+<p class="intro">Calgary, Alberta — YuClaw has released YuClaw PQC AJ 4, a Canadian-led open-source toolkit. It lets developers check whether an instruction changed after signing and whether an approval belongs to the job an AI agent is about to run.</p>
+<div class="links"><a class="primary" href="security.html#pqc">See the example →</a><a href="https://github.com/YuClawLab/yuclaw-pqc">Source on GitHub ↗</a></div>
+</div>
+<figure>
+<div class="ticket">
+<div class="topline"><span class="label">Invoice</span><span class="label">DEMO-42</span></div>
+<div class="rows"><div class="id">Signed amount</div><div class="amount"><strong>CAD 200.00</strong><b>✓ Verified</b></div></div>
+<div class="rows"><div class="id">Edited amount</div><div class="amount"><strong>CAD 2<mark>5</mark>0.00</strong><b>× Rejected</b></div></div>
+</div>
+<figcaption>One digit changed. Same signature and public key.<br>Results from the fictional invoice test.</figcaption>
+</figure>
+</div>
+<div class="frame notes">
+<div>
+<h2>What happens if an invoice changes?</h2>
+<p>A supplier signs a CAD 200 invoice. Imagine an automated accounts payable system receives it with the amount changed to CAD 250. In the <a href="https://github.com/YuClawLab/yuclaw-pqc/blob/f6ed95cbb808e557babd3a8399e64427cbc8e47c/integration/src/main.rs">Rust example</a>, the original passes verification and the edited version fails. A payment system could use that result to pause processing for review.</p>
+<p>The check covers the exact data the supplier signed. If the supplier signed an incorrect amount in the first place, the signature can still verify.</p>
+<h2>What if an AI agent retries a task?</h2>
+<p>A valid signature alone cannot tell an application whether an approval is still usable. In a separate test, the application accepts an approval for the original job. When a new job presents that same approval, the application rejects it. </p>
+<h2>What can developers evaluate?</h2>
+<p>The Rust library supports ML-DSA-44, 65 and 87, the three post-quantum signature options in <a href="https://csrc.nist.gov/pubs/fips/204/final">NIST FIPS 204</a>. An optional Go module lets teams test hybrid key exchange over TLS 1.3 between services.</p>
+</div>
+<aside>
+<h2>Run both checks</h2>
+<p>Follow the local setup instructions with Git and Rust 1.87 or later. Look for two PASS lines, one for the invoice and one for the approval.</p>
+<a href="https://github.com/YuClawLab/yuclaw-pqc#run-locally">Run the Rust example ↗</a>
+<a href="https://github.com/YuClawLab/yuclaw-pqc/tree/main/transport">Explore the Go module ↗</a>
+<a href="https://github.com/YuClawLab/yuclaw-pqc/blob/main/LICENSE">Read the MPL-2.0 licence ↗</a>
+<h2>Review the release</h2>
+<p>AJ 4 is for evaluation with fictional data and disposable keys. It has no independent security audit, FIPS 140-3 validation or government approval.</p>
+<p>Tell us which check you ran and what you observed. Keep sensitive details out of public issues.</p>
+<a href="https://github.com/YuClawLab/yuclaw-pqc/issues">Share public feedback ↗</a>
+<a href="https://github.com/YuClawLab/yuclaw-pqc/blob/main/SECURITY.md">Security reporting guidance ↗</a>
+</aside>
+</div>
+</article>
+</main>
+<footer class="frame"><span>YuClaw &nbsp; / &nbsp; Calgary, Alberta, Canada</span><a href="security.html#pqc">YuClaw PQC AJ 4 →</a></footer>
+</body></html>
