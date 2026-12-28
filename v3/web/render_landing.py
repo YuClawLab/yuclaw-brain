@@ -128,7 +128,7 @@ def _row_html(r: dict[str, Any], ecs: dict | None = None) -> str:
 
 def render(rows: list[dict[str, Any]], as_of: datetime | None) -> str:
     from v3.web.useful_blocks import (VERSION, build_footer, freshness_strip,
-                                      site_header_html, status_block_html,
+                                      status_block_html,
                                       use_in_research_html, workbench_card_html, footer_guide_links_html)
     rebuilt = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     as_of_str = as_of.strftime("%Y-%m-%d %H:%M UTC") if as_of else "no signals yet"
@@ -258,23 +258,96 @@ def render(rows: list[dict[str, Any]], as_of: datetime | None) -> str:
     .footer a{{color:#00E676;text-decoration:none}}
     code{{background:#1E232D;padding:2px 6px;border-radius:4px;color:#00E676;font-family:JetBrains Mono,monospace;font-size:12px}}
     @media(max-width:640px){{.bullets{{grid-template-columns:1fr}}.hero-min h1{{font-size:24px}}}}
-  </style>
+  .yc-top,.yc-top *{{box-sizing:border-box}}
+.yc-top{{position:relative;z-index:10;background:#0b1017;color:#d2dbe5;border-bottom:1px solid #25313d;font:550 14px/1.4 Inter,system-ui,sans-serif;letter-spacing:-.015em}}
+.yc-top .yc-inner{{width:min(90%,1180px);margin:auto;min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:14px}}
+.yc-top a{{color:inherit;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;gap:8px;white-space:nowrap}}
+.yc-top .yc-word{{color:white;font-size:22px;font-weight:880;letter-spacing:-.055em;gap:0}}
+.yc-top .yc-word b{{font-weight:inherit;color:#18e78b}}
+.yc-ver{{font:500 11px/1.45 ui-monospace,monospace;margin-left:13px;color:#a4b1c2;border:1px solid #34404e;border-radius:5px;padding:3px 7px;letter-spacing:.01em}}
+.yc-switch{{display:flex;align-self:stretch;gap:clamp(19px,3vw,47px)}}
+.yc-top .yc-switch a{{position:relative;color:#b0becf;font-weight:560;padding:0 2px}}
+.yc-top svg{{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}}
+.yc-top .yc-switch a[aria-current],.yc-top a:hover{{color:#55edb1}}
+.yc-top .yc-switch a[aria-current]:after{{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:currentColor}}
+.yc-top .yc-end{{display:flex;justify-content:flex-end;min-width:140px}}
+.yc-end a{{padding:9px 0 9px 12px;font-size:13px}}
+.yc-top a:focus-visible,.yc-menu summary:focus-visible,.yc-menu a:focus-visible{{outline:2px solid #ffe09b;outline-offset:3px}}
+@media(max-width:890px){{.yc-top .yc-end{{min-width:auto}}.yc-switch{{gap:20px}}.yc-top .yc-inner{{width:93%}}.yc-top .yc-word{{font-size:20px}}.yc-top .yc-switch a{{font-size:13px}}}}
+@media(max-width:745px){{.yc-top .yc-inner{{width:90%;flex-wrap:wrap;min-height:0;gap:0;padding-top:9px}}.yc-switch{{order:3;justify-content:space-between;width:100%;height:45px;gap:4px}}.yc-top .yc-switch a{{font-size:13px;padding:0}}.yc-top .yc-switch svg{{display:none}}.yc-top .yc-word{{font-size:19px}}.yc-ver{{font-size:10px;margin-left:8px}}.yc-end a{{font-size:12px}}}}
+@media(max-width:365px){{.yc-top .yc-switch a{{font-size:11.5px}}}}
+.yc-top .yc-switch a:last-child[aria-current]{{color:#abc3ff}}
+.yc-top .yc-switch a[aria-current]{{font-weight:700}}
+@media(max-width:745px){{.yc-top .yc-inner{{padding-top:4px}}.yc-end a{{min-height:44px}}.yc-top .yc-switch a{{min-height:44px}}}}
+body{{background:#0b1017;color:#dfebf1;font-family:Inter,system-ui,sans-serif}}.container{{max-width:none;width:min(90%,1180px);margin:auto;padding:0 0 28px}}.container .yc-top{{width:100%;background:transparent}}.container .yc-inner{{width:100%}}
+.yc-menu{{display:flex;align-items:center;gap:clamp(15px,2.5vw,36px);position:relative;margin:0 0 26px;padding:14px 0;border-bottom:1px solid #1e2935;font-size:13px;color:#b8c5d4;line-height:1.45;z-index:6}}
+.yc-menu a,.yc-menu summary{{color:inherit;text-decoration:none;white-space:nowrap;cursor:pointer}}.yc-menu a:hover,.yc-menu summary:hover,.yc-menu details[open] summary{{color:#50edaf}}
+.yc-menu summary{{list-style:none;display:flex;align-items:center;gap:8px}}.yc-menu summary::-webkit-details-marker{{display:none}}.yc-menu summary:after{{content:"";width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-1px) rotate(45deg)}}
+.yc-menu details:last-child{{margin-left:auto}}.yc-panel{{position:absolute;top:calc(100% - 6px);padding:8px;background:#17212e;border:1px solid #354153;border-radius:11px;box-shadow:0 12px 32px #0008;min-width:175px}}
+.yc-menu details:last-child .yc-panel{{right:0}}.yc-panel a{{display:block;padding:10px;border-radius:6px}}.yc-panel a:hover{{background:#1f3041}}
+.hero-min{{display:grid;grid-template-columns:1.36fr 1fr;gap:4%;align-items:center;background:radial-gradient(ellipse at 90% 57%,#103d36aa,transparent 59%),linear-gradient(125deg,#101b25,#101722);border:1px solid #283644;position:relative;isolation:isolate;padding:clamp(25px,3.4vw,48px);overflow:hidden;border-radius:18px}}
+.hero-min:before{{content:"";position:absolute;inset:0;background-image:linear-gradient(#92ffdb08 1px,transparent 1px),linear-gradient(90deg,#92ffdb08 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(90deg,transparent 35%,black);z-index:-1}}
+.hero-min .yc-lead{{font-size:clamp(38px,4.3vw,62px);font-weight:730;line-height:1.03;letter-spacing:-.057em;margin:0 0 18px}}.yc-lead span{{color:#50edaf}}
+.yc-deck{{font-size:clamp(16px,1.35vw,18px);line-height:1.55;max-width:510px;color:#d4dfeb;letter-spacing:-.015em}}
+.hero-min .tagline{{font-size:13px;line-height:1.55;color:#a9bacb;margin-top:12px;max-width:510px}}
+.hero-links{{gap:12px 21px;margin:24px 0 19px}}.hero-links .download{{background:#44efab;padding:12px 17px;font-size:14px;border-radius:8px}}.hero-links a{{font-weight:600;text-decoration:none;color:#dfebf5}}.hero-min .features{{color:#9bb1c0;font-size:11px;letter-spacing:0;line-height:1.7}}
+.yc-trace{{position:relative;display:block;background:linear-gradient(150deg,#142631fa,#0b171ff2);border:1px solid #3a625e;border-radius:14px;padding:clamp(18px,2vw,29px);color:white;text-decoration:none;box-shadow:0 18px 45px #03091050;transition:transform .2s,border-color .2s}}
+.yc-trace:hover{{transform:translateY(-3px);border-color:#45dcab}}
+.yc-trace small{{display:flex;align-items:center;justify-content:space-between;font:600 11px ui-monospace,monospace;letter-spacing:.1em;color:#71e4c5;text-transform:uppercase}}
+.yc-trace h2{{font-size:22px;letter-spacing:-.035em;margin:17px 0 1px}}.yc-trace .period{{font-size:13px;color:#aebdd0}}
+.yc-trace .fact{{padding:12px 0;display:flex;justify-content:space-between;gap:14px;border-top:1px solid #29404c;font-size:13px;color:#b5c7d4}}
+.yc-trace .fact b{{font-weight:570;color:#f4f6f9;text-align:right}}.yc-trace .fact:last-of-type b{{color:#ffd08f}}.yc-trace .trace-go{{display:block;margin-top:12px;font-weight:620;font-size:14px;color:#55efb4}}
+.yc-trace .note{{font-size:13px;line-height:1.5;color:#c5d1d8;margin:2px 0 15px}}.yc-trace .period{{padding-bottom:16px}}
+.disclaimer-line{{background:transparent;border-left:0;padding:1px 0;margin-bottom:23px}}.mv-strip{{border-radius:14px;background:#111a25;padding:22px 26px;gap:30px}}.mv-strip ul{{font-size:13px}}.mv-strip li{{margin-top:5px}}.mv-k{{color:#55edb1}}
+@media(max-width:940px){{.yc-menu{{font-size:12px;gap:16px}}.hero-min{{grid-template-columns:1.15fr 1fr;gap:24px}}.yc-trace .fact{{font-size:12px}}.yc-trace .fact b{{max-width:53%}}}}
+@media(max-width:790px){{.hero-min{{display:block}}.yc-trace{{margin-top:24px}}.yc-trace h2{{font-size:20px}}.yc-menu{{flex-wrap:wrap;gap:12px 20px;margin-bottom:18px}}.yc-menu details:last-child{{margin-left:0}}.yc-menu .yc-panel{{left:0;right:auto;width:100%;max-height:55vh;overflow:auto}}.yc-menu .yc-panel a{{white-space:normal}}.mv-strip{{padding:18px;gap:14px}}.mv-strip>div,.bullets>div{{min-width:0;flex-basis:100%}}.hero-links{{gap:12px 16px}}.hero-links a{{font-size:12px}}.yc-deck{{font-size:16px}}.hero-min{{padding:23px 20px}}.yc-lead{{overflow-wrap:normal}}.yc-menu{{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px 6px}}.yc-menu details:last-child{{justify-self:start}}}}
+@media(max-width:410px){{.yc-menu{{font-size:11.5px;grid-template-columns:repeat(2,auto);justify-content:start;gap:11px 23px}}.hero-min .yc-lead{{font-size:clamp(30px,9vw,38px)}}}}
+@media(prefers-reduced-motion:reduce){{.yc-trace:hover{{transform:none}}}}
+@media(max-width:470px){{.yc-menu{{grid-template-columns:1fr 1fr;justify-content:stretch;gap:0;margin:0 0 14px;padding:6px 0}}.yc-menu>*,.yc-menu summary{{display:flex;align-items:center;min-height:37px;font-size:12px}}.yc-menu details{{display:block}}.yc-menu summary:after{{margin-right:4px}}}}
+.yc-trace .fact b{{font-size:12px}}.yc-trace .fact:last-of-type b{{color:#ffd08f}}
+</style>
 </head>
 <body>
   <div class="container">
-    {site_header_html(active="index.html")}
-
-    <div class="hero-min">
-      <h1>Evidence-First Financial AI</h1>
-      <p class="tagline">Accepted filing events link to SEC sources. Composite classifications also use market inputs; some names have no direct filing evidence in our corpus.</p>
-      <div class="features">AI Protection <span>·</span> Agent Research API <span>·</span> MCP <span>·</span> LangChain/LlamaIndex</div>
-      <p class="hero-links">
-        <a class="download" href="https://github.com/YuClawLab/yuclaw-brain/releases/tag/{VERSION}">Get YUCLAW {VERSION} on GitHub</a>
-        <a href="https://github.com/YuClawLab/yuclaw-brain/blob/{VERSION}/guides/v10/README.md">Installation guide</a>
-        <a href="https://github.com/YuClawLab/yuclaw-brain/blob/{VERSION}/guides/v10/FR.md" lang="fr">Guide en français</a>
-        <a href="#about">About YUCLAW</a>
-      </p>
-    </div>
+    <div class="yc-top"><div class="yc-inner">
+<a class="yc-word" href="index.html" aria-label="YuClaw home">YU<b>CLAW</b><span class="yc-ver">{VERSION}</span></a>
+<div role="navigation" aria-label="Products" class="yc-switch">
+<a href="index.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M6 15l5-6 4 3 6-8M16 4h5v5"/></svg>Financial AI</a>
+<a href="security.html#guard"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2q5 3 9 3v6q0 7-9 11-9-4-9-11V5q4 0 9-3Z"/><path d="m8 12 3 3 5-6"/></svg>Resident Guard</a>
+<a href="security.html#pqc"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="11" ry="4.8" transform="rotate(-45 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4.8" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="1"/></svg>YuClaw PQC</a>
+</div>
+<div class="yc-end"><a href="https://github.com/YuClawLab/yuclaw-brain" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.4.7-4.1-1.4-4.1-1.4-.55-1.39-1.34-1.76-1.34-1.76-1.1-.75.08-.74.08-.74 1.21.09 1.85 1.25 1.85 1.25 1.07 1.84 2.8 1.3 3.5 1 .1-.79.42-1.3.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.39 1.24-3.23-.13-.31-.54-1.53.12-3.19 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.19a4.64 4.64 0 0 1 1.24 3.23c0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.18c0 .32.22.7.82.58A12 12 0 0 0 12 .3Z"/></svg>GitHub <span aria-hidden="true">↗</span></a></div>
+</div></div>
+<div class="yc-menu" role="navigation" aria-label="Financial research">
+<a href="validation_lab.html">Validation Lab</a>
+<a href="explorer.html">Explorer</a>
+<details name="research"><summary>Evidence</summary><div class="yc-panel"><a href="etf_evidence.html">SMH Evidence Lens</a><a href="xlk_evidence.html">XLK Evidence Lens</a><a href="canada_resources.html">Canada Resources Evidence</a><a href="evidence_scoreboard.html">Evidence Scoreboard</a><a href="sectors.html">Sectors</a></div></details>
+<a href="validation.html">Forward Tracking</a>
+<a href="signal_review.html">Signal Review</a>
+<details name="research"><summary>Resources</summary><div class="yc-panel"><a href="methodology.html">Methodology</a><a href="https://github.com/YuClawLab/yuclaw-trust">Ledger</a><a href="https://pypi.org/project/yuclaw/">PyPI</a><a href="tour.html">5-minute tour</a><a href="#about">About YUCLAW</a></div></details>
+</div>
+<div class="hero-min">
+  <div>
+    <h1 class="yc-lead">Evidence-First<br><span>Financial AI</span></h1>
+    <p class="yc-deck">Trace a research claim to the original filing. See what the source supports before you rely on it.</p>
+    <p class="tagline">Accepted filing events link to SEC sources. Composite classifications also use market inputs. Some companies lack direct filing evidence in our collection.</p>
+    <p class="hero-links">
+      <a class="download" href="https://github.com/YuClawLab/yuclaw-brain/releases/tag/{VERSION}">Get {VERSION} on GitHub ↗</a>
+      <a href="https://github.com/YuClawLab/yuclaw-brain/blob/{VERSION}/guides/v10/README.md">Installation guide</a>
+      <a href="https://github.com/YuClawLab/yuclaw-brain/blob/{VERSION}/guides/v10/FR.md" lang="fr">Guide en français</a>
+    </p>
+    <div class="features">AI Protection · Agent Research API · MCP · LangChain/LlamaIndex</div>
+  </div>
+  <a class="yc-trace" href="trace_su.html">
+    <small>Filing review <span>SU · 6-K</span></small>
+    <h2>Suncor Energy</h2>
+    <p class="period">Q1 2026 results · SEC Form 6-K</p>
+    <div class="fact">Source<b>SEC · May 6, 2026</b></div>
+    <div class="fact">Earnings beat?<b>Insufficient evidence</b></div>
+    <p class="note">The filing reports profit, but the passage gives no estimate to compare it with. See why the claim is flagged.</p>
+    <span class="trace-go">Review the evidence &nbsp;→</span>
+  </a>
+</div>
 
     <div class="disclaimer-line">
       <strong>Disclaimer —</strong> Research &amp; education only. Not investment advice. Signal labels are research classifications, not buy/sell recommendations.
