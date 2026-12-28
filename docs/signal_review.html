@@ -85,6 +85,14 @@
 .yc-top .yc-inner{width:min(90%,1180px);margin:auto;min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .yc-top a{color:inherit;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;gap:8px;white-space:nowrap}
 .yc-top .yc-word{color:white;font-size:22px;font-weight:880;letter-spacing:-.055em;gap:0}
+@media(max-width:480px){
+ .container .crow{grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;margin:14px 0}
+ .container .crow .cname{grid-column:1;overflow-wrap:anywhere}
+ .container .crow .cval{grid-column:2;grid-row:1}
+ .container .crow .cbarwrap,.container .crow .cnote{grid-column:1/-1}
+ .container .grid,.container .tiers,.container .fornot,.container .recv{grid-template-columns:minmax(0,1fr)}
+ .container div[style*="flex:1;min-width:2"]{min-width:min(100%,240px)!important;overflow-wrap:anywhere}
+}
 .yc-top .yc-symbol{display:block;background:#f5faf8;border-radius:10px;width:36px;height:36px;margin-right:10px;flex-shrink:0}
 @media(max-width:745px){.yc-top .yc-symbol{width:30px;height:30px;border-radius:8px;margin-right:7px}}
 @media(max-width:380px){.yc-top .yc-brand .yc-ver,.yc-top .yc-word .yc-ver{font-size:9px;margin-left:5px;padding:2px 4px}.yc-top .yc-inner .yc-word{font-size:16px}.yc-top .yc-end a{padding-left:2px;font-size:11px}}
