@@ -1,34 +1,44 @@
 {
  "ticker": "HPE",
- "generated": "2026-12-26T00:01:24.767035+00:00",
- "label": "WEAKENING",
- "score": -0.0338,
+ "generated": "2026-12-29T00:02:35.651031+00:00",
+ "label": "WATCH",
+ "score": 0.1433,
  "threshold_band": {
-  "floor": -0.2,
-  "ceiling": 0.0
+  "floor": 0.0,
+  "ceiling": 0.2
  },
  "components": {
-  "c1": 0.302,
+  "c1": 1.0,
   "c2": 0.0,
-  "c3": -0.2698658,
+  "c3": 0.005788462,
   "c4": 0.6,
   "c5": 0.0,
   "c6": -0.46211717,
-  "c7": 0.027809555,
+  "c7": 0.26001915,
   "c8": 0.0,
   "c9": -0.33333334
  },
  "evidence_coverage": {
-  "ecs": 88,
-  "events_90d": 32,
-  "recency_days": 7.1,
+  "ecs": 94,
+  "events_90d": 33,
+  "recency_days": 0.1,
   "substrate_active": 1,
   "type_diversity": 3,
-  "as_of": "2026-12-26T00:01:14.332429+00:00",
-  "source_sha256": "570e1acaef438a479747f3ece2d72c96e0679e21d9090306c54ae73d4f3bb87f",
+  "as_of": "2026-12-29T00:02:25.064916+00:00",
+  "source_sha256": "3fc4f3379598c42605da451d3a14aa970039ca0970bf37337abdcddefb7f22b3",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "HPE",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-28",
+   "accession_number": "0001584883-26-000018",
+   "excerpt": "Karros Kirt P S 22185 shares @ $50.00 on 2026-12-23 ($1,109,250)",
+   "source_hash": "f6ec229306c9e6f8c9e28a21c8e5b5a34f5a9949aecfbfa4e73fd6ca74020419",
+   "available_as_of": "2026-12-28T14:13:19.984082-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "HPE",
    "evidence_type": "INSIDER_SELL",
@@ -595,20 +605,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.7065,
-  "reconstructed_score": -0.033769168362780225,
-  "stored_score": -0.0338,
+  "reconstructed_score": 0.14325527491913773,
+  "stored_score": 0.1433,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": 0.302,
+    "score": 1.0,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.15286624203821655,
-    "contribution": 0.0461656050955414,
+    "contribution": 0.15286624203821655,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -625,14 +635,14 @@
    },
    {
     "id": "c3",
-    "score": -0.2698658112145521,
+    "score": 0.0057884617406735095,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
     "effective_weight": 0.13588110403397027,
-    "contribution": -0.03666966436885634,
+    "contribution": 0.0007865425719811138,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -673,14 +683,14 @@
    },
    {
     "id": "c7",
-    "score": 0.027809554017612006,
+    "score": 0.2600191437673457,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
     "effective_weight": 0.14154281670205238,
-    "contribution": 0.003936242606880681,
+    "contribution": 0.03680384200528602,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -711,17 +721,17 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-26T17:01:25.112240-07:00",
-  "window_end_inclusive": "2026-12-25T17:01:25.112240-07:00",
-  "event_objects": 32,
-  "distinct_accessions": 20,
+  "window_start_exclusive": "2026-09-29T17:02:36.017291-07:00",
+  "window_end_inclusive": "2026-12-28T17:02:36.017291-07:00",
+  "event_objects": 33,
+  "distinct_accessions": 21,
   "objects_without_accession": 0,
   "by_event_type": {
-   "INSIDER_SELL": 29,
+   "INSIDER_SELL": 30,
    "M_AND_A_ANNOUNCE": 1,
    "OTHER_MATERIAL": 2
   },
-  "largest_type_share": 0.90625,
+  "largest_type_share": 0.9090909090909091,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -729,21 +739,21 @@
  "evidence_objects_collection": {
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for HPE in the declared corpus",
-  "returned": 56,
-  "total_available": 56,
+  "returned": 57,
+  "total_available": 57,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-03-18T14:40:49-06:00",
-  "newest_returned_available_as_of": "2026-12-18T14:14:30.472738-07:00",
-  "build_id": "why-2026-12-26T000124",
+  "newest_returned_available_as_of": "2026-12-28T14:13:19.984082-07:00",
+  "build_id": "why-2026-12-29T000235",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-25T17:01:25.112240-07:00",
+  "corpus_end": "2026-12-28T17:02:36.017291-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/HPE.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-26T000124",
+ "build_id": "why-2026-12-29T000235",
  "corrections": [
   {
    "original": {
@@ -797,6 +807,10 @@
   }
  ],
  "label_history": [
+  {
+   "date": "2026-12-28",
+   "label": "WATCH"
+  },
   {
    "date": "2026-12-25",
    "label": "WEAKENING"
@@ -912,10 +926,6 @@
   {
    "date": "2026-11-17",
    "label": "WATCH"
-  },
-  {
-   "date": "2026-11-16",
-   "label": "WEAKENING"
   }
  ],
  "as_of_recipe": "Load /why/{TICKER}.json for history_url and history_manifest_url. Use ONLY the COMPLETE history file whose build_id, SHA-256, byte count and object count match the manifest. Filter available_as_of <= D after normalizing timestamps to UTC; a date-only D means 23:59:59.999999 UTC. Do not substitute filing_date or generated. A capped PREVIEW returns INCOMPLETE unless returned equals total_available; it cannot establish zero historical evidence. D outside corpus_start/corpus_end returns OUT_OF_RANGE. Classification at D uses the label_history entry with the maximum eligible date, not list order. Before that ribbon, use yuclaw replay TICKER --date D on a research backend.",

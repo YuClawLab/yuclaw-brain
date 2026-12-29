@@ -1,31 +1,31 @@
 {
  "ticker": "PSX",
- "generated": "2026-12-26T00:01:24.767035+00:00",
+ "generated": "2026-12-29T00:02:35.651031+00:00",
  "label": "NEUTRAL",
- "score": 0.2615,
+ "score": 0.3089,
  "threshold_band": {
   "floor": 0.2,
   "ceiling": 0.4
  },
  "components": {
-  "c1": 0.3285,
+  "c1": 0.359,
   "c2": 0.0,
-  "c3": 0.31206882,
+  "c3": 0.60038847,
   "c4": 0.6,
-  "c5": -0.07614589,
-  "c6": -0.04763669,
-  "c7": 0.14480822,
+  "c5": -0.19476561,
+  "c6": -0.03540593,
+  "c7": 0.120084405,
   "c8": 0.0,
-  "c9": 0.06666667
+  "c9": 0.13333334
  },
  "evidence_coverage": {
-  "ecs": 76,
+  "ecs": 74,
   "events_90d": 4,
-  "recency_days": 7.1,
+  "recency_days": 10.1,
   "substrate_active": 1,
   "type_diversity": 3,
-  "as_of": "2026-12-26T00:01:14.332429+00:00",
-  "source_sha256": "570e1acaef438a479747f3ece2d72c96e0679e21d9090306c54ae73d4f3bb87f",
+  "as_of": "2026-12-29T00:02:25.064916+00:00",
+  "source_sha256": "3fc4f3379598c42605da451d3a14aa970039ca0970bf37337abdcddefb7f22b3",
   "metric_id": "ecs"
  },
  "evidence_objects": [
@@ -355,20 +355,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.5975,
-  "reconstructed_score": 0.26147037378727694,
-  "stored_score": 0.2615,
+  "reconstructed_score": 0.3089062890538317,
+  "stored_score": 0.3089,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": 0.3285,
+    "score": 0.359,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.1807531380753138,
-    "contribution": 0.05937740585774058,
+    "contribution": 0.06489037656903765,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -385,14 +385,14 @@
    },
    {
     "id": "c3",
-    "score": 0.31206883172984706,
+    "score": 0.6003884890437038,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
     "effective_weight": 0.1606694560669456,
-    "contribution": 0.0501399294494817,
+    "contribution": 0.09646409196350722,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -409,38 +409,38 @@
    },
    {
     "id": "c5",
-    "score": -0.0761458844867055,
+    "score": -0.19476561718069657,
     "confidence": 1.0,
     "nominal_weight": 0.05,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.05,
     "effective_weight": 0.08368200836820083,
-    "contribution": -0.006372040542820544,
+    "contribution": -0.01629837800675285,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c6",
-    "score": -0.047636692015823885,
+    "score": -0.03540592961483266,
     "confidence": 0.2,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.036,
     "effective_weight": 0.060251046025104595,
-    "contribution": -0.0028701605231291373,
+    "contribution": -0.0021332442947848964,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": 0.14480822295404272,
+    "score": 0.12008440419971043,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
     "effective_weight": 0.16736401673640167,
-    "contribution": 0.02423568585004899,
+    "contribution": 0.02009780823426116,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -457,22 +457,22 @@
    },
    {
     "id": "c9",
-    "score": 0.06666666666666665,
+    "score": 0.1333333333333333,
     "confidence": 1.0,
     "nominal_weight": 0.08,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.08,
     "effective_weight": 0.13389121338912133,
-    "contribution": 0.008926080892608086,
+    "contribution": 0.01785216178521617,
     "input_status": "NOT_ASSESSED"
    }
   ],
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-26T17:01:25.415300-07:00",
-  "window_end_inclusive": "2026-12-25T17:01:25.415300-07:00",
+  "window_start_exclusive": "2026-09-29T17:02:36.327093-07:00",
+  "window_end_inclusive": "2026-12-28T17:02:36.327093-07:00",
   "event_objects": 4,
   "distinct_accessions": 4,
   "objects_without_accession": 0,
@@ -495,15 +495,15 @@
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-02-19T15:17:27-07:00",
   "newest_returned_available_as_of": "2026-12-18T15:17:47.167667-07:00",
-  "build_id": "why-2026-12-26T000124",
+  "build_id": "why-2026-12-29T000235",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-25T17:01:25.415300-07:00",
+  "corpus_end": "2026-12-28T17:02:36.327093-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/PSX.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-26T000124",
+ "build_id": "why-2026-12-29T000235",
  "corrections": [
   {
    "original": {
@@ -608,6 +608,10 @@
   }
  ],
  "label_history": [
+  {
+   "date": "2026-12-28",
+   "label": "NEUTRAL"
+  },
   {
    "date": "2026-12-25",
    "label": "NEUTRAL"
@@ -723,10 +727,6 @@
   {
    "date": "2026-11-17",
    "label": "WATCH"
-  },
-  {
-   "date": "2026-11-16",
-   "label": "WEAKENING"
   }
  ],
  "as_of_recipe": "Load /why/{TICKER}.json for history_url and history_manifest_url. Use ONLY the COMPLETE history file whose build_id, SHA-256, byte count and object count match the manifest. Filter available_as_of <= D after normalizing timestamps to UTC; a date-only D means 23:59:59.999999 UTC. Do not substitute filing_date or generated. A capped PREVIEW returns INCOMPLETE unless returned equals total_available; it cannot establish zero historical evidence. D outside corpus_start/corpus_end returns OUT_OF_RANGE. Classification at D uses the label_history entry with the maximum eligible date, not list order. Before that ribbon, use yuclaw replay TICKER --date D on a research backend.",
