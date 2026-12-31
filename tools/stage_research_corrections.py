@@ -96,6 +96,8 @@ def main():
         if path.name.startswith('YUCLAW_') and '_v5.' in path.name:
             continue  # immutable earlier guide editions
         html = path.read_text()
+        if '<!-- static-page -->' in html:
+            continue  # Standalone pages have their own copy and responsive tables.
         for old, new in replacements.items():
             html = html.replace(old, new)
         if path.name == 'validation_lab.html':
@@ -113,6 +115,8 @@ def main():
     for rel in routes()[0]:
         path = DOCS / rel
         html = path.read_text()
+        if '<!-- static-page -->' in html:
+            continue  # Standalone pages have their own copy and responsive tables.
         path.write_text(responsive_research_page(html))
 
     # Existing published packets are immutable evidence: attach corrections by
