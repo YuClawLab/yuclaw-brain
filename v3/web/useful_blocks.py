@@ -336,7 +336,7 @@ def site_header_html(subtitle: str = "", active: str = "") -> str:
 }
 """
     bar = f"""<div class="yc-top"><div class="yc-inner">
-<a class="yc-word" href="index.html" aria-label="YuClaw home"><img class="yc-symbol" fetchpriority="high" decoding="sync" src="yuclaw-human-trace-symbol-transparent.png" alt="" width="36" height="36">YU<b>CLAW</b><span class="yc-ver">{escape(VERSION)}</span></a>
+<a class="yc-word" href="index.html" aria-label="YuClaw home"><img class="yc-symbol" fetchpriority="high" decoding="sync" src="yuclaw-human-trace-symbol-transparent.png" alt="" width="36" height="36" />YU<b>CLAW</b><span class="yc-ver">{escape(VERSION)}</span></a>
 <div role="navigation" aria-label="Products" class="yc-switch">
 <a href="index.html" aria-current="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M6 15l5-6 4 3 6-8M16 4h5v5"/></svg>Financial AI</a>
 <a href="security.html#guard"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2q5 3 9 3v6q0 7-9 11-9-4-9-11V5q4 0 9-3Z"/><path d="m8 12 3 3 5-6"/></svg>Resident Guard</a>

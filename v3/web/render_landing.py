@@ -294,14 +294,14 @@ def render(rows: list[dict[str, Any]], as_of: datetime | None) -> str:
 .learn .case-caption{{font-size:13px;margin:12px 0 24px;color:#a0b8bd}}
 .cash{{min-width:0;border:0}}.cash legend{{font-size:17px;font-weight:650;margin-bottom:12px}}
 .choices{{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}}
-.choices input{{position:absolute;width:1px;height:1px;opacity:0}}
-.choices label{{padding:11px 3px;text-align:center;background:#1b2939;border:1px solid #324356;border-radius:8px;cursor:pointer;font-size:14px;font-weight:550;line-height:1.5}}
-.choices label:hover{{border-color:#80a6b8}}
-.choices input:checked+label{{background:#123b32;color:#78ffcb;border-color:#46d19c}}
-.choices input:focus-visible+label,.container a:focus-visible,.drawer summary:focus-visible{{outline:3px solid #f6cf7b;outline-offset:2px}}
+.choices button{{font:inherit;color:inherit}}
+.choices button{{padding:11px 3px;text-align:center;background:#1b2939;border:1px solid #324356;border-radius:8px;cursor:pointer;font-size:14px;font-weight:550;line-height:1.5}}
+.choices button:hover{{border-color:#80a6b8}}
+.choices button[aria-pressed="true"]{{background:#123b32;color:#78ffcb;border-color:#46d19c}}
+.choices button:focus-visible,.container a:focus-visible,.drawer summary:focus-visible{{outline:3px solid #f6cf7b;outline-offset:2px}}
 .case-result{{grid-column:1/-1;margin-top:8px;border-radius:12px;padding:22px;background:#0a121b;border:1px solid #2b3d50}}
 .case-result>div{{display:none}}
-#early:checked~.case-result .on-time,#late:checked~.case-result .short,#unknown:checked~.case-result .unknown{{display:block}}
+#early[aria-pressed="true"]~.case-result .on-time,#late[aria-pressed="true"]~.case-result .short,#unknown[aria-pressed="true"]~.case-result .unknown{{display:block}}
 .cash small{{font-size:11px;color:#9eb5ca}}
 .case-result strong{{display:block;color:#fbfdff;font-weight:620;font-size:clamp(21px,2.4vw,33px);letter-spacing:-.03em;font-variant-numeric:tabular-nums}}
 .meter{{height:8px;border-radius:5px;overflow:hidden;background:#27384b;margin:14px 0 18px}}
@@ -331,7 +331,7 @@ def render(rows: list[dict[str, Any]], as_of: datetime | None) -> str:
 .directory img{{display:block;border-radius:20px}}.directory p,.legal,.directory a,.legal a{{color:#acbfd1;font-size:13px;text-decoration:none}}.directory p{{margin-top:12px}}.directory h3{{margin:4px 0 14px}}.directory a{{display:block;padding:5px 0;width:fit-content;font-size:14px}}.directory a:hover,.legal a:hover{{color:white}}
 .legal a:last-child{{margin-left:auto}}.buildinfo{{margin-top:6px!important;overflow-wrap:anywhere}}
 @media(max-width:880px){{.learn{{grid-template-columns:1fr;gap:28px}}.paths{{grid-template-columns:1fr}}.paths article{{padding:22px}}.paths p{{margin-bottom:12px}}.directory{{grid-template-columns:1fr 1fr}}.install{{align-items:flex-start;flex-direction:column}}.cash p{{min-height:0}}}}
-@media(max-width:545px){{.learn,.install,.builder-line{{padding:18px}}.choices label{{font-size:12px;display:grid;place-content:center}}.case-result{{padding:15px}}.directory{{gap:16px}}.directory a{{font-size:13px}}.directory h3{{font-size:11px}}.legal a:last-child{{margin:0}}.install>div:last-child{{width:100%}}.guide-links{{gap:8px 12px}}.reference .mv-card{{padding:12px}}.reference .mv-card table{{min-width:0}}.reference .mv-card td:first-child{{white-space:normal}}.reference .mv-card td{{font-size:13px}}.reference .mv-card .mv-wordmark{{font-size:34px}}.reference .acc-body{{padding:10px 0}}.reference .bullets>*{{min-width:0}}.reference #status-block>div{{padding:14px!important}}}}
+@media(max-width:545px){{.learn,.install,.builder-line{{padding:18px}}.choices button{{font-size:12px;display:grid;place-content:center}}.case-result{{padding:15px}}.directory{{gap:16px}}.directory a{{font-size:13px}}.directory h3{{font-size:11px}}.legal a:last-child{{margin:0}}.install>div:last-child{{width:100%}}.guide-links{{gap:8px 12px}}.reference .mv-card{{padding:12px}}.reference .mv-card table{{min-width:0}}.reference .mv-card td:first-child{{white-space:normal}}.reference .mv-card td{{font-size:13px}}.reference .mv-card .mv-wordmark{{font-size:34px}}.reference .acc-body{{padding:10px 0}}.reference .bullets>*{{min-width:0}}.reference #status-block>div{{padding:14px!important}}}}
 @media print{{#signals .table-wrap{{max-height:none;overflow:visible}}#signals th{{position:static}}}}
 
 </style>
@@ -421,15 +421,26 @@ def render(rows: list[dict[str, Any]], as_of: datetime | None) -> str:
   <fieldset class="cash">
     <legend>When does the deposit clear?</legend>
     <div class="choices">
-      <input type="radio" id="early" name="timing" checked><label for="early">Before noon</label>
-      <input type="radio" id="late" name="timing"><label for="late">After noon</label>
-      <input type="radio" id="unknown" name="timing"><label for="unknown">Unknown</label>
+      <button type="button" id="early" aria-pressed="true">Before noon</button>
+      <button type="button" id="late" aria-pressed="false">After noon</button>
+      <button type="button" id="unknown" aria-pressed="false">Unknown</button>
       <div class="case-result" aria-live="polite">
         <div class="on-time"><small>Available at noon</small><strong>$10,000</strong><div class="meter"><i></i></div><b>Payment covered</b><p>The deposit clears first. The payment uses all available cash.</p></div>
         <div class="short"><small>Available at noon</small><strong>$4,000</strong><div class="meter"><i></i></div><b>$6,000 short</b><p>The deposit arrives too late. The daily total hides the shortfall at noon.</p></div>
         <div class="unknown"><small>Available at noon</small><strong>$4,000 or $10,000</strong><div class="meter"><i></i></div><b>More evidence needed</b><p>Check the bank’s posting time and any restrictions on the funds.</p></div>
       </div>
     </div>
+    <script>
+    (() => {{
+      const buttons = document.querySelectorAll('#practice .choices button');
+      for (const choice of buttons) {{
+        choice.addEventListener('click', () => {{
+          for (const button of buttons) button.setAttribute('aria-pressed', String(button === choice));
+        }});
+      }}
+    }})();
+    </script>
+    <noscript><style>#practice .choices button{{display:none}}#practice .case-result>div{{display:block;margin-bottom:1em}}</style></noscript>
   </fieldset>
 </section>
 <section id="use-in-research" class="toolkit" aria-labelledby="research-title">

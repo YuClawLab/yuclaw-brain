@@ -51,6 +51,29 @@ RE_PLACEHOLDER = re.compile(r"\[[A-Z][A-Z0-9 /—-]{2,}PLACEHOLDER[^\]]*\]|\bLOR
 RE_HREF = re.compile(r'href=[\'"]([^\'"]+)[\'"]')
 RE_ID = re.compile(r'id=[\'"]([^\'"]+)[\'"]')
 RE_LOGO = re.compile(r'<a href="index\.html"[^>]*>\s*<span[^>]*>YU', re.S)
+# The v11 wordmark links the symbol, name and version back to the home page.
+RE_SYMBOL_HOME = re.compile(
+    r'<a class="yc-word" href="index\.html"[^>]*>\s*<img class="yc-symbol"[^>]*'
+    r'src="yuclaw-human-trace-symbol-transparent\.png"[^>]*>YU<b>CLAW</b>')
+PRODUCT_PAGES = {"security.html", "yuclaw-pqc-aj4.html"}
+
+
+def product_findings(name, text):
+    errors = []
+    header = re.search(r'<header\b[^>]*>(.*?)</header>', text, re.S)
+    nav = header.group(1) if header else ""
+    for url, label in (("index.html", "Financial AI"), ("security.html#guard", "Resident Guard"),
+                       ("security.html#pqc", "YuClaw PQC")):
+        if not re.search(r'<a href="' + re.escape(url) + r'"[^>]*>(?:<svg\b.*?</svg>)?' + re.escape(label) + r'</a>', nav, re.S):
+            errors.append(f"{name}: missing product navigation to {label}")
+    if STATIC_MARK not in text:
+        errors.append(f"{name}: missing static product page marker")
+    body = RE_SCRIPT.sub("", text)
+    if not all(term in body.lower() for term in ("evaluation", "independent", "audit", "fips 140-3")):
+        errors.append(f"{name}: missing evaluation, audit or validation disclosure")
+    return errors
+
+
 RE_STAMP = re.compile(r'(built|generated|as of|data through)\s*:?\s*20\d\d-',
                       re.I)
 # Standard freshness stamp (clean-header order, 2026-08-07): the header
@@ -140,10 +163,12 @@ def main(argv: list[str] | None = None) -> int:
         name = p.name
         # ---- 2. shared header
         if name not in SOURCE_DOCS:
-            if not RE_LOGO.search(t):
+            if not (RE_LOGO.search(t) or RE_SYMBOL_HOME.search(t)):
                 findings.append(f"{name}: missing logo→home link in header")
             n_chips = sum(1 for c in CHIP_LABELS if c in t)
-            if n_chips < MIN_CHIPS:
+            if name in PRODUCT_PAGES:
+                findings.extend(product_findings(name, t))
+            elif n_chips < MIN_CHIPS:
                 findings.append(f"{name}: nav chips incomplete "
                                 f"({n_chips}/{len(CHIP_LABELS)} labels found)")
         # ---- 3. freshness (final form): exactly one stamp per page
@@ -165,7 +190,7 @@ def main(argv: list[str] | None = None) -> int:
             findings.append(f"{name}: placeholder text '{m.group(0)[:40]}' on a public page")
             break
         # ---- 5. disclaimer
-        if not DISCLAIMER_RE.search(t):
+        if name not in PRODUCT_PAGES and not DISCLAIMER_RE.search(t):
             findings.append(f"{name}: disclaimer block not found")
         # ---- 6. no placeholder markers in served HTML
         for mark in PLACEHOLDER_MARKS:
