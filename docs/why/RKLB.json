@@ -1,31 +1,31 @@
 {
  "ticker": "RKLB",
- "generated": "2026-12-29T00:02:35.651031+00:00",
- "label": "NEUTRAL",
- "score": 0.2183,
+ "generated": "2026-12-31T02:09:56.603873+00:00",
+ "label": "WATCH",
+ "score": 0.099,
  "threshold_band": {
-  "floor": 0.2,
-  "ceiling": 0.4
+  "floor": 0.0,
+  "ceiling": 0.2
  },
  "components": {
-  "c1": 0.8945,
+  "c1": 0.2535,
   "c2": 0.0,
   "c3": 0.0,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": -0.12123746,
+  "c6": -0.09878737,
   "c7": 0.0,
   "c8": 0.0,
   "c9": -0.4
  },
  "evidence_coverage": {
-  "ecs": 80,
+  "ecs": 78,
   "events_90d": 40,
-  "recency_days": 11.4,
+  "recency_days": 13.5,
   "substrate_active": 1,
   "type_diversity": 2,
-  "as_of": "2026-12-29T00:02:25.064916+00:00",
-  "source_sha256": "3fc4f3379598c42605da451d3a14aa970039ca0970bf37337abdcddefb7f22b3",
+  "as_of": "2026-12-31T02:09:46.695009+00:00",
+  "source_sha256": "ca5b298806f2cb7c8a48a149d3db2d6210d37c61231808ce5aa3cef9a04ed277",
   "metric_id": "ecs"
  },
  "evidence_objects": [
@@ -1035,20 +1035,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.5465,
-  "reconstructed_score": 0.21826762735488614,
-  "stored_score": 0.2183,
+  "reconstructed_score": 0.09898677733951197,
+  "stored_score": 0.099,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": 0.8945,
+    "score": 0.2535,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.19762122598353157,
-    "contribution": 0.17677218664226899,
+    "contribution": 0.05009698078682526,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1101,14 +1101,14 @@
    },
    {
     "id": "c6",
-    "score": -0.12123745361419289,
+    "score": -0.09878736768864836,
     "confidence": 1.0,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.18,
     "effective_weight": 0.32936870997255263,
-    "contribution": -0.0399318236972639,
+    "contribution": -0.03253746785719434,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1151,8 +1151,8 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-29T17:02:36.365796-07:00",
-  "window_end_inclusive": "2026-12-28T17:02:36.365796-07:00",
+  "window_start_exclusive": "2026-10-01T19:09:57.313820-07:00",
+  "window_end_inclusive": "2026-12-30T19:09:57.313820-07:00",
   "event_objects": 40,
   "distinct_accessions": 15,
   "objects_without_accession": 0,
@@ -1174,15 +1174,15 @@
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-07-16T01:27:46.145775-06:00",
   "newest_returned_available_as_of": "2026-12-17T07:24:26-07:00",
-  "build_id": "why-2026-12-29T000235",
+  "build_id": "why-2026-12-31T020956",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-28T17:02:36.365796-07:00",
+  "corpus_end": "2026-12-30T19:09:57.313820-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/RKLB.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-29T000235",
+ "build_id": "why-2026-12-31T020956",
  "corrections": [
   {
    "original": {
@@ -1211,6 +1211,10 @@
   }
  ],
  "label_history": [
+  {
+   "date": "2026-12-30",
+   "label": "WATCH"
+  },
   {
    "date": "2026-12-28",
    "label": "NEUTRAL"
@@ -1326,10 +1330,6 @@
   {
    "date": "2026-11-18",
    "label": "WATCH"
-  },
-  {
-   "date": "2026-11-17",
-   "label": "NEUTRAL"
   }
  ],
  "as_of_recipe": "Load /why/{TICKER}.json for history_url and history_manifest_url. Use ONLY the COMPLETE history file whose build_id, SHA-256, byte count and object count match the manifest. Filter available_as_of <= D after normalizing timestamps to UTC; a date-only D means 23:59:59.999999 UTC. Do not substitute filing_date or generated. A capped PREVIEW returns INCOMPLETE unless returned equals total_available; it cannot establish zero historical evidence. D outside corpus_start/corpus_end returns OUT_OF_RANGE. Classification at D uses the label_history entry with the maximum eligible date, not list order. Before that ribbon, use yuclaw replay TICKER --date D on a research backend.",

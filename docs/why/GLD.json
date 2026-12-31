@@ -1,14 +1,14 @@
 {
  "ticker": "GLD",
- "generated": "2026-12-29T00:02:35.651031+00:00",
- "label": "NEUTRAL",
- "score": 0.2292,
+ "generated": "2026-12-31T02:09:56.603873+00:00",
+ "label": "WATCH",
+ "score": 0.1475,
  "threshold_band": {
-  "floor": 0.2,
-  "ceiling": 0.4
+  "floor": 0.0,
+  "ceiling": 0.2
  },
  "components": {
-  "c1": 0.055,
+  "c1": -0.182,
   "c2": 0.0,
   "c3": 0.0,
   "c4": 0.6,
@@ -21,11 +21,11 @@
  "evidence_coverage": {
   "ecs": 42,
   "events_90d": 1,
-  "recency_days": 34.1,
+  "recency_days": 36.2,
   "substrate_active": 1,
   "type_diversity": 1,
-  "as_of": "2026-12-29T00:02:25.064916+00:00",
-  "source_sha256": "3fc4f3379598c42605da451d3a14aa970039ca0970bf37337abdcddefb7f22b3",
+  "as_of": "2026-12-31T02:09:46.695009+00:00",
+  "source_sha256": "ca5b298806f2cb7c8a48a149d3db2d6210d37c61231808ce5aa3cef9a04ed277",
   "metric_id": "ecs"
  },
  "evidence_objects": [
@@ -55,20 +55,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.31316666666666665,
-  "reconstructed_score": 0.22918573709419907,
-  "stored_score": 0.2292,
+  "reconstructed_score": 0.1474529004789782,
+  "stored_score": 0.1475,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": 0.055,
+    "score": -0.182,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.34486428951569986,
-    "contribution": 0.018967535923363494,
+    "contribution": -0.06276530069185737,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -171,8 +171,8 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-29T17:02:35.979941-07:00",
-  "window_end_inclusive": "2026-12-28T17:02:35.979941-07:00",
+  "window_start_exclusive": "2026-10-01T19:09:56.930695-07:00",
+  "window_end_inclusive": "2026-12-30T19:09:56.930695-07:00",
   "event_objects": 1,
   "distinct_accessions": 1,
   "objects_without_accession": 0,
@@ -193,17 +193,21 @@
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-08-04T10:31:10-06:00",
   "newest_returned_available_as_of": "2026-11-24T14:23:02-07:00",
-  "build_id": "why-2026-12-29T000235",
+  "build_id": "why-2026-12-31T020956",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-28T17:02:35.979941-07:00",
+  "corpus_end": "2026-12-30T19:09:56.930695-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/GLD.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-29T000235",
+ "build_id": "why-2026-12-31T020956",
  "corrections": [],
  "label_history": [
+  {
+   "date": "2026-12-30",
+   "label": "WATCH"
+  },
   {
    "date": "2026-12-28",
    "label": "NEUTRAL"
@@ -319,10 +323,6 @@
   {
    "date": "2026-11-18",
    "label": "WEAKENING"
-  },
-  {
-   "date": "2026-11-17",
-   "label": "WATCH"
   }
  ],
  "as_of_recipe": "Load /why/{TICKER}.json for history_url and history_manifest_url. Use ONLY the COMPLETE history file whose build_id, SHA-256, byte count and object count match the manifest. Filter available_as_of <= D after normalizing timestamps to UTC; a date-only D means 23:59:59.999999 UTC. Do not substitute filing_date or generated. A capped PREVIEW returns INCOMPLETE unless returned equals total_available; it cannot establish zero historical evidence. D outside corpus_start/corpus_end returns OUT_OF_RANGE. Classification at D uses the label_history entry with the maximum eligible date, not list order. Before that ribbon, use yuclaw replay TICKER --date D on a research backend.",

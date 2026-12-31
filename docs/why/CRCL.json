@@ -1,31 +1,31 @@
 {
  "ticker": "CRCL",
- "generated": "2026-12-29T00:02:35.651031+00:00",
- "label": "NEUTRAL",
- "score": 0.2335,
+ "generated": "2026-12-31T02:09:56.603873+00:00",
+ "label": "WATCH",
+ "score": 0.125,
  "threshold_band": {
-  "floor": 0.2,
-  "ceiling": 0.4
+  "floor": 0.0,
+  "ceiling": 0.2
  },
  "components": {
-  "c1": -0.151,
+  "c1": -0.5995,
   "c2": 0.0,
   "c3": 0.0,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": 0.16723038,
+  "c6": 0.13647005,
   "c7": 0.0,
   "c8": 0.0,
-  "c9": 0.46666667
+  "c9": 0.4
  },
  "evidence_coverage": {
-  "ecs": 83,
+  "ecs": 81,
   "events_90d": 35,
-  "recency_days": 6.5,
+  "recency_days": 8.5,
   "substrate_active": 1,
   "type_diversity": 2,
-  "as_of": "2026-12-29T00:02:25.064916+00:00",
-  "source_sha256": "3fc4f3379598c42605da451d3a14aa970039ca0970bf37337abdcddefb7f22b3",
+  "as_of": "2026-12-31T02:09:46.695009+00:00",
+  "source_sha256": "ca5b298806f2cb7c8a48a149d3db2d6210d37c61231808ce5aa3cef9a04ed277",
   "metric_id": "ecs"
  },
  "evidence_objects": [
@@ -1035,20 +1035,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.5465,
-  "reconstructed_score": 0.23353486308747956,
-  "stored_score": 0.2335,
+  "reconstructed_score": 0.12501117798831035,
+  "stored_score": 0.125,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": -0.151,
+    "score": -0.5995,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.19762122598353157,
-    "contribution": -0.029840805123513267,
+    "contribution": -0.11847392497712718,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1101,14 +1101,14 @@
    },
    {
     "id": "c6",
-    "score": 0.16723038524430145,
+    "score": 0.1364700487256201,
     "confidence": 1.0,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.18,
     "effective_weight": 0.32936870997255263,
-    "contribution": 0.05508045625612857,
+    "contribution": 0.04494896389864889,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1137,22 +1137,22 @@
    },
    {
     "id": "c9",
-    "score": 0.46666666666666656,
+    "score": 0.3999999999999999,
     "confidence": 1.0,
     "nominal_weight": 0.08,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.08,
     "effective_weight": 0.1463860933211345,
-    "contribution": 0.06831351021652941,
+    "contribution": 0.058554437328453786,
     "input_status": "NOT_ASSESSED"
    }
   ],
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-29T17:02:35.882439-07:00",
-  "window_end_inclusive": "2026-12-28T17:02:35.882439-07:00",
+  "window_start_exclusive": "2026-10-01T19:09:56.832497-07:00",
+  "window_end_inclusive": "2026-12-30T19:09:56.832497-07:00",
   "event_objects": 35,
   "distinct_accessions": 17,
   "objects_without_accession": 0,
@@ -1174,15 +1174,15 @@
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-07-16T01:22:26.186951-06:00",
   "newest_returned_available_as_of": "2026-12-22T06:02:34-07:00",
-  "build_id": "why-2026-12-29T000235",
+  "build_id": "why-2026-12-31T020956",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-28T17:02:35.882439-07:00",
+  "corpus_end": "2026-12-30T19:09:56.832497-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/CRCL.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-29T000235",
+ "build_id": "why-2026-12-31T020956",
  "corrections": [
   {
    "original": {
@@ -1211,6 +1211,10 @@
   }
  ],
  "label_history": [
+  {
+   "date": "2026-12-30",
+   "label": "WATCH"
+  },
   {
    "date": "2026-12-28",
    "label": "NEUTRAL"
@@ -1325,10 +1329,6 @@
   },
   {
    "date": "2026-11-18",
-   "label": "WEAKENING"
-  },
-  {
-   "date": "2026-11-17",
    "label": "WEAKENING"
   }
  ],

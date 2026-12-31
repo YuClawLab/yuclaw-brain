@@ -1,31 +1,31 @@
 {
  "ticker": "MU",
- "generated": "2026-12-29T00:02:35.651031+00:00",
+ "generated": "2026-12-31T02:09:56.603873+00:00",
  "label": "NEUTRAL",
- "score": 0.2088,
+ "score": 0.2034,
  "threshold_band": {
   "floor": 0.2,
   "ceiling": 0.4
  },
  "components": {
-  "c1": 0.9245,
+  "c1": 0.396,
   "c2": 0.0,
-  "c3": 0.005788462,
+  "c3": 0.677584,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": -0.33128357,
-  "c7": 0.2144161,
+  "c6": -0.27295414,
+  "c7": 0.020433059,
   "c8": 0.0,
   "c9": -0.13333334
  },
  "evidence_coverage": {
-  "ecs": 90,
-  "events_90d": 35,
-  "recency_days": 5.0,
+  "ecs": 88,
+  "events_90d": 34,
+  "recency_days": 7.1,
   "substrate_active": 1,
   "type_diversity": 3,
-  "as_of": "2026-12-29T00:02:25.064916+00:00",
-  "source_sha256": "3fc4f3379598c42605da451d3a14aa970039ca0970bf37337abdcddefb7f22b3",
+  "as_of": "2026-12-31T02:09:46.695009+00:00",
+  "source_sha256": "ca5b298806f2cb7c8a48a149d3db2d6210d37c61231808ce5aa3cef9a04ed277",
   "metric_id": "ecs"
  },
  "evidence_objects": [
@@ -1035,20 +1035,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.6705,
-  "reconstructed_score": 0.20875734797707488,
-  "stored_score": 0.2088,
+  "reconstructed_score": 0.2034113416305466,
+  "stored_score": 0.2034,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": 0.9244999999999999,
+    "score": 0.39599999999999996,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.1610738255033557,
-    "contribution": 0.1489127516778523,
+    "contribution": 0.06378523489932884,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1065,14 +1065,14 @@
    },
    {
     "id": "c3",
-    "score": 0.0057884617406735095,
+    "score": 0.6775839799906004,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
     "effective_weight": 0.14317673378076062,
-    "contribution": 0.0008287730456445293,
+    "contribution": 0.09701426111722243,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1101,26 +1101,26 @@
    },
    {
     "id": "c6",
-    "score": -0.33128356595768355,
+    "score": -0.27295414364801285,
     "confidence": 0.8,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.144,
     "effective_weight": 0.21476510067114093,
-    "contribution": -0.07114814839359647,
+    "contribution": -0.058621024139170544,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": 0.2144160965609716,
+    "score": 0.020433058361643937,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
     "effective_weight": 0.14914243102162567,
-    "contribution": 0.03197853789127093,
+    "contribution": 0.0030474359972623324,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1151,17 +1151,17 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-09-29T17:02:36.254304-07:00",
-  "window_end_inclusive": "2026-12-28T17:02:36.254304-07:00",
-  "event_objects": 35,
-  "distinct_accessions": 7,
+  "window_start_exclusive": "2026-10-01T19:09:57.202148-07:00",
+  "window_end_inclusive": "2026-12-30T19:09:57.202148-07:00",
+  "event_objects": 34,
+  "distinct_accessions": 6,
   "objects_without_accession": 0,
   "by_event_type": {
    "EXEC_CHANGE": 1,
    "INSIDER_SELL": 31,
-   "OTHER_MATERIAL": 3
+   "OTHER_MATERIAL": 2
   },
-  "largest_type_share": 0.8857142857142857,
+  "largest_type_share": 0.9117647058823529,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -1175,17 +1175,21 @@
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-07-28T17:23:23.769389-06:00",
   "newest_returned_available_as_of": "2026-12-23T16:54:57.206205-07:00",
-  "build_id": "why-2026-12-29T000235",
+  "build_id": "why-2026-12-31T020956",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-28T17:02:36.254304-07:00",
+  "corpus_end": "2026-12-30T19:09:57.202148-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/MU.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-29T000235",
+ "build_id": "why-2026-12-31T020956",
  "corrections": [],
  "label_history": [
+  {
+   "date": "2026-12-30",
+   "label": "NEUTRAL"
+  },
   {
    "date": "2026-12-28",
    "label": "NEUTRAL"
@@ -1300,10 +1304,6 @@
   },
   {
    "date": "2026-11-18",
-   "label": "WATCH"
-  },
-  {
-   "date": "2026-11-17",
    "label": "WATCH"
   }
  ],
