@@ -263,8 +263,8 @@ body .container .table-wrap:has(button.sort) td:nth-child(3){color:#d3dfeb!impor
 <style>
 #pqc .copy h2{font-size:clamp(42px,4.85vw,69px)}
 #pqc .copy .lede{max-width:53ch}
-#pqc .benefits a,.pq-proof a{color:#b5caff;text-underline-offset:4px;font-weight:600}
-#pqc .benefits a:hover,.pq-proof a:hover{text-decoration:underline}
+#pqc .benefits a,.pq-standards a{color:#b5caff;text-underline-offset:4px;font-weight:600}
+#pqc .benefits a:hover,.pq-standards a:hover{text-decoration:underline}
 #pqc .pq-state{margin:15px 0 0;color:#becbe1;font-size:13px}
 #pqc .benefits code{font:600 .94em var(--mono);color:#c6d6ff}
 #pqc .pq-stat{display:flex;align-items:center;gap:clamp(12px,1.5vw,22px);max-width:510px;margin:23px 0 0;padding:15px 0;border-block:1px solid #91afff42;color:#eff4ff;font-size:14px;font-weight:600;line-height:1.5}
@@ -276,19 +276,19 @@ body .container .table-wrap:has(button.sort) td:nth-child(3){color:#d3dfeb!impor
 #pqc .pq-more a{color:#b5caff;text-decoration:underline;text-underline-offset:4px}
 #pqc .actions{margin-top:22px}
 @media(max-width:400px){#pqc .pq-stat small{font-size:12px}#pqc .pq-stat svg{display:none}}
-.pq-proof{padding:38px 0 62px;border-top:1px solid #91afff42;color:#bdcade}
+.pq-standards{padding:38px 0 62px;border-top:1px solid #91afff42;color:#bdcade}
 .pq-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .pq-title span,.pq-kicker{font:600 12px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#a7beff}
-.pq-proof h3,.pq-proof h4{color:#f5f8ff;letter-spacing:-.035em;margin:0;line-height:1.22}
-.pq-proof h3{font-size:clamp(25px,2.25vw,34px)}
-.pq-proof h4{font-size:clamp(19px,1.55vw,22px);margin:12px 0 9px}
-.pq-proof p{font-size:15px;line-height:1.63}
+.pq-standards h3,.pq-standards h4{color:#f5f8ff;letter-spacing:-.035em;margin:0;line-height:1.22}
+.pq-standards h3{font-size:clamp(25px,2.25vw,34px)}
+.pq-standards h4{font-size:clamp(19px,1.55vw,22px);margin:12px 0 9px}
+.pq-standards p{font-size:15px;line-height:1.63}
 .pq-cols{display:grid;grid-template-columns:repeat(3,1fr);margin:32px 0 24px}
 .pq-cols article{padding-inline:clamp(20px,2.3vw,36px);border-left:1px solid #89aaff36}
 .pq-cols article:first-child{padding-left:0;border:0}
 .pq-cols article:last-child{padding-right:0}
 .pq-cols a{font:600 14px var(--mono)}
-.pq-proof .pq-limit{font-size:13px;color:#b0bdd2;max-width:95ch}
+.pq-standards .pq-limit{font-size:13px;color:#b0bdd2;max-width:95ch}
 #pqc-performance{display:grid;grid-template-columns:1fr 1.12fr;gap:6%;margin-top:34px;padding-top:36px;border-top:1px solid #91afff42;scroll-margin-top:110px}
 #pqc-performance h3{margin:9px 0 14px}
 #pqc-performance a{font-size:14px;display:inline-block;margin-top:16px}
@@ -298,10 +298,10 @@ body .container .table-wrap:has(button.sort) td:nth-child(3){color:#d3dfeb!impor
 #pqc-performance thead th{font-size:13px;font-weight:550;color:#afc0df}
 #pqc-performance tbody tr:nth-child(2){color:#e0eaff;background:linear-gradient(90deg,transparent,#6a99ff1c)}
 #pqc-performance tbody tr:nth-child(2) td:nth-child(2){font-weight:700;color:#adc6ff}
-.pq-proof .pq-method{margin-top:13px;font-size:13px;color:#b0bdd2}
+.pq-standards .pq-method{margin-top:13px;font-size:13px;color:#b0bdd2}
 @media(max-width:785px){
  #pqc .copy h2{font-size:clamp(31px,9.25vw,54px)}
- .pq-proof{padding:30px 0 42px}
+ .pq-standards{padding:30px 0 42px}
  .pq-title span{display:none}
  .pq-cols,#pqc-performance{grid-template-columns:1fr;gap:24px}
  .pq-cols article{padding:0;border-left:0}
@@ -370,11 +370,11 @@ body .container .table-wrap:has(button.sort) td:nth-child(3){color:#d3dfeb!impor
 </div>
 <div class="art" aria-hidden="true"><canvas id="knot" width="1520" height="1180"></canvas><i class="glint"></i><i class="glint"></i></div>
 </div>
-<div class="shell pq-proof">
+<div class="shell pq-standards">
   <div class="pq-title" id="pqc-standards" style="scroll-margin-top:110px"><h3>US and Canadian standards</h3><span>Algorithm coverage</span></div>
   <div class="pq-cols">
     <article><a href="https://csrc.nist.gov/pubs/fips/204/final">NIST FIPS 204 ↗</a><h4>Signatures in Rust</h4><p>Sign and verify with ML-DSA-44, 65 or 87. Local tests cover 315 NIST examples, including messages that should fail verification.</p></article>
-    <article><a href="https://csrc.nist.gov/pubs/fips/203/final">NIST FIPS 203 ↗</a><h4>Hybrid TLS in Go</h4><p>Combine ML-KEM-768 or ML-KEM-1024 with classical key exchange. Require the configured group and reject classical-only offers. Mutual TLS uses classical certificates.</p></article>
+    <article><a href="https://csrc.nist.gov/pubs/fips/203/final">NIST FIPS 203 ↗</a><h4>Hybrid TLS in Go</h4><p>Combine ML-KEM-768 or ML-KEM-1024 with classical key exchange. Require the configured group and reject classical-only offers. Mutual TLS authenticates both peers with classical signatures.</p></article>
     <article><a href="https://www.cyber.gc.ca/en/guidance/cryptographic-algorithms-unclassified-protected-protected-b-information-itsp40111">Canada · ITSP.40.111 ↗</a><h4>Five listed parameter sets</h4><p>Canada’s Cyber Centre lists all three signature profiles and both ML-KEM options used here. Its guidance addresses validation separately in section 13.</p></article>
   </div>
   <p><strong>OpenSSL interoperability.</strong> YuClaw and OpenSSL 4.0.3 verified each other’s signatures across all three ML-DSA profiles. An OpenSSL client also connected to the Go server using each of the three hybrid TLS groups. <a href="https://github.com/YuClawLab/yuclaw-pqc/tree/main/transport">View the Go implementation ↗</a></p>

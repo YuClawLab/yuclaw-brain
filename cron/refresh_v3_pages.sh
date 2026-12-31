@@ -32,6 +32,14 @@ trap 'rc=$?; if ((rc != 0)); then printf "[refresh_v3_pages] FAILED rc=%s at=%s\
 /usr/bin/git diff --cached --quiet || { echo '[refresh_v3_pages] refusing pre-existing staged changes'; exit 82; }
 
 
+# Incorporate website and template edits before rendering generated HTML.
+# A post-render rebase alone can leave the publisher detached on a conflict.
+# Never stash operator edits here or merge divergent histories unattended.
+if ! /usr/bin/git pull --ff-only --no-rebase --no-autostash origin main; then
+    echo '[refresh_v3_pages] cannot fast-forward main before rendering' >&2
+    exit 84
+fi
+
 # Traffic archiver FIRST and non-fatal (2026-08-06): GitHub only retains a
 # rolling 14-day traffic window, so this must run before any gate below can
 # abort the chain — and a GitHub hiccup must never block the page pipeline.
