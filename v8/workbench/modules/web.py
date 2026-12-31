@@ -529,7 +529,7 @@ def page_shd_trust(h, q) -> str:
                [[esc(a["approval_id"]), f"<code>{esc(a['bundle_sha256'][:16])}…</code>", esc(a["purpose"]), esc(a["approver"]), f"<code>{esc(a['key_id'][:12])}…</code>", esc(a["issued_at"]), esc(a["expires_at"]), esc(a["policy_version"]),
                  ("REVOKED " + esc(a["revoked_at"])) if a["revoked_at"] else "issued"] for a in st["approvals"].values()]))
     if can(h, "admin"):
-        out.append("<h3>Enroll a root</h3>" + form(h, "/shd/root", field(h, "Label", "label") + field(h, "Ed25519 public key, base64 (leave empty to generate a signing key here)", "public_key"), "Enroll root"))
+        out.append("<h3>Enroll a root</h3>" + form(h, "/shd/root", field(h, "Label", "label") + field(h, "ML-DSA-87 public key, base64 (leave empty to generate a signing key here)", "public_key"), "Enroll root"))
         out.append("<h3>Revoke a root</h3>" + form(h, "/shd/root/revoke", select(h, "Root", "key_id", [(r["key_id"], f"{r['key_id']} · {r['label']}") for r in st["roots"].values() if not r["revoked"]]) + field(h, "Reason", "reason"), "Revoke root"))
         purposes = "".join(f'<label><input type="checkbox" name="purpose_{esc(x)}" value="1" checked> {esc(x)}</label> ' for x in PURPOSES)
         out.append("<h3>Set the policy (starts a new policy version)</h3>" + form(h, "/shd/policy", field(h, "Maximum approval validity, days", "max_approval_days", default="30") + f"<p>{purposes}</p>", "Record policy"))

@@ -67,7 +67,7 @@ class Foundation(unittest.TestCase):
         ok = envelope.verify(env, "shd.approval", trusted); self.assertEqual((ok["integrity"], ok["trust"]), ("VALID", "TRUSTED"))
         self.assertEqual(envelope.verify(env, "shd.evaluation", trusted)["integrity"], "INVALID")                          # an approval is not an evaluation …
         self.assertEqual(envelope.verify({**env, "record_type": "prc.checkpoint"}, "prc.checkpoint", trusted)["integrity"], "INVALID")   # … nor a checkpoint, even relabelled
-        self.assertEqual(envelope.verify({**env, "envelope": "yuclaw.signed-record/2"}, "shd.approval", trusted)["integrity"], "INVALID")
+        self.assertEqual(envelope.verify({**env, "envelope": "yuclaw.signed-record/3"}, "shd.approval", trusted)["integrity"], "INVALID")
         self.assertEqual(envelope.verify({**env, "body": {**body, "n": 2}}, "shd.approval", trusted)["integrity"], "INVALID")
         self.assertEqual(envelope.verify(env, "shd.approval", {})["trust"], "UNKNOWN_SIGNER")                               # a key carried by the envelope is never trusted
         self.assertEqual(envelope.verify(env, "shd.approval", {kid: {"public_key": pub, "revoked": True}})["trust"], "REVOKED_ROOT")

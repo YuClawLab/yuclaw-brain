@@ -257,7 +257,7 @@ def page_trust(h, q: dict) -> str:
     lang = _lang(q); sc = _sc_read(h); roots = reports.trust_roots(sc) if sc is not None else {}
     rows = [[esc(k), esc(r["label"]), esc(r.get("issuer") or ""), _chip("REVOKED" if r["revoked"] else "ACTIVE", "bad" if r["revoked"] else "ok"), esc(r["enrolled_at"]),
              "" if r["revoked"] else form(h, "/brief/trust/revoke", f'<input type="hidden" name="key_id" value="{esc_exact(k)}"><input type="hidden" name="ui_lang" value="{lang}">' + field(h, t("form.reason", lang), "reason"), "Revoke")] for k, r in roots.items()]
-    enroll = form(h, "/brief/trust/enroll", f'<input type="hidden" name="ui_lang" value="{lang}">' + field(h, "public key (base64, raw Ed25519)", "public_key") + field(h, "label", "label") + field(h, "issuer", "issuer"), "Enroll")
+    enroll = form(h, "/brief/trust/enroll", f'<input type="hidden" name="ui_lang" value="{lang}">' + field(h, "public key (base64, raw ML-DSA-87)", "public_key") + field(h, "label", "label") + field(h, "issuer", "issuer"), "Enroll")
     return (_lang_switch("/brief/trust", q) + modweb.err_box(h) + f'<p>{esc("Les racines de confiance de CET espace pour les enregistrements de provenance signés. Un paquet n’inscrit jamais son signataire." if lang == "fr" else "THIS workspace’s trust roots for signed provenance records. A packet never enrolls its own signer.")}</p>'
             + table(["key id", "label", "issuer", "status", "enrolled", ""], rows) + f"<h2>Enroll</h2>{modweb.need(h, 'admin') if h.server.principals.configured() and not modweb.can(h, 'admin') else enroll}")
 

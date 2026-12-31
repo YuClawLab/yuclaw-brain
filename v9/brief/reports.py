@@ -4,7 +4,7 @@ Three origins are kept apart on every record: an operator-entered or imported as
 configured connector (none is configured in 9.0; the kind exists so a staged connector result can be imported later
 without a schema change), and a cryptographically authenticated statement by an issuer. A filename, a screenshot, a
 request id or a signature made by this workspace's own keys is not a provider signature. Signed records are verified
-with the v8 envelope primitive (Ed25519, domain-separated, record type inside the signed bytes) against the trust roots
+with the v8 envelope primitive (ML-DSA-87, domain-separated, record type inside the signed bytes) against the trust roots
 THIS workspace's administrator enrolled; the four answers — signature integrity, issuer trust, revocation, payload
 binding — are reported separately and never merged. A valid signature from an unknown issuer is not a malformed
 signature; a trusted signer may still make an unsupported financial claim; nothing here upgrades substantive support.
@@ -56,16 +56,16 @@ def enroll_root(ws: Workspace, sc: Sidecar, *, public_key: str, label: str, issu
     try:
         raw = base64.b64decode(public_key, validate=True)
     except (ValueError, TypeError):
-        raise ContractError("public_key must be the base64 of a raw 32-byte Ed25519 key") from None
-    if len(raw) != 32:
-        raise ContractError("public_key must be a raw 32-byte Ed25519 key")
+        raise ContractError("public_key must be the base64 of a raw 2592-byte ML-DSA-87 key") from None
+    if len(raw) != 2592:
+        raise ContractError("public_key must be a raw 2592-byte ML-DSA-87 key")
     kid = envelope.key_id(raw)
     if not label or len(label) > contracts.SHORT_MAX:
         raise ContractError("a label is required")
     with ws._locked():
         if kid in trust_roots(sc):
             raise ContractError(f"key {kid} is already enrolled (a revoked root is never revived; enroll a new key)")
-        return sc._append_unlocked("TRUST_ROOT_ENROLLED", None, {"key_id": kid, "public_key": public_key, "label": label, "issuer": issuer or "", "algorithm": "Ed25519",
+        return sc._append_unlocked("TRUST_ROOT_ENROLLED", None, {"key_id": kid, "public_key": public_key, "label": label, "issuer": issuer or "", "algorithm": "ML-DSA-87",
                                                                  "meaning": "this workspace's administrator chose to trust statements signed by this key; trust on first use never happens", "objects": []}, op_id=op_id, actor=actor)
 
 

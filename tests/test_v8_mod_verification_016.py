@@ -290,7 +290,7 @@ class UploadParser(unittest.TestCase):
 
     def test_S07_a_body_made_of_delimiters_is_refused_before_it_is_split(self):
         hostile = (b"------v16\r\n" * 600000) + b"------v16--\r\n"; self.assertGreater(len(hostile), 6 * 1024 * 1024); before = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-        st, secs = self.send(hostile, wait=30); grew = (resource.getrusage(resource.RUSAGE_SELF).ru_maxrss - before) / 1024
+        st, secs = self.send(hostile, wait=30); grew = (resource.getrusage(resource.RUSAGE_SELF).ru_maxrss - before) / (1024**2 if sys.platform == "darwin" else 1024)
         self.assertEqual(st, 400); self.assertLess(secs, 5.0); self.assertLess(grew, 96, f"peak resident memory grew by {grew:.0f} MiB"); self.assertEqual(self.submissions(), [])
         print(f"\n[V8-016 upload] {len(hostile)} bytes, 600001 delimiters: HTTP {st} in {secs:.2f}s, peak RSS +{grew:.0f} MiB", file=sys.stderr)
 
@@ -379,7 +379,7 @@ class Sensitivity(unittest.TestCase):
         env = {"PATH": os.environ.get("PATH", ""), "HOME": str(d / "home"), "TMPDIR": str(d / "tmp"), "PYTHONPATH": str(d), "PYTHONDONTWRITEBYTECODE": "1", "LANG": "C.UTF-8",
                "PYTHONUSERBASE": __import__("site").getuserbase()}               # HOME is fake; the interpreter still finds its installed test runner
         where = subprocess.run([sys.executable, "-c", "import v8.workbench.modules.sandbox as m; print(m.__file__)"], cwd=d, env=env, capture_output=True, text=True, timeout=120).stdout.strip()
-        assert where.startswith(str(d)), f"the variant run would import {where}, not the disposable copy"
+        assert where and pathlib.Path(where).resolve().is_relative_to(d.resolve()), f"the variant run would import {where}, not the disposable copy"
         r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider", *test_ids], cwd=d, env=env, capture_output=True, text=True, timeout=1500); return r.returncode, (r.stdout + r.stderr)
 
     def test_X11_each_disabled_control_is_caught_by_its_test_and_none_reaches_the_candidate(self):

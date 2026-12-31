@@ -29,6 +29,20 @@
   <a href="https://github.com/YuClawLab/yuclaw-brain/releases/tag/v10.0.0">Release notes</a>
 </p>
 
+## Urgent post-quantum migration update
+
+[U.S. NIST accelerated its transition timeline](https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition) on December 30, 2026. On December 11, [Canada’s OSFI urged federally regulated financial institutions](https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/osfi-expects-institutions-accelerate-post-quantum-cryptography-pqc-migration) to prioritize the highest PQC security level and prepare to replace cryptography quickly.
+
+R3 uses ML-DSA-87 for new signed approvals, checkpoints and research packets. It separates historical verification from permission to act on a record.
+
+**R3 source prerelease · breaking changes.** Test with a fresh key registry and a separate workspace. Isolated workflows require Linux with Landlock. Use disposable keys and fictional data only.
+
+[**R3 release notes**](https://github.com/YuClawLab/yuclaw-brain/releases/tag/pqc-r3) · [Tagged source](https://github.com/YuClawLab/yuclaw-brain/tree/pqc-r3)
+
+This tag previews signed records v2 in the YuClaw 10 codebase. Install from this checkout with `cryptography>=50.0`. The PyPI instructions below describe the stable build.
+
+## YuClaw 10 overview
+
 **Version 10** brings payment schedules, financing plans, dilution and source review into one local workspace. Analysts can compare scenarios and write a bilingual brief. Developers can use the CLI, REST API and MCP tools to trace published results back to their evidence.
 
 ## Can a company make its next payment?

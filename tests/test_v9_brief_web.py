@@ -108,7 +108,7 @@ class TestBriefPages(unittest.TestCase):
             r = H.Client(srv); r.login("rev1", rcred); st, txt, loc = r.post("/brief/create", {"claim": CID, "section_guidance_change": "1", "lang": "en", "ui_lang": "en"}, page="/brief")
             self.assertEqual(st, 200); self.assertIn("brf-", loc or txt)
             a = H.Client(srv); a.login("admin1", acred); st, txt, loc = a.post("/brief/trust/enroll", {"public_key": "AAAA", "label": "x", "issuer": "", "ui_lang": "en"}, page="/brief/trust", follow=False)
-            self.assertEqual(st, 422); self.assertIn("Ed25519", txt)
+            self.assertEqual(st, 422); self.assertIn("ML-DSA-87", txt)
             st, txt, loc = r.post("/brief/trust/enroll", {"public_key": "AAAA", "label": "x", "issuer": "", "ui_lang": "en"}, page="/brief/trust", follow=False)
             self.assertEqual(st, 403)                                                                                      # review cannot enroll trust
         finally:

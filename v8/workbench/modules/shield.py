@@ -4,7 +4,7 @@
 model is called, and a VERIFIED or ADMITTED bundle is never thereby TRUE: four answers are kept in four fields —
 byte integrity · authority approval · factual adjudication (always NOT_ASSESSED here) · release permission (always NONE).
 
-TRUST MECHANISM (exact). Trust roots are Ed25519 public keys enrolled by a principal holding the `admin` capability; the
+TRUST MECHANISM (exact). Trust roots are ML-DSA-87 public keys enrolled by a principal holding the `admin` capability; the
 enrollment, every revocation, every policy version and every approval are journal events written only through
 admin-checked functions. An approval is a signed envelope of record type `shd.approval` that binds: the exact bundle
 sha256, the expected evidence digests, ONE purpose, THIS workspace id, the approving principal, the signing key id, issue
@@ -83,7 +83,7 @@ def _keys_dir(ws: Workspace):
 
 # ------------------------------------------------------------------ administration (admin capability; every change is an event)
 def enroll_root(ws: Workspace, principal, *, label: str, public_key: str | None = None, op_id: str) -> dict:
-    """Enroll a trust root. With no key given, a new Ed25519 key pair is generated HERE: the private half goes to a 0600
+    """Enroll a trust root. With no key given, a new ML-DSA-87 key pair is generated HERE: the private half goes to a 0600
     file under the workspace's private directory (never exported, never packaged) and becomes this workspace's signing key."""
     authz.require(principal, "admin")
     with ws._locked():
@@ -96,21 +96,24 @@ def enroll_root(ws: Workspace, principal, *, label: str, public_key: str | None 
                 raw = base64.b64decode(public_key.strip(), validate=True)
             except ValueError:
                 raise ModuleError("E_KEY", "the public key is not base64") from None
-            if len(raw) != 32:
-                raise ModuleError("E_KEY", "an Ed25519 public key is 32 bytes")
+            if len(raw) != 2592:
+                raise ModuleError("E_KEY", "an ML-DSA-87 public key is 2592 bytes")
             kid, pub = envelope.key_id(raw), base64.b64encode(raw).decode("ascii")
         else:
             pem, pub, kid = envelope.generate()
             path = _keys_dir(ws) / f"{kid}.pem"
             fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
             try:
-                os.write(fd, pem); os.fsync(fd)
+                with os.fdopen(fd, "wb", closefd=False) as out:
+                    out.write(pem)
+                    out.flush()
+                    os.fsync(fd)
             finally:
                 os.close(fd)
             core.fsync_dir(path.parent)
         if kid in state(ws, evs=evs)["roots"]:
             raise ModuleError("E_ROOT_EXISTS", "this key is already enrolled (a revoked root is never revived: enroll a new key)")
-        ev, _ = ws._append_unlocked("SHD_ROOT_ENROLLED", None, {"key_id": kid, "public_key": pub, "label": core.text(label, "label", maxlen=120), "algorithm": "Ed25519",
+        ev, _ = ws._append_unlocked("SHD_ROOT_ENROLLED", None, {"key_id": kid, "public_key": pub, "label": core.text(label, "label", maxlen=120), "algorithm": "ML-DSA-87",
                                     "holds_private_key_here": not public_key}, op_id=op_id, observed_at=None, source_available_as_of=None, actor=core.actor_of(principal))
         return ev
 
@@ -144,7 +147,7 @@ def set_policy(ws: Workspace, principal, *, max_approval_days: int, allowed_purp
 def _signing_key(ws: Workspace, st: dict) -> tuple[str, bytes]:
     for kid in sorted(st["roots"], key=lambda k: st["roots"][k]["enrolled_at"], reverse=True):
         path = _keys_dir(ws) / f"{kid}.pem"
-        if not st["roots"][kid]["revoked"] and path.is_file():
+        if not st["roots"][kid]["revoked"] and len(st["roots"][kid]["public_key"])==3456 and path.is_file():
             return kid, path.read_bytes()
     raise ModuleError("E_NO_SIGNING_KEY", "no unrevoked trust root with a private key is held in this workspace: an administrator enrolls one on the SHD trust page first")
 
