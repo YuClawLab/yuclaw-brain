@@ -1,31 +1,31 @@
 {
  "ticker": "AXP",
- "generated": "2026-12-31T02:09:56.603873+00:00",
- "label": "NEUTRAL",
- "score": 0.2224,
+ "generated": "2027-01-01T00:02:39.843436+00:00",
+ "label": "WATCH",
+ "score": 0.1512,
  "threshold_band": {
-  "floor": 0.2,
-  "ceiling": 0.4
+  "floor": 0.0,
+  "ceiling": 0.2
  },
  "components": {
-  "c1": -0.236,
+  "c1": -0.27,
   "c2": 0.0,
-  "c3": 0.2537353,
+  "c3": -0.30124426,
   "c4": 0.6,
   "c5": 0.55431795,
   "c6": 0.0,
-  "c7": 0.13839577,
+  "c7": 0.23065284,
   "c8": 0.0,
   "c9": 0.4
  },
  "evidence_coverage": {
   "ecs": 77,
   "events_90d": 17,
-  "recency_days": 15.4,
+  "recency_days": 16.3,
   "substrate_active": 1,
   "type_diversity": 2,
-  "as_of": "2026-12-31T02:09:46.695009+00:00",
-  "source_sha256": "ca5b298806f2cb7c8a48a149d3db2d6210d37c61231808ce5aa3cef9a04ed277",
+  "as_of": "2027-01-01T00:02:29.497537+00:00",
+  "source_sha256": "371936ff46012a9fccf2854e2e0ecafab906f74eb6a198a6b584c5e87ed90737",
   "metric_id": "ecs"
  },
  "evidence_objects": [
@@ -375,20 +375,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.6695,
-  "reconstructed_score": 0.22244371014725337,
-  "stored_score": 0.2224,
+  "reconstructed_score": 0.15116016933208415,
+  "stored_score": 0.1512,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": -0.236,
+    "score": -0.27,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.16131441374159822,
-    "contribution": -0.03807020164301718,
+    "contribution": -0.043554891710231525,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -405,14 +405,14 @@
    },
    {
     "id": "c3",
-    "score": 0.25373530740118655,
+    "score": -0.30124425627864987,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
     "effective_weight": 0.14339058999253174,
-    "contribution": 0.036383255430192545,
+    "contribution": -0.043195591639657034,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -453,14 +453,14 @@
    },
    {
     "id": "c7",
-    "score": 0.1383957667380741,
+    "score": 0.23065284211315903,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
     "effective_weight": 0.14936519790888725,
-    "contribution": 0.020671511088584633,
+    "contribution": 0.03445150741047932,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -491,8 +491,8 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-10-01T19:09:56.752704-07:00",
-  "window_end_inclusive": "2026-12-30T19:09:56.752704-07:00",
+  "window_start_exclusive": "2026-10-02T17:02:39.957968-07:00",
+  "window_end_inclusive": "2026-12-31T17:02:39.957968-07:00",
   "event_objects": 17,
   "distinct_accessions": 12,
   "objects_without_accession": 0,
@@ -514,17 +514,21 @@
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-02-20T14:05:01-07:00",
   "newest_returned_available_as_of": "2026-12-15T10:11:08-07:00",
-  "build_id": "why-2026-12-31T020956",
+  "build_id": "why-2027-01-01T000239",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-30T19:09:56.752704-07:00",
+  "corpus_end": "2026-12-31T17:02:39.957968-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/AXP.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-31T020956",
+ "build_id": "why-2027-01-01T000239",
  "corrections": [],
  "label_history": [
+  {
+   "date": "2026-12-31",
+   "label": "WATCH"
+  },
   {
    "date": "2026-12-30",
    "label": "NEUTRAL"
@@ -639,10 +643,6 @@
   },
   {
    "date": "2026-11-19",
-   "label": "WATCH"
-  },
-  {
-   "date": "2026-11-18",
    "label": "WATCH"
   }
  ],

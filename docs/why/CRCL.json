@@ -1,34 +1,44 @@
 {
  "ticker": "CRCL",
- "generated": "2026-12-31T02:09:56.603873+00:00",
- "label": "WATCH",
- "score": 0.125,
+ "generated": "2027-01-01T00:02:39.843436+00:00",
+ "label": "WEAKENING",
+ "score": -0.0661,
  "threshold_band": {
-  "floor": 0.0,
-  "ceiling": 0.2
+  "floor": -0.2,
+  "ceiling": 0.0
  },
  "components": {
-  "c1": -0.5995,
+  "c1": -0.461,
   "c2": 0.0,
   "c3": 0.0,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": 0.13647005,
+  "c6": -0.5269898,
   "c7": 0.0,
   "c8": 0.0,
   "c9": 0.4
  },
  "evidence_coverage": {
-  "ecs": 81,
-  "events_90d": 35,
-  "recency_days": 8.5,
+  "ecs": 94,
+  "events_90d": 36,
+  "recency_days": 0.1,
   "substrate_active": 1,
-  "type_diversity": 2,
-  "as_of": "2026-12-31T02:09:46.695009+00:00",
-  "source_sha256": "ca5b298806f2cb7c8a48a149d3db2d6210d37c61231808ce5aa3cef9a04ed277",
+  "type_diversity": 3,
+  "as_of": "2027-01-01T00:02:29.497537+00:00",
+  "source_sha256": "371936ff46012a9fccf2854e2e0ecafab906f74eb6a198a6b584c5e87ed90737",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "CRCL",
+   "evidence_type": "EXEC_CHANGE",
+   "filing_date": "2026-12-31",
+   "accession_number": "0001876042-26-000336",
+   "excerpt": "Departure of Chief Financial Officer As previously disclosed in the Current Report on Form 8-K filed by Circle Internet Group, Inc.",
+   "source_hash": "a65d6bdcb863cc7bba793eb9610162fa26516aad93ad1c6507fd29589adfee5d",
+   "available_as_of": "2026-12-31T14:05:15-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "CRCL",
    "evidence_type": "PARTNERSHIP",
@@ -1018,16 +1028,6 @@
    "source_hash": "0c5540f2d8c9575d9383d7b68624cdc99ebfecc98f9334bb5b69af20d8dda344",
    "available_as_of": "2026-07-16T01:22:26.788109-06:00",
    "protocol_id": null
-  },
-  {
-   "ticker": "CRCL",
-   "evidence_type": "INSIDER_SELL",
-   "filing_date": "2026-06-12",
-   "accession_number": "0001876042-26-000195",
-   "excerpt": "Razzaghi Hossein S 34623 shares @ $78.85 on 2026-06-10 ($2,730,024)",
-   "source_hash": "d5ed331cb67b7586f4671b435a37c176adfa92999e2e75cc39dcd46e2240ea59",
-   "available_as_of": "2026-07-16T01:22:26.186951-06:00",
-   "protocol_id": null
   }
  ],
  "component_anatomy": {
@@ -1035,20 +1035,20 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.5465,
-  "reconstructed_score": 0.12501117798831035,
-  "stored_score": 0.125,
+  "reconstructed_score": -0.0661412020540301,
+  "stored_score": -0.0661,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": -0.5995,
+    "score": -0.461,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
     "effective_weight": 0.19762122598353157,
-    "contribution": -0.11847392497712718,
+    "contribution": -0.09110338517840806,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1101,14 +1101,14 @@
    },
    {
     "id": "c6",
-    "score": 0.1364700487256201,
+    "score": -0.5269898162362635,
     "confidence": 1.0,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.18,
     "effective_weight": 0.32936870997255263,
-    "contribution": 0.04494896389864889,
+    "contribution": -0.17357395594241068,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1151,16 +1151,17 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-10-01T19:09:56.832497-07:00",
-  "window_end_inclusive": "2026-12-30T19:09:56.832497-07:00",
-  "event_objects": 35,
-  "distinct_accessions": 17,
+  "window_start_exclusive": "2026-10-02T17:02:40.044688-07:00",
+  "window_end_inclusive": "2026-12-31T17:02:40.044688-07:00",
+  "event_objects": 36,
+  "distinct_accessions": 18,
   "objects_without_accession": 0,
   "by_event_type": {
+   "EXEC_CHANGE": 1,
    "INSIDER_SELL": 34,
    "PARTNERSHIP": 1
   },
-  "largest_type_share": 0.9714285714285714,
+  "largest_type_share": 0.9444444444444444,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -1169,20 +1170,20 @@
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for CRCL in the declared corpus",
   "returned": 100,
-  "total_available": 194,
+  "total_available": 195,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
-  "oldest_returned_available_as_of": "2026-07-16T01:22:26.186951-06:00",
-  "newest_returned_available_as_of": "2026-12-22T06:02:34-07:00",
-  "build_id": "why-2026-12-31T020956",
+  "oldest_returned_available_as_of": "2026-07-16T01:22:26.788109-06:00",
+  "newest_returned_available_as_of": "2026-12-31T14:05:15-07:00",
+  "build_id": "why-2027-01-01T000239",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-30T19:09:56.832497-07:00",
+  "corpus_end": "2026-12-31T17:02:40.044688-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/CRCL.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-31T020956",
+ "build_id": "why-2027-01-01T000239",
  "corrections": [
   {
    "original": {
@@ -1211,6 +1212,10 @@
   }
  ],
  "label_history": [
+  {
+   "date": "2026-12-31",
+   "label": "WEAKENING"
+  },
   {
    "date": "2026-12-30",
    "label": "WATCH"
@@ -1325,10 +1330,6 @@
   },
   {
    "date": "2026-11-19",
-   "label": "WEAKENING"
-  },
-  {
-   "date": "2026-11-18",
    "label": "WEAKENING"
   }
  ],

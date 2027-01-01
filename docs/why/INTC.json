@@ -1,34 +1,44 @@
 {
  "ticker": "INTC",
- "generated": "2026-12-31T02:09:56.603873+00:00",
- "label": "WATCH",
- "score": 0.196,
+ "generated": "2027-01-01T00:02:39.843436+00:00",
+ "label": "WEAKENING",
+ "score": -0.0409,
  "threshold_band": {
-  "floor": 0.0,
-  "ceiling": 0.2
+  "floor": -0.2,
+  "ceiling": 0.0
  },
  "components": {
-  "c1": -0.0725,
+  "c1": -0.311,
   "c2": 0.0,
-  "c3": 0.677584,
+  "c3": -0.71699214,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": 0.0,
-  "c7": -0.03861572,
+  "c6": 0.6116334,
+  "c7": 0.075855084,
   "c8": 0.0,
   "c9": -0.33333334
  },
  "evidence_coverage": {
-  "ecs": 51,
-  "events_90d": 3,
-  "recency_days": 56.4,
+  "ecs": 81,
+  "events_90d": 4,
+  "recency_days": 0.1,
   "substrate_active": 1,
-  "type_diversity": 2,
-  "as_of": "2026-12-31T02:09:46.695009+00:00",
-  "source_sha256": "ca5b298806f2cb7c8a48a149d3db2d6210d37c61231808ce5aa3cef9a04ed277",
+  "type_diversity": 3,
+  "as_of": "2027-01-01T00:02:29.497537+00:00",
+  "source_sha256": "371936ff46012a9fccf2854e2e0ecafab906f74eb6a198a6b584c5e87ed90737",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "INTC",
+   "evidence_type": "EXEC_CHANGE",
+   "filing_date": "2026-12-31",
+   "accession_number": "0000050863-26-000199",
+   "excerpt": "(c) On December 24,2026, Intel Corporation (\"Intel\") appointed Vishnu Gangaswamy Venkatesh as Corporate Vice President and Chief Accounting Of",
+   "source_hash": "6c66c4563496f5ad84502bafba5aaa1bbd15258f70ff754b388ff0f28c2ce6b9",
+   "available_as_of": "2026-12-31T14:07:53-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "INTC",
    "evidence_type": "INSIDER_BUY",
@@ -174,21 +184,21 @@
   "formula": "sum(weight * confidence * score) / sum(weight * confidence), excluding not_implemented components",
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
-  "denominator": 0.5265,
-  "reconstructed_score": 0.19599206731925298,
-  "stored_score": 0.196,
+  "denominator": 0.5625,
+  "reconstructed_score": -0.040856175876758924,
+  "stored_score": -0.0409,
   "missing_components": [],
   "components": [
    {
     "id": "c1",
-    "score": -0.0725,
+    "score": -0.311,
     "confidence": 0.9,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
-    "effective_weight": 0.20512820512820515,
-    "contribution": -0.014871794871794873,
+    "effective_weight": 0.192,
+    "contribution": -0.059712,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -205,14 +215,14 @@
    },
    {
     "id": "c3",
-    "score": 0.6775839799906004,
+    "score": -0.7169921270335907,
     "confidence": 0.8,
     "nominal_weight": 0.12,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
-    "effective_weight": 0.18233618233618235,
-    "contribution": 0.12354807612364224,
+    "effective_weight": 0.17066666666666666,
+    "contribution": -0.12236665634706614,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -223,8 +233,8 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1275,
-    "effective_weight": 0.24216524216524218,
-    "contribution": 0.1452991452991453,
+    "effective_weight": 0.22666666666666668,
+    "contribution": 0.136,
     "input_status": "FROZEN_2026-05-18"
    },
    {
@@ -235,32 +245,32 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.015,
-    "effective_weight": 0.02849002849002849,
+    "effective_weight": 0.026666666666666665,
     "contribution": 0.0,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c6",
-    "score": 0.0,
-    "confidence": 0.0,
+    "score": 0.6116334318618473,
+    "confidence": 0.2,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
-    "weight_times_confidence": 0.0,
-    "effective_weight": 0.0,
-    "contribution": 0.0,
+    "weight_times_confidence": 0.036,
+    "effective_weight": 0.064,
+    "contribution": 0.039144539639158225,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c7",
-    "score": -0.03861571968844276,
+    "score": 0.07585508384187974,
     "confidence": 1.0,
     "nominal_weight": 0.1,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
-    "effective_weight": 0.1899335232668566,
-    "contribution": -0.007334419693911256,
+    "effective_weight": 0.17777777777777778,
+    "contribution": 0.013485348238556398,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -283,24 +293,25 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.08,
-    "effective_weight": 0.1519468186134853,
-    "contribution": -0.05064893953782844,
+    "effective_weight": 0.14222222222222222,
+    "contribution": -0.04740740740740741,
     "input_status": "NOT_ASSESSED"
    }
   ],
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-10-01T19:09:56.999329-07:00",
-  "window_end_inclusive": "2026-12-30T19:09:56.999329-07:00",
-  "event_objects": 3,
-  "distinct_accessions": 3,
+  "window_start_exclusive": "2026-10-02T17:02:40.216229-07:00",
+  "window_end_inclusive": "2026-12-31T17:02:40.216229-07:00",
+  "event_objects": 4,
+  "distinct_accessions": 4,
   "objects_without_accession": 0,
   "by_event_type": {
+   "EXEC_CHANGE": 1,
    "INSIDER_BUY": 1,
    "OTHER_MATERIAL": 2
   },
-  "largest_type_share": 0.6666666666666666,
+  "largest_type_share": 0.5,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -315,21 +326,21 @@
  "evidence_objects_collection": {
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for INTC in the declared corpus",
-  "returned": 14,
-  "total_available": 14,
+  "returned": 15,
+  "total_available": 15,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-04-03T10:50:37-06:00",
-  "newest_returned_available_as_of": "2026-11-04T10:25:40.681396-07:00",
-  "build_id": "why-2026-12-31T020956",
+  "newest_returned_available_as_of": "2026-12-31T14:07:53-07:00",
+  "build_id": "why-2027-01-01T000239",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-30T19:09:56.999329-07:00",
+  "corpus_end": "2026-12-31T17:02:40.216229-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/INTC.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2026-12-31T020956",
+ "build_id": "why-2027-01-01T000239",
  "corrections": [
   {
    "original": {
@@ -383,6 +394,10 @@
   }
  ],
  "label_history": [
+  {
+   "date": "2026-12-31",
+   "label": "WEAKENING"
+  },
   {
    "date": "2026-12-30",
    "label": "WATCH"
@@ -497,10 +512,6 @@
   },
   {
    "date": "2026-11-19",
-   "label": "WATCH"
-  },
-  {
-   "date": "2026-11-18",
    "label": "WATCH"
   }
  ],
