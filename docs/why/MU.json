@@ -1,8 +1,8 @@
 {
  "ticker": "MU",
- "generated": "2027-01-01T00:02:39.843436+00:00",
+ "generated": "2027-01-02T00:02:52.643040+00:00",
  "label": "WEAKENING",
- "score": -0.1,
+ "score": -0.102,
  "threshold_band": {
   "floor": -0.2,
   "ceiling": 0.0
@@ -13,19 +13,19 @@
   "c3": -0.71699214,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": -0.3809896,
+  "c6": -0.38892236,
   "c7": 0.09080658,
   "c8": 0.0,
   "c9": -0.13333334
  },
  "evidence_coverage": {
-  "ecs": 94,
+  "ecs": 93,
   "events_90d": 37,
-  "recency_days": 0.1,
+  "recency_days": 1.1,
   "substrate_active": 1,
   "type_diversity": 3,
-  "as_of": "2027-01-01T00:02:29.497537+00:00",
-  "source_sha256": "371936ff46012a9fccf2854e2e0ecafab906f74eb6a198a6b584c5e87ed90737",
+  "as_of": "2027-01-02T00:02:42.062436+00:00",
+  "source_sha256": "a10769b23f0b370fa262ceb39163052f0954142229ef7e2fe4dfa3abd5185d49",
   "metric_id": "ecs"
  },
  "evidence_objects": [
@@ -1035,8 +1035,8 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.7065,
-  "reconstructed_score": -0.09999912708146448,
-  "stored_score": -0.1,
+  "reconstructed_score": -0.10202020697862985,
+  "stored_score": -0.102,
   "missing_components": [],
   "components": [
    {
@@ -1101,14 +1101,14 @@
    },
    {
     "id": "c6",
-    "score": -0.38098961243860535,
+    "score": -0.3889223510349794,
     "confidence": 1.0,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.18,
     "effective_weight": 0.25477707006369427,
-    "contribution": -0.09706741718181028,
+    "contribution": -0.09908849707897564,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1151,8 +1151,8 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-10-02T17:02:40.438124-07:00",
-  "window_end_inclusive": "2026-12-31T17:02:40.438124-07:00",
+  "window_start_exclusive": "2026-10-03T17:02:53.198499-07:00",
+  "window_end_inclusive": "2027-01-01T17:02:53.198499-07:00",
   "event_objects": 37,
   "distinct_accessions": 7,
   "objects_without_accession": 0,
@@ -1175,17 +1175,21 @@
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-07-28T17:23:23.769389-06:00",
   "newest_returned_available_as_of": "2026-12-31T14:25:28.940031-07:00",
-  "build_id": "why-2027-01-01T000239",
+  "build_id": "why-2027-01-02T000252",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-31T17:02:40.438124-07:00",
+  "corpus_end": "2027-01-01T17:02:53.198499-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/MU.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2027-01-01T000239",
+ "build_id": "why-2027-01-02T000252",
  "corrections": [],
  "label_history": [
+  {
+   "date": "2027-01-01",
+   "label": "WEAKENING"
+  },
   {
    "date": "2026-12-31",
    "label": "WEAKENING"
@@ -1301,10 +1305,6 @@
   {
    "date": "2026-11-20",
    "label": "WEAKENING"
-  },
-  {
-   "date": "2026-11-19",
-   "label": "WATCH"
   }
  ],
  "as_of_recipe": "Load /why/{TICKER}.json for history_url and history_manifest_url. Use ONLY the COMPLETE history file whose build_id, SHA-256, byte count and object count match the manifest. Filter available_as_of <= D after normalizing timestamps to UTC; a date-only D means 23:59:59.999999 UTC. Do not substitute filing_date or generated. A capped PREVIEW returns INCOMPLETE unless returned equals total_available; it cannot establish zero historical evidence. D outside corpus_start/corpus_end returns OUT_OF_RANGE. Classification at D uses the label_history entry with the maximum eligible date, not list order. Before that ribbon, use yuclaw replay TICKER --date D on a research backend.",

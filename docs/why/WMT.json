@@ -1,8 +1,8 @@
 {
  "ticker": "WMT",
- "generated": "2027-01-01T00:02:39.843436+00:00",
+ "generated": "2027-01-02T00:02:52.643040+00:00",
  "label": "WATCH",
- "score": 0.1357,
+ "score": 0.1271,
  "threshold_band": {
   "floor": 0.0,
   "ceiling": 0.2
@@ -13,22 +13,32 @@
   "c3": 0.60642695,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": -0.10892763,
+  "c6": -0.12450718,
   "c7": 0.12746947,
   "c8": 0.0,
-  "c9": -0.26666668
+  "c9": -0.2
  },
  "evidence_coverage": {
-  "ecs": 79,
-  "events_90d": 17,
-  "recency_days": 13.1,
+  "ecs": 87,
+  "events_90d": 18,
+  "recency_days": 0.9,
   "substrate_active": 1,
   "type_diversity": 2,
-  "as_of": "2027-01-01T00:02:29.497537+00:00",
-  "source_sha256": "371936ff46012a9fccf2854e2e0ecafab906f74eb6a198a6b584c5e87ed90737",
+  "as_of": "2027-01-02T00:02:42.062436+00:00",
+  "source_sha256": "a10769b23f0b370fa262ceb39163052f0954142229ef7e2fe4dfa3abd5185d49",
   "metric_id": "ecs"
  },
  "evidence_objects": [
+  {
+   "ticker": "WMT",
+   "evidence_type": "INSIDER_SELL",
+   "filing_date": "2026-12-31",
+   "accession_number": "0002058309-26-000025",
+   "excerpt": "Dallaire Seth S 1150 shares @ $124.00 on 2026-12-29 ($142,600)",
+   "source_hash": "e39c4f1ed4e80e1da6635575e8fd8ae8cc080f0bde47fefe8a662634e85a47ed",
+   "available_as_of": "2026-12-31T19:33:29.452196-07:00",
+   "protocol_id": null
+  },
   {
    "ticker": "WMT",
    "evidence_type": "INSIDER_SELL",
@@ -924,9 +934,9 @@
   "formula": "sum(weight * confidence * score) / sum(weight * confidence), excluding not_implemented components",
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
-  "denominator": 0.6345000000000001,
-  "reconstructed_score": 0.13565077403858164,
-  "stored_score": 0.1357,
+  "denominator": 0.6705,
+  "reconstructed_score": 0.1271273663227902,
+  "stored_score": 0.1271,
   "missing_components": [],
   "components": [
    {
@@ -937,8 +947,8 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.108,
-    "effective_weight": 0.17021276595744678,
-    "contribution": -0.044595744680851056,
+    "effective_weight": 0.1610738255033557,
+    "contribution": -0.042201342281879196,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -961,8 +971,8 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.096,
-    "effective_weight": 0.15130023640661938,
-    "contribution": 0.09175254080676586,
+    "effective_weight": 0.14317673378076062,
+    "contribution": 0.08682622989096635,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -973,8 +983,8 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1275,
-    "effective_weight": 0.20094562647754136,
-    "contribution": 0.1205673758865248,
+    "effective_weight": 0.19015659955257272,
+    "contribution": 0.11409395973154363,
     "input_status": "FROZEN_2026-05-18"
    },
    {
@@ -985,20 +995,20 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.015,
-    "effective_weight": 0.023640661938534275,
+    "effective_weight": 0.02237136465324385,
     "contribution": 0.0,
     "input_status": "NOT_ASSESSED"
    },
    {
     "id": "c6",
-    "score": -0.10892762901178432,
-    "confidence": 0.6,
+    "score": -0.12450718246288381,
+    "confidence": 0.8,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
-    "weight_times_confidence": 0.108,
-    "effective_weight": 0.17021276595744678,
-    "contribution": -0.018540873023282434,
+    "weight_times_confidence": 0.144,
+    "effective_weight": 0.21476510067114093,
+    "contribution": -0.026739797575921355,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1009,8 +1019,8 @@
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.1,
-    "effective_weight": 0.15760441292356187,
-    "contribution": 0.020089749806451007,
+    "effective_weight": 0.14914243102162567,
+    "contribution": 0.019011105521540887,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -1027,30 +1037,30 @@
    },
    {
     "id": "c9",
-    "score": -0.2666666666666667,
+    "score": -0.19999999999999996,
     "confidence": 1.0,
     "nominal_weight": 0.08,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.08,
-    "effective_weight": 0.12608353033884948,
-    "contribution": -0.03362227475702653,
+    "effective_weight": 0.11931394481730052,
+    "contribution": -0.0238627889634601,
     "input_status": "NOT_ASSESSED"
    }
   ],
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-10-02T17:02:40.729099-07:00",
-  "window_end_inclusive": "2026-12-31T17:02:40.729099-07:00",
-  "event_objects": 17,
-  "distinct_accessions": 14,
+  "window_start_exclusive": "2026-10-03T17:02:53.448600-07:00",
+  "window_end_inclusive": "2027-01-01T17:02:53.448600-07:00",
+  "event_objects": 18,
+  "distinct_accessions": 15,
   "objects_without_accession": 0,
   "by_event_type": {
-   "INSIDER_SELL": 13,
+   "INSIDER_SELL": 14,
    "OTHER_MATERIAL": 4
   },
-  "largest_type_share": 0.7647058823529411,
+  "largest_type_share": 0.7777777777777778,
   "independent_information_count": null,
   "note": "Multiple events can come from one filing. Counts describe this corpus; neither events nor filings are independent observations by assumption."
  },
@@ -1058,21 +1068,21 @@
  "evidence_objects_collection": {
   "schema": "evidence-collection/1",
   "scope": "accepted evidence objects for WMT in the declared corpus",
-  "returned": 89,
-  "total_available": 89,
+  "returned": 90,
+  "total_available": 90,
   "cap": 100,
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-02-19T16:40:27-07:00",
-  "newest_returned_available_as_of": "2026-12-18T15:23:43.248050-07:00",
-  "build_id": "why-2027-01-01T000239",
+  "newest_returned_available_as_of": "2026-12-31T19:33:29.452196-07:00",
+  "build_id": "why-2027-01-02T000252",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-31T17:02:40.729099-07:00",
+  "corpus_end": "2027-01-01T17:02:53.448600-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/WMT.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2027-01-01T000239",
+ "build_id": "why-2027-01-02T000252",
  "corrections": [
   {
    "original": {
@@ -1126,6 +1136,10 @@
   }
  ],
  "label_history": [
+  {
+   "date": "2027-01-01",
+   "label": "WATCH"
+  },
   {
    "date": "2026-12-31",
    "label": "WATCH"
@@ -1241,10 +1255,6 @@
   {
    "date": "2026-11-20",
    "label": "NEUTRAL"
-  },
-  {
-   "date": "2026-11-19",
-   "label": "WATCH"
   }
  ],
  "as_of_recipe": "Load /why/{TICKER}.json for history_url and history_manifest_url. Use ONLY the COMPLETE history file whose build_id, SHA-256, byte count and object count match the manifest. Filter available_as_of <= D after normalizing timestamps to UTC; a date-only D means 23:59:59.999999 UTC. Do not substitute filing_date or generated. A capped PREVIEW returns INCOMPLETE unless returned equals total_available; it cannot establish zero historical evidence. D outside corpus_start/corpus_end returns OUT_OF_RANGE. Classification at D uses the label_history entry with the maximum eligible date, not list order. Before that ribbon, use yuclaw replay TICKER --date D on a research backend.",

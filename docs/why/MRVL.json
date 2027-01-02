@@ -1,8 +1,8 @@
 {
  "ticker": "MRVL",
- "generated": "2027-01-01T00:02:39.843436+00:00",
+ "generated": "2027-01-02T00:02:52.643040+00:00",
  "label": "WATCH",
- "score": 0.0197,
+ "score": 0.0198,
  "threshold_band": {
   "floor": 0.0,
   "ceiling": 0.2
@@ -13,19 +13,19 @@
   "c3": -0.71699214,
   "c4": 0.6,
   "c5": 0.0,
-  "c6": -0.0038881914,
+  "c6": -0.0035216303,
   "c7": -0.06771156,
   "c8": 0.0,
   "c9": -0.33333334
  },
  "evidence_coverage": {
-  "ecs": 93,
+  "ecs": 92,
   "events_90d": 13,
-  "recency_days": 10.1,
+  "recency_days": 11.1,
   "substrate_active": 1,
   "type_diversity": 5,
-  "as_of": "2027-01-01T00:02:29.497537+00:00",
-  "source_sha256": "371936ff46012a9fccf2854e2e0ecafab906f74eb6a198a6b584c5e87ed90737",
+  "as_of": "2027-01-02T00:02:42.062436+00:00",
+  "source_sha256": "a10769b23f0b370fa262ceb39163052f0954142229ef7e2fe4dfa3abd5185d49",
   "metric_id": "ecs"
  },
  "evidence_objects": [
@@ -515,8 +515,8 @@
   "status": "RECONCILED",
   "weight_provenance": "RECORDED",
   "denominator": 0.6705,
-  "reconstructed_score": 0.019685359131703415,
-  "stored_score": 0.0197,
+  "reconstructed_score": 0.019764083635859322,
+  "stored_score": 0.0198,
   "missing_components": [],
   "components": [
    {
@@ -581,14 +581,14 @@
    },
    {
     "id": "c6",
-    "score": -0.0038881913753481246,
+    "score": -0.0035216304028721813,
     "confidence": 0.8,
     "nominal_weight": 0.18,
     "weight_source": "RECORDED",
     "active": true,
     "weight_times_confidence": 0.144,
     "effective_weight": 0.21476510067114093,
-    "contribution": -0.0008350478121553019,
+    "contribution": -0.0007563233079993946,
     "input_status": "NOT_ASSESSED"
    },
    {
@@ -631,8 +631,8 @@
   "note": "Confidence is a model input, not a calibrated probability. Current configuration weights do not establish historical weights. C4 is disclosed as frozen; no past score is changed."
  },
  "descriptive_denominators_90d": {
-  "window_start_exclusive": "2026-10-02T17:02:40.393666-07:00",
-  "window_end_inclusive": "2026-12-31T17:02:40.393666-07:00",
+  "window_start_exclusive": "2026-10-03T17:02:53.154322-07:00",
+  "window_end_inclusive": "2027-01-01T17:02:53.154322-07:00",
   "event_objects": 13,
   "distinct_accessions": 13,
   "objects_without_accession": 0,
@@ -657,15 +657,15 @@
   "ordering": "available_as_of DESC, accession_number DESC, source_hash DESC",
   "oldest_returned_available_as_of": "2026-02-18T04:05:14-07:00",
   "newest_returned_available_as_of": "2026-12-21T13:30:23.341706-07:00",
-  "build_id": "why-2027-01-01T000239",
+  "build_id": "why-2027-01-02T000252",
   "completeness": "PREVIEW",
   "corpus_start": "2026-01-02T12:32:35-07:00",
-  "corpus_end": "2026-12-31T17:02:40.393666-07:00",
+  "corpus_end": "2027-01-01T17:02:53.154322-07:00",
   "note": "PREVIEW: a capped newest-first slice; total_available counts objects in scope; an as-of query over this slice is INCOMPLETE unless returned == total_available"
  },
  "history_url": "/why/MRVL.history.json",
  "history_manifest_url": "/why/history_manifest.json",
- "build_id": "why-2027-01-01T000239",
+ "build_id": "why-2027-01-02T000252",
  "corrections": [
   {
    "original": {
@@ -795,6 +795,10 @@
  ],
  "label_history": [
   {
+   "date": "2027-01-01",
+   "label": "WATCH"
+  },
+  {
    "date": "2026-12-31",
    "label": "WATCH"
   },
@@ -909,10 +913,6 @@
   {
    "date": "2026-11-20",
    "label": "WEAKENING"
-  },
-  {
-   "date": "2026-11-19",
-   "label": "WATCH"
   }
  ],
  "as_of_recipe": "Load /why/{TICKER}.json for history_url and history_manifest_url. Use ONLY the COMPLETE history file whose build_id, SHA-256, byte count and object count match the manifest. Filter available_as_of <= D after normalizing timestamps to UTC; a date-only D means 23:59:59.999999 UTC. Do not substitute filing_date or generated. A capped PREVIEW returns INCOMPLETE unless returned equals total_available; it cannot establish zero historical evidence. D outside corpus_start/corpus_end returns OUT_OF_RANGE. Classification at D uses the label_history entry with the maximum eligible date, not list order. Before that ribbon, use yuclaw replay TICKER --date D on a research backend.",
